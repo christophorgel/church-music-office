@@ -1,0 +1,124 @@
+{
+    "version": 2,
+    "mode": "archive",
+    "name": "archive-alleluia",
+    "modalTitle": "Alleluia",
+    "badge": "Alleluia",
+    "categoryId": 9,
+    "headerGradient": "#a16207, #ca8a04",
+    "accentColor": "#ca8a04",
+    "modalWidth": "1100px",
+    "modalMaxHeight": "96vh",
+    "previewColumn": true,
+    "hasPreferred": true,
+    "defaultFileTypeId": 7,
+    "allowedFileTypes": [
+        "Cantor",
+        "Octavo",
+        "Instrumental Part"
+    ],
+    "hasTags": false,
+    "hasLinks": true,
+    "hasDuration": false,
+    "sections": [
+        {
+            "id": "sec_main",
+            "fields": [
+                {
+                    "id": "Title",
+                    "type": "archive-title",
+                    "row": 0,
+                    "rowColumns": 2,
+                    "columnInRow": 0,
+                    "dbKey": "Title"
+                },
+                {
+                    "id": "ComposerID",
+                    "type": "archive-composer",
+                    "row": 0,
+                    "rowColumns": 2,
+                    "columnInRow": 1,
+                    "dbKey": "ComposerID"
+                },
+                {
+                    "id": "Opus",
+                    "type": "archive-opus",
+                    "row": 1,
+                    "rowColumns": 1,
+                    "columnInRow": 0,
+                    "dbKey": "Opus"
+                },
+                {
+                    "id": "div_1",
+                    "type": "archive-divider",
+                    "row": 2,
+                    "rowColumns": 1,
+                    "columnInRow": 0,
+                    "label": "Music Details"
+                },
+                {
+                    "id": "Jahreskreis",
+                    "type": "archive-jahreskreis",
+                    "row": 3,
+                    "rowColumns": 2,
+                    "columnInRow": 0,
+                    "dbKey": "Jahreskreis",
+                    "label": "Lectionary Cycle"
+                },
+                {
+                    "id": "AlleluiaRefrain",
+                    "type": "archive-alleluia-refrain",
+                    "row": 3,
+                    "rowColumns": 2,
+                    "columnInRow": 1,
+                    "dbKey": "AlleluiaRefrain",
+                    "label": "Alleluia Refrain"
+                }
+            ]
+        }
+    ],
+    "behaviors": [
+        {
+            "name": "archive-edit-toggle",
+            "position": "header"
+        },
+        {
+            "name": "archive-delete",
+            "position": "header"
+        },
+        {
+            "name": "archive-documents",
+            "params": {
+                "defaultFileTypeId": 7,
+                "allowedFileTypes": [
+                    "Cantor",
+                    "Octavo",
+                    "Instrumental Part"
+                ]
+            }
+        },
+        "archive-liturgical-occasions",
+        {
+            "name": "archive-pdf-preview",
+            "params": {
+                "fileTypes": [
+                    "Cantor",
+                    "Melody"
+                ],
+                "target": "column"
+            }
+        },
+        "archive-links",
+        "archive-alleluia-refrain",
+        {
+            "name": "archive-promote-collection"
+        },
+        "archive-preferred"
+    ],
+    "singleUploadTypes": [
+        "Cantor"
+    ],
+    "statusPosition": "links",
+    "preferredPosition": "links",
+    "licensePosition": "links"
+}

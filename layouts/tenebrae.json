@@ -1,0 +1,126 @@
+{
+    "version": 1,
+    "name": "tenebrae",
+    "modalTitle": "Tenebrae",
+    "prefix": "tenebrae",
+    "serviceTypeCode": 17,
+    "options": [],
+    "sections": [
+        {
+            "id": "sec_music",
+            "title": "Music Selection",
+            "columns": 1,
+            "collapsible": false,
+            "fields": [
+                {
+                    "id": "HymnOpen",
+                    "type": "music-select",
+                    "registryKey": "HymnOpen",
+                    "label": "Opening Hymn",
+                    "dbKey": "Opening Hymn",
+                    "column": 0,
+                    "overrides": {
+                        "categories": [
+                            "choir",
+                            "ensemble",
+                            "hymntune"
+                        ]
+                    }
+                },
+                {
+                    "id": "TenebraePsalm1",
+                    "type": "music-select",
+                    "registryKey": "TenebraePsalm1",
+                    "label": "Psalm 1",
+                    "dbKey": "TenebraePsalm1",
+                    "column": 0
+                },
+                {
+                    "id": "TenebraeAnthem1",
+                    "type": "music-select",
+                    "registryKey": "TenebraeAnthem1",
+                    "label": "Choral Anthem/Hymn 1",
+                    "dbKey": "TenebraeAnthem1",
+                    "column": 0
+                },
+                {
+                    "id": "TenebraePsalm2",
+                    "type": "music-select",
+                    "registryKey": "TenebraePsalm2",
+                    "label": "Psalm 2",
+                    "dbKey": "TenebraePsalm2",
+                    "column": 0
+                },
+                {
+                    "id": "TenebraeAnthem2",
+                    "type": "music-select",
+                    "registryKey": "TenebraeAnthem2",
+                    "label": "Choral Anthem/Hymn 2",
+                    "dbKey": "TenebraeAnthem2",
+                    "column": 0
+                },
+                {
+                    "id": "TenebraePsalm3",
+                    "type": "music-select",
+                    "registryKey": "TenebraePsalm3",
+                    "label": "Psalm 3",
+                    "dbKey": "TenebraePsalm3",
+                    "column": 0
+                },
+                {
+                    "id": "TenebraeAnthem3",
+                    "type": "music-select",
+                    "registryKey": "TenebraeAnthem3",
+                    "label": "Choral Anthem/Hymn 3",
+                    "dbKey": "TenebraeAnthem3",
+                    "column": 0
+                },
+                {
+                    "id": "NuncDimittis",
+                    "type": "music-select",
+                    "registryKey": "NuncDimittis",
+                    "label": "Nunc Dimittis",
+                    "dbKey": "NuncDimittis",
+                    "column": 0
+                }
+            ]
+        },
+        {
+            "id": "sec_notes",
+            "title": "Notes",
+            "columns": 1,
+            "collapsible": false,
+            "fields": [
+                {
+                    "id": "Bemerkung",
+                    "type": "textarea",
+                    "label": "Notes",
+                    "dbKey": "Bemerkung",
+                    "column": 0
+                }
+            ]
+        }
+    ],
+    "behaviors": [
+        {
+            "name": "choir-multiselect",
+            "position": "header",
+            "adminOnly": true,
+            "params": {
+                "showWarmUp": false
+            }
+        },
+        {
+            "name": "download-all",
+            "position": "footer"
+        },
+        {
+            "name": "cantor-email",
+            "position": "footer"
+        },
+        {
+            "name": "choir-suggestions"
+        }
+    ],
+    "defaults": []
+}

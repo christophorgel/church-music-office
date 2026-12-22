@@ -1,0 +1,149 @@
+{
+    "version": 1,
+    "mode": "archive",
+    "name": "archive-organ-plus",
+    "modalTitle": "Organ +",
+    "badge": "Organ +",
+    "categoryId": 13,
+    "headerGradient": "#1e3a8a, #3b82f6",
+    "accentColor": "#3b82f6",
+    "modalWidth": "1100px",
+    "modalMaxHeight": "96vh",
+    "previewColumn": true,
+    "hasPreferred": true,
+    "defaultFileTypeId": 6,
+    "allowedFileTypes": [
+        "Full Score",
+        "Other"
+    ],
+    "hasTags": false,
+    "hasLinks": true,
+    "hasDuration": true,
+    "sections": [
+        {
+            "id": "sec_main",
+            "fields": [
+                {
+                    "id": "Title",
+                    "type": "archive-title",
+                    "row": 0,
+                    "rowColumns": 2,
+                    "columnInRow": 0,
+                    "dbKey": "Title"
+                },
+                {
+                    "id": "ComposerID",
+                    "type": "archive-composer",
+                    "row": 0,
+                    "rowColumns": 2,
+                    "columnInRow": 1,
+                    "dbKey": "ComposerID"
+                },
+                {
+                    "id": "Opus",
+                    "type": "archive-opus",
+                    "row": 1,
+                    "rowColumns": 1,
+                    "columnInRow": 0,
+                    "dbKey": "Opus"
+                },
+                {
+                    "id": "div_1",
+                    "type": "archive-divider",
+                    "row": 2,
+                    "rowColumns": 1,
+                    "columnInRow": 0,
+                    "label": "Music Details"
+                },
+                {
+                    "id": "Key",
+                    "type": "archive-key",
+                    "row": 3,
+                    "rowColumns": 3,
+                    "columnInRow": 0,
+                    "dbKey": "Key"
+                },
+                {
+                    "id": "Difficulty",
+                    "type": "archive-difficulty",
+                    "row": 3,
+                    "rowColumns": 3,
+                    "columnInRow": 1,
+                    "dbKey": "Difficulty"
+                },
+                {
+                    "id": "Duration",
+                    "type": "archive-duration",
+                    "row": 3,
+                    "rowColumns": 3,
+                    "columnInRow": 2,
+                    "dbKey": "Duration"
+                },
+                {
+                    "id": "DigitalOnly",
+                    "type": "archive-digital",
+                    "row": 4,
+                    "rowColumns": 1,
+                    "columnInRow": 0,
+                    "dbKey": "DigitalOnly"
+                },
+                {
+                    "id": "div_tune",
+                    "type": "archive-divider",
+                    "row": 5,
+                    "rowColumns": 1,
+                    "columnInRow": 0,
+                    "label": "Hymn Tune (Basis)"
+                },
+                {
+                    "id": "TunesID",
+                    "type": "archive-tune-picker",
+                    "row": 6,
+                    "rowColumns": 1,
+                    "columnInRow": 0,
+                    "dbKey": "TunesID"
+                }
+            ]
+        }
+    ],
+    "behaviors": [
+        {
+            "name": "archive-edit-toggle",
+            "position": "header"
+        },
+        {
+            "name": "archive-delete",
+            "position": "header"
+        },
+        "archive-tune-picker",
+        {
+            "name": "archive-documents",
+            "params": {
+                "defaultFileTypeId": 6,
+                "allowedFileTypes": [
+                    "Full Score",
+                    "Other"
+                ]
+            }
+        },
+        {
+            "name": "archive-links"
+        },
+        {
+            "name": "archive-promote-collection"
+        },
+        "archive-preferred",
+        {
+            "name": "archive-pdf-preview",
+            "params": {
+                "fileTypes": [
+                    "Full Score"
+                ],
+                "target": "column"
+            }
+        }
+    ],
+    "statusPosition": "links",
+    "preferredPosition": "links",
+    "licensePosition": "links"
+}

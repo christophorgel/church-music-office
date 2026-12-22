@@ -1,0 +1,5 @@
+User-agent: *
+Disallow: /practice/
+Disallow: /timesheet/
+Disallow: /api/
+Disallow: /uploads/

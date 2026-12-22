@@ -1,0 +1,621 @@
+/**
+ * /modules/Settings/BudgetNew/BudgetNew.css — KOPIE von modules/Budget/Budget.css (#budgetnew-module → #budgetnew-module),
+ * damit Budget New genauso aussieht. Änderungen am alten Budget hier nachziehen.
+ * Ursprung: /modules/Budget/Budget.css
+ * Budget — Kategorien-Übersicht, Items, Financial Report,
+ * Annual Planning.
+ *
+ * Basis kommt zentral und wird hier NICHT nachgebaut:
+ *   styles/module-layout.css  Seitenrahmen, .toolbar-card/-row/-group, .field-group/-input/-select,
+ *                             .filter-group/.filter-btn, .data-table, .checkbox-inline
+ *   styles/main.css           .btn / .btn-primary / .btn-secondary / .btn-danger
+ *   styles/components.css     .ip-summary-*, .ip-accordion/.ip-acc*, .ip-table, .ip-progress,
+ *                             .ip-pill (+ tint-*), Modal-Position/Abdunklung (.budget-modal, .mm-modal)
+ * Farben nur über Tokens (theme.css).
+ *
+ * Scoping: Seiten-Regeln unter :where(#budgetnew-module), Modale unter .budget-modal (eigene
+ * Klasse), Popups unter .bp-calc-popup-modal (hängen am body).
+ */
+
+:where(#budgetnew-module, .budget-modal, .bp-calc-popup-modal) [hidden] { display: none !important; }
+
+/* ============================================================
+   TOOLBAR
+   ============================================================ */
+#budgetnew-module .toolbar-card .btn.budget-year-btn {
+    width: 32px;
+    padding: 0;
+    font-size: 1.1rem;
+    line-height: 1;
+    flex-shrink: 0;
+}
+:where(#budgetnew-module) .budget-year-label {
+    display: inline-flex;
+    align-items: center;
+    height: 32px;
+    min-width: 64px;
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--color-primary);
+    font-variant-numeric: tabular-nums;
+}
+:where(#budgetnew-module) .budget-count {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 18px;
+    height: 18px;
+    padding: 0 5px;
+    border-radius: var(--radius-full);
+    background: var(--color-warning-bg);
+    color: var(--color-warning);
+    font-size: 0.7rem;
+    font-weight: 700;
+}
+
+/* ============================================================
+   SUMMEN + KATEGORIEN
+   ============================================================ */
+:where(#budgetnew-module) .budget-summary { margin-bottom: 1rem; }
+
+:where(#budgetnew-module) .budget-planning-banner {
+    padding: 10px 14px;
+    font-size: 0.85rem;
+    color: var(--color-text-secondary);
+    background: var(--color-warning-bg);
+    border: 1px solid var(--color-border-light);
+    border-radius: var(--radius-lg);
+}
+
+:where(#budgetnew-module) .budget-cat-summary { gap: 12px; }
+:where(#budgetnew-module) .budget-cat-amount { font-size: 0.85rem; color: var(--color-text-secondary); white-space: nowrap; }
+:where(#budgetnew-module) .budget-cat-progress { width: 120px; }
+:where(#budgetnew-module) .budget-cat-remaining { min-width: 90px; text-align: right; font-weight: 600; white-space: nowrap; }
+
+:where(#budgetnew-module) .budget-sub-table .budget-col-progress { width: 160px; }
+:where(#budgetnew-module) .budget-sub-table .budget-col-action { width: 40px; text-align: right; }
+:where(#budgetnew-module) .budget-sub-table .num { white-space: nowrap; }
+:where(#budgetnew-module) .budget-sl-meta { font-size: 0.8rem; font-weight: 400; color: var(--color-text-muted); }
+:where(#budgetnew-module) .budget-item-row td { padding-top: 6px; padding-bottom: 6px; font-size: 0.85rem; color: var(--color-text-secondary); }
+:where(#budgetnew-module) .budget-item-cell { padding-left: 24px; }
+:where(#budgetnew-module) .budget-item-date { margin-left: 6px; font-size: 0.78rem; color: var(--color-text-muted); }
+
+:where(#budgetnew-module, .budget-modal) .volunteer-counter,
+:where(.budget-modal) .budget-paid-toggle,
+:where(.budget-modal) .budget-paid-switch {
+    margin-left: 6px;
+    border: none;
+    cursor: pointer;
+    font-family: inherit;
+}
+:where(.budget-modal) .budget-paid-toggle,
+:where(.budget-modal) .budget-paid-switch { margin-left: 0; }
+
+/* Icon-Aktionen (Löschen/Bearbeiten) — immer sichtbar (iPad), dezent */
+:where(#budgetnew-module, .budget-modal) .budget-icon-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    padding: 0;
+    color: var(--color-text-muted);
+    background: transparent;
+    border: none;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+}
+:where(#budgetnew-module, .budget-modal) .budget-icon-btn:hover { color: var(--color-primary); background: var(--color-bg-hover); }
+:where(#budgetnew-module, .budget-modal) .budget-icon-btn.is-delete:hover { color: var(--color-error); background: var(--color-error-bg); }
+
+:where(#budgetnew-module, .budget-modal) .budget-empty,
+:where(.budget-modal) .fr-empty {
+    padding: 2rem 1rem;
+    text-align: center;
+    color: var(--color-text-muted);
+}
+:where(#budgetnew-module) #budgetContainer > .budget-empty {
+    background: var(--color-bg-elevated);
+    border: 1px solid var(--color-border-light);
+    border-radius: var(--radius-lg);
+}
+
+@media (max-width: 768px) {
+    :where(#budgetnew-module) .budget-cat-progress,
+    :where(#budgetnew-module) .budget-sub-table .budget-col-progress { display: none; }
+    :where(#budgetnew-module) .budget-cat-amount { display: none; }
+}
+
+/* ============================================================
+   MODALE (Position/Abdunklung: components.css + modal-manager)
+   ============================================================ */
+.budget-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: none;
+    justify-content: center;
+}
+.budget-modal.modal-active { display: flex; }
+
+.budget-modal > .modal-container {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    max-width: 560px;
+    max-height: 100%;
+    overflow: hidden;
+    color: var(--color-text);
+    background: var(--color-bg-elevated);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-xl);
+}
+.budget-modal > .modal-container.budget-modal-small { max-width: 420px; }
+.budget-modal > .modal-container.budget-modal-large { max-width: 900px; }
+#financialReportModal > .modal-container { max-width: 1200px; }
+
+#budgetPlanningModal > .modal-container { max-width: 1480px; }
+
+.budget-modal .modal-header { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.budget-modal .modal-header::before { display: none; }
+.budget-modal .modal-header h2 { margin: 0; padding: 0; font-size: 1.05rem; color: var(--color-primary); }
+.budget-modal .modal-close { margin: 0; }
+.budget-modal .modal-footer { display: flex; align-items: center; justify-content: flex-end; gap: 8px; flex-wrap: wrap; }
+.budget-modal .modal-footer .btn { flex: none; height: 34px; padding: 0 1rem; font-size: 0.85rem; }
+
+.budget-modal .budget-form { display: flex; flex-direction: column; gap: 0.8rem; }
+.budget-modal .budget-form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.8rem; }
+/* Kompakte Felder: die globale input[type=…]-Regel aus main.css (14px/16px Padding, 2px Rahmen)
+   ist spezifischer als .field-input und würde die Felder in den Modalen sonst aufblähen. */
+.budget-modal .field-input,
+.budget-modal .field-select{
+    width: 100%;
+    min-width: 0;
+    height: 32px;
+    box-sizing: border-box;
+    padding: 0 0.6rem;
+    font-size: 0.85rem;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+}
+.budget-modal .field-select{ padding-right: 1.6rem; }
+.budget-modal textarea.field-input { height: auto; min-height: 60px; padding: 0.4rem 0.6rem; resize: vertical; font-family: inherit; }
+
+/* Items-Liste */
+.budget-modal .budget-items-table .num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.budget-modal .budget-items-table .pos { color: var(--color-success); }
+.budget-modal .budget-col-actions { width: 72px; text-align: right; white-space: nowrap; }
+.budget-modal .budget-item-note { margin-top: 2px; font-size: 0.78rem; color: var(--color-text-muted); }
+.budget-modal .budget-auto-hint {
+    display: inline-block;
+    padding: 1px 8px;
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: var(--color-text-secondary);
+    background: var(--color-bg-subtle);
+    border-radius: var(--radius-full);
+}
+.budget-modal .budget-pill-row { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+
+/* SearchableSelect in Budget-Modalen hell (Dropdown hängt am body → eigene Klasse light-theme) */
+.budget-modal .searchable-select-input {
+    height: 32px;
+    box-sizing: border-box;
+    padding: 0 0.6rem !important;
+    font-size: 0.85rem !important;
+    border-width: 1px !important;
+    border-radius: var(--radius-sm) !important;
+    background: var(--color-bg-elevated) !important;
+    background-image: none !important;
+    border-color: var(--color-border) !important;
+    color: var(--color-text) !important;
+}
+.budget-modal .searchable-select-input:focus { border-color: var(--color-primary) !important; }
+.searchable-select-dropdown.light-theme {
+    background: var(--color-bg-elevated) !important;
+    border-color: var(--color-border) !important;
+    box-shadow: var(--shadow-xl);
+}
+.searchable-select-dropdown.light-theme .searchable-select-option {
+    color: var(--color-text) !important;
+    background: var(--color-bg-elevated) !important;
+    border-bottom-color: var(--color-border-light);
+}
+.searchable-select-dropdown.light-theme .searchable-select-option:hover,
+.searchable-select-dropdown.light-theme .searchable-select-option.highlighted { background: var(--color-bg-hover) !important; }
+.searchable-select-dropdown.light-theme .searchable-select-option.selected { background: var(--color-bg-active) !important; }
+
+/* ============================================================
+   CHECK REQUEST + REIMBURSEMENT (gemeinsame Formular-Bausteine)
+   ============================================================ */
+
+
+
+
+
+
+
+
+
+
+
+
+.budget-modal .form-row { display: flex; flex-wrap: wrap; gap: 10px; }
+
+
+
+
+
+
+
+/* Betragsfeld mit $-Präfix */
+.budget-modal .amount-field {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    height: 32px;
+    box-sizing: border-box;
+    padding: 0 4px 0 10px;
+    background: var(--color-bg);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+}
+.budget-modal .amount-field:focus-within { border-color: var(--color-primary); }
+.budget-modal .amount-field .cur { flex: 0 0 auto; font-size: 12px; color: var(--color-text-muted); }
+.budget-modal .amount-field input {
+    flex: 1;
+    width: 100%;
+    min-width: 0;
+    height: 100%;
+    padding: 0 4px 0 0 !important;
+    border: none !important;
+    outline: none;
+    background: transparent;
+    box-shadow: none !important;
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+}
+.budget-modal .amount-field input::-webkit-outer-spin-button,
+.budget-modal .amount-field input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+.budget-modal .amount-field input[type=number] { -moz-appearance: textfield; }
+
+.budget-modal .check-total {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    margin-right: auto;
+    font-weight: 600;
+    color: var(--color-text-secondary);
+}
+.budget-modal .check-total span { font-size: 1.25rem; font-weight: 700; color: var(--color-primary); font-variant-numeric: tabular-nums; }
+
+/* ============================================================
+   REIMBURSEMENT-HUB (Sidebar + Editor / Archiv)
+   ============================================================ */
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* Positionen: eine Zeile je Beleg, Spaltenköpfe einmal darüber */
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* Belege: Chips + „Add" in einer Zeile, Drop-Zone ist das ganze Feld */
+
+
+
+
+
+
+
+
+
+
+
+/* Kleine Knöpfe im Feld (Beleg hinzufügen, EUR → USD) */
+
+
+
+
+
+
+/* Archiv eingereichter Anträge — ruhiger als der Editor */
+
+
+
+
+
+.budget-modal .ra-meta-cell dt { margin: 0 0 2px; font-size: 0.7rem; letter-spacing: 0.05em; text-transform: uppercase; color: var(--color-text-muted); }
+.budget-modal .ra-meta-cell dd { margin: 0; font-size: 0.9rem; font-weight: 500; font-variant-numeric: tabular-nums; }
+
+
+
+
+
+
+
+
+
+/* EUR → USD (Popover am body) */
+
+
+
+
+
+
+
+
+
+
+
+
+/* ============================================================
+   FINANCIAL REPORT
+   ============================================================ */
+.budget-modal .fr-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 14px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--color-border);
+}
+.budget-modal .fr-export-group { display: flex; gap: 8px; }
+.budget-modal .fr-export-group .btn { height: 32px; padding: 0 0.8rem; font-size: 0.8rem; }
+.budget-modal .fr-custom-row { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 14px; padding: 10px 12px; background: var(--color-bg-subtle); border-radius: var(--radius-md); }
+.budget-modal .fr-section { margin-bottom: 28px; }
+.budget-modal .fr-section h3 { margin: 0 0 10px; padding-bottom: 6px; font-size: 0.95rem; font-weight: 700; color: var(--color-primary); border-bottom: 1px solid var(--color-border); }
+.budget-modal .fr-sub { margin: 0 0 8px; font-size: 0.8rem; color: var(--color-text-muted); }
+
+.budget-modal .fr-kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px; }
+.budget-modal .fr-kpi { padding: 12px 14px; background: var(--color-bg-elevated); border: 1px solid var(--color-border); border-radius: var(--radius-md); }
+.budget-modal .fr-kpi.highlight { color: #fff; background: var(--color-primary); border-color: var(--color-primary); }
+.budget-modal .fr-kpi-label { margin-bottom: 4px; font-size: 0.72rem; letter-spacing: 0.04em; text-transform: uppercase; color: var(--color-text-muted); }
+.budget-modal .fr-kpi.highlight .fr-kpi-label { color: rgba(255, 255, 255, 0.85); }
+.budget-modal .fr-kpi-value { font-size: 1.2rem; font-weight: 700; color: var(--color-text); font-variant-numeric: tabular-nums; }
+.budget-modal .fr-kpi.highlight .fr-kpi-value { color: #fff; }
+.budget-modal .fr-kpi-value.positive { color: var(--color-success); }
+.budget-modal .fr-kpi-value.negative { color: var(--color-error); }
+.budget-modal .fr-kpi.highlight .fr-kpi-value.positive,
+.budget-modal .fr-kpi.highlight .fr-kpi-value.negative { color: #fff; }
+
+.budget-modal .fr-table .num,
+.budget-modal .fr-table .right,
+.budget-modal .fr-amount { text-align: right; font-variant-numeric: tabular-nums; }
+.budget-modal .fr-table tfoot td { font-weight: 600; background: var(--color-bg-subtle); border-top: 2px solid var(--color-border); }
+.budget-modal .fr-amount.income,
+.budget-modal .fr-table .positive { color: var(--color-success); font-weight: 600; }
+.budget-modal .fr-table .negative { color: var(--color-error); font-weight: 600; }
+.budget-modal .fr-scroll-x { overflow-x: auto; }
+.budget-modal .fr-leader-table th,
+.budget-modal .fr-leader-table td { white-space: nowrap; }
+
+.budget-modal .fr-chart-wrap { position: relative; height: 280px; margin-bottom: 14px; }
+.budget-modal .fr-chart-wrap.tall { height: 340px; }
+.budget-modal .fr-chart-empty { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; margin: 0; }
+
+.budget-modal .fr-bar-track { display: inline-block; width: 100px; height: 8px; margin-right: 8px; overflow: hidden; vertical-align: middle; background: var(--color-bg-subtle); border-radius: var(--radius-full); }
+.budget-modal .fr-bar { height: 100%; background: var(--color-accent); border-radius: var(--radius-full); }
+.budget-modal .fr-bar.over { background: var(--color-error); }
+.budget-modal .fr-bar-label { font-size: 0.75rem; color: var(--color-text-muted); font-variant-numeric: tabular-nums; }
+
+.budget-modal .fr-vol-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 10px; }
+.budget-modal .fr-vol-num { font-size: 1.4rem; font-weight: 700; color: var(--color-primary); }
+.budget-modal .fr-vol-label { font-size: 0.8rem; color: var(--color-text-secondary); }
+.budget-modal .fr-vol-note { margin: 0; font-size: 0.8rem; font-style: italic; color: var(--color-text-muted); }
+
+/* ============================================================
+   ANNUAL PLANNING
+   ============================================================ */
+.budget-modal .bp-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 14px;
+    margin-bottom: 14px;
+    padding: 10px 12px;
+    background: var(--color-bg-subtle);
+    border: 1px solid var(--color-border-light);
+    border-radius: var(--radius-md);
+}
+.budget-modal .bp-controls .field-select { width: auto; }
+.budget-modal .bp-hint { flex: 1; min-width: 200px; font-size: 0.8rem; color: var(--color-text-muted); }
+.budget-modal .bp-readonly-hint { font-size: 0.8rem; color: var(--color-warning); }
+
+.budget-modal .bp-layout { display: flex; align-items: flex-start; gap: 16px; }
+.budget-modal .bp-main { flex: 1; min-width: 0; }
+.budget-modal .bp-table th,
+.budget-modal .bp-table td { vertical-align: middle; }
+.budget-modal .bp-table tbody td { padding-top: 6px; padding-bottom: 6px; }
+.budget-modal .bp-table .num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.budget-modal .bp-cat-row td { padding-top: 10px; padding-bottom: 10px; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; color: var(--color-text-secondary); background: var(--color-bg-subtle); }
+.budget-modal .bp-sub { padding-left: 18px; font-weight: 500; }
+.budget-modal .bp-sub-child-row .bp-sub { padding-left: 36px; font-weight: 400; color: var(--color-text-secondary); }
+.budget-modal .bp-spent { color: var(--color-text-secondary); }
+.budget-modal .bp-subtotal-row td { font-weight: 700; color: var(--color-primary); background: var(--color-bg-subtle); border-top: 1px solid var(--color-border); }
+.budget-modal .bp-entry-row td { color: var(--color-text-secondary); background: var(--color-bg); border-top: none; }
+.budget-modal .bp-item { padding-left: 36px; font-size: 0.82rem; }
+.budget-modal .bp-collection-sub .bp-sub-plansum { font-weight: 700; color: var(--color-primary); }
+.budget-modal .bp-table tfoot td { font-size: 0.95rem; background: var(--color-bg-subtle); border-top: 2px solid var(--color-border); }
+.budget-modal .bp-total { flex: 1; font-weight: 700; color: var(--color-primary); }
+
+.budget-modal .bp-money {
+    display: inline-flex;
+    align-items: center;
+    gap: 1px;
+    width: 128px;
+    padding: 3px 9px;
+    background: var(--color-bg);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+}
+.budget-modal .bp-money:focus-within { border-color: var(--color-primary); }
+.budget-modal .bp-money-sym { flex: 0 0 auto; font-size: 12px; color: var(--color-text-muted); }
+.budget-modal .bp-money input { width: 100%; padding: 1px 0; font-size: 0.85rem; text-align: right; color: var(--color-text); background: transparent; border: none; outline: none; font-variant-numeric: tabular-nums; }
+.budget-modal .bp-money:has(input:disabled) { background: var(--color-bg-subtle); }
+.budget-modal .bp-money input:disabled { color: var(--color-text-muted); }
+.budget-modal .bp-table .bp-note { min-width: 120px; }
+
+.budget-modal .bp-status-badge { margin-right: auto; padding: 2px 10px; font-size: 0.75rem; font-weight: 700; border-radius: var(--radius-full); }
+.budget-modal .bp-status-badge.draft { color: var(--color-warning); background: var(--color-warning-bg); }
+.budget-modal .bp-status-badge.final { color: var(--color-success); background: var(--color-success-bg); }
+
+/* Kalkulator (rechte Spalte) */
+.budget-modal .bp-calc {
+    position: sticky;
+    top: 0;
+    flex: 0 0 320px;
+    padding: 12px 14px;
+    background: var(--color-bg-subtle);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+}
+.budget-modal .bp-calc h3 { margin: 0; font-size: 0.95rem; color: var(--color-primary); }
+.budget-modal .bp-calc-card { margin-bottom: 6px; padding-bottom: 6px; border-bottom: 1px solid var(--color-border); }
+.budget-modal .bp-calc-card:last-child { margin-bottom: 0; padding-bottom: 0; border-bottom: none; }
+.budget-modal .bp-calc-cardhd { display: flex; align-items: center; gap: 6px; width: 100%; padding: 6px 0; text-align: left; background: none; border: none; cursor: pointer; }
+.budget-modal .bp-calc-chevron { flex-shrink: 0; width: 12px; font-size: 0.8rem; color: var(--color-text-muted); }
+.budget-modal .bp-calc-card.is-collapsed .bp-calc-cardbody { display: none; }
+.budget-modal .bp-calc-section { padding: 8px 0; border-bottom: 1px solid var(--color-border); }
+.budget-modal .bp-calc-section:last-of-type { border-bottom: none; }
+.budget-modal .bp-calc-title { margin-bottom: 4px; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: var(--color-text-muted); }
+.budget-modal .bp-calc-row { display: flex; justify-content: space-between; gap: 10px; padding: 2px 0; font-size: 0.85rem; }
+.budget-modal .bp-calc-row.bp-calc-sub { padding-left: 10px; color: var(--color-text-secondary); }
+.budget-modal .bp-calc-row.bp-calc-total { margin-top: 4px; padding-top: 5px; font-weight: 700; border-top: 1px dashed var(--color-border); }
+.budget-modal .bp-calc-row.bp-calc-done { padding-left: 6px; padding-right: 6px; color: var(--color-success); background: var(--color-success-bg); border-radius: var(--radius-sm); }
+.budget-modal .bp-calc-apply { width: 100%; margin-top: 10px; }
+.budget-modal .bp-calc-hint { margin: 8px 0 0; font-size: 0.72rem; color: var(--color-text-muted); }
+.budget-modal .bp-calc-count {
+    padding: 1px 10px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--color-primary);
+    background: rgba(var(--color-primary-rgb), 0.08);
+    border: none;
+    border-radius: var(--radius-full);
+    cursor: pointer;
+}
+.budget-modal .bp-calc-count:hover { background: rgba(var(--color-primary-rgb), 0.16); }
+
+/* Orchester-Kalkulator */
+.budget-modal .bp-orch-field { margin: 8px 0; }
+.budget-modal .bp-orch-field .field-input { width: 100%; }
+.budget-modal .bp-orch-prov { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 10px 0 4px; font-size: 0.85rem; }
+.budget-modal .bp-orch-prov .bp-orch-prov-pct { width: 60px; }
+.budget-modal .bp-orch-card.bp-prov-off .bp-orch-prov-pct { opacity: 0.4; pointer-events: none; }
+.budget-modal .bp-orch-card.bp-prov-off .bp-orch-prov-row { display: none; }
+.budget-modal .bp-orch-result { margin-top: 8px; }
+
+@media (max-width: 1100px) {
+    .budget-modal .bp-layout { flex-direction: column; }
+    .budget-modal .bp-calc { position: static; flex: 1 1 auto; width: 100%; }
+}
+
+/* Kalkulator-Popup (Dienst-Liste, am body, via modalManager) */
+.bp-calc-popup-modal { position: fixed; inset: 0; display: none; justify-content: center; }
+.bp-calc-popup-modal.modal-active { display: flex; }
+.bp-calc-popup-modal .bp-calc-popup {
+    display: flex;
+    flex-direction: column;
+    width: min(640px, 100%);
+    max-height: 100%;
+    overflow: hidden;
+    color: var(--color-text);
+    background: var(--color-bg-elevated);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-xl);
+}
+.bp-calc-popup-modal .bp-calc-popup-hd { display: flex; align-items: center; justify-content: space-between; padding: 12px 16px; border-bottom: 1px solid var(--color-border); }
+.bp-calc-popup-modal .bp-calc-popup-hd h3 { margin: 0; font-size: 1rem; color: var(--color-primary); }
+.bp-calc-popup-modal .bp-calc-popup-close { font-size: 1.5rem; line-height: 1; color: var(--color-text-muted); background: transparent; border: none; cursor: pointer; }
+.bp-calc-popup-modal .bp-calc-list { padding: 6px 0; overflow-y: auto; }
+.bp-calc-popup-modal .bp-calc-list-row {
+    display: grid;
+    grid-template-columns: 150px 80px 1fr auto;
+    align-items: center;
+    gap: 10px;
+    padding: 7px 16px;
+    font-size: 0.85rem;
+    border-bottom: 1px solid var(--color-border-light);
+}
+.bp-calc-popup-modal .bp-calc-list-date { white-space: nowrap; }
+.bp-calc-popup-modal .bp-calc-list-time { white-space: nowrap; color: var(--color-text-secondary); }
+.bp-calc-popup-modal .bp-calc-list-feast { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--color-text-secondary); }
+.bp-calc-popup-modal .bp-calc-list-choir,
+.bp-calc-popup-modal .bp-calc-list-sl { padding: 2px 9px; font-size: 0.75rem; white-space: nowrap; border-radius: var(--radius-full); }
+.bp-calc-popup-modal .bp-calc-list-choir { color: var(--color-accent-dark); background: var(--color-bg-active); }
+.bp-calc-popup-modal .bp-calc-list-sl { color: var(--color-primary); background: rgba(var(--color-primary-rgb), 0.08); }
+
+/* ============================================================
+   RESPONSIVE (Modale)
+   ============================================================ */
+@media (max-width: 720px) {
+    .budget-modal .budget-form-row { grid-template-columns: 1fr; }
+    
+    
+    .budget-modal .fr-vol-grid { grid-template-columns: 1fr; }
+}
+
+/* ============================================================
+   CHECK REQUEST — OLQA-Formular (CheckRequest.js, Stand 22.09.2026)
+   ============================================================ */
+
+
+
+
+
+
+
+
+
+
+
+
+/* Check Request (Reimbursement zusammengeführt): Kopf im Entwurf */
+
+
+
+
+/* Budget New: Bearbeiten + Löschen nebeneinander (das alte Budget hat nur den Papierkorb) */
+:where(#budgetnew-module) .budget-sub-table .budget-col-action { width: 76px; white-space: nowrap; }

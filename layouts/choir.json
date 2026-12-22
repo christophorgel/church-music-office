@@ -1,0 +1,342 @@
+{
+  "version": 6,
+  "name": "choir",
+  "modalTitle": "Choir Rehearsal",
+  "prefix": "choir",
+  "serviceTypeCode": 5,
+  "options": {
+    "showChoirMultiselect": true
+  },
+  "sections": [
+    {
+      "id": "sec_status",
+      "columns": 5,
+      "collapsible": false,
+      "fields": [
+        {
+          "id": "Uhrzeit",
+          "type": "time",
+          "label": "Start",
+          "dbKey": "Uhrzeit",
+          "column": 0
+        },
+        {
+          "id": "EndTime",
+          "type": "time",
+          "label": "End",
+          "dbKey": "EndTime",
+          "column": 1
+        },
+        {
+          "id": "NoRehearsal",
+          "type": "checkbox",
+          "label": "Cancelled (No Rehearsal)",
+          "dbKey": "NoRehearsal",
+          "column": 2
+        },
+        {
+          "id": "DressRehearsal",
+          "type": "checkbox",
+          "label": "Dress Rehearsal",
+          "dbKey": "DressRehearsal",
+          "column": 3
+        },
+        {
+          "id": "Location",
+          "type": "text",
+          "label": "Location (if not the usual room)",
+          "dbKey": "Location",
+          "placeholder": "e.g. Church",
+          "column": 4
+        }
+      ],
+      "flow": "row"
+    },
+    {
+      "id": "sec_music",
+      "title": "Music Selection",
+      "columns": 4,
+      "collapsible": false,
+      "fields": [
+        {
+          "id": "WarmUp",
+          "type": "readonly",
+          "label": "Warm-up",
+          "column": 0
+        },
+        {
+          "id": "ServiceMusicSlot",
+          "type": "readonly",
+          "label": "Piece 1 · Service music",
+          "column": 0
+        },
+        {
+          "id": "Piece1",
+          "type": "music-select",
+          "registryKey": "Piece1",
+          "label": "Piece 2",
+          "dbKey": "ChoirPiece1",
+          "column": 0
+        },
+        {
+          "id": "Piece2",
+          "type": "music-select",
+          "registryKey": "Piece2",
+          "label": "Piece 3",
+          "dbKey": "ChoirPiece2",
+          "column": 0
+        },
+        {
+          "id": "Piece3",
+          "type": "music-select",
+          "registryKey": "Piece3",
+          "label": "Piece 4",
+          "dbKey": "ChoirPiece3",
+          "column": 0
+        },
+        {
+          "id": "Piece4",
+          "type": "music-select",
+          "registryKey": "Piece4",
+          "label": "Piece 5",
+          "dbKey": "ChoirPiece4",
+          "column": 0
+        },
+        {
+          "id": "Piece5",
+          "type": "music-select",
+          "registryKey": "Piece5",
+          "label": "Piece 6",
+          "dbKey": "ChoirPiece5",
+          "column": 0
+        },
+        {
+          "id": "WarmUpTime",
+          "type": "readonly",
+          "label": "Warm-up",
+          "column": 1
+        },
+        {
+          "id": "TimePair0",
+          "type": "time-pair",
+          "label": "Piece 1",
+          "pairIndex": 0,
+          "dbKeyVon": "ServiceMusicVon",
+          "dbKeyBis": "ServiceMusicBis",
+          "column": 1
+        },
+        {
+          "id": "TimePair1",
+          "type": "time-pair",
+          "label": "Piece 2",
+          "pairIndex": 1,
+          "dbKeyVon": "ChoirVon1",
+          "dbKeyBis": "ChoirBis1",
+          "column": 1
+        },
+        {
+          "id": "TimePair2",
+          "type": "time-pair",
+          "label": "Piece 3",
+          "pairIndex": 2,
+          "dbKeyVon": "ChoirVon2",
+          "dbKeyBis": "ChoirBis2",
+          "column": 1
+        },
+        {
+          "id": "TimePair3",
+          "type": "time-pair",
+          "label": "Piece 4",
+          "pairIndex": 3,
+          "dbKeyVon": "ChoirVon3",
+          "dbKeyBis": "ChoirBis3",
+          "column": 1
+        },
+        {
+          "id": "TimePair4",
+          "type": "time-pair",
+          "label": "Piece 5",
+          "pairIndex": 4,
+          "dbKeyVon": "ChoirVon4",
+          "dbKeyBis": "ChoirBis4",
+          "column": 1
+        },
+        {
+          "id": "TimePair5",
+          "type": "time-pair",
+          "label": "Piece 6",
+          "pairIndex": 5,
+          "dbKeyVon": "ChoirVon5",
+          "dbKeyBis": "ChoirBis5",
+          "column": 1
+        },
+        {
+          "id": "Piece6",
+          "type": "music-select",
+          "registryKey": "Piece6",
+          "label": "Piece 7",
+          "dbKey": "ChoirPiece6",
+          "column": 2
+        },
+        {
+          "id": "Piece7",
+          "type": "music-select",
+          "registryKey": "Piece7",
+          "label": "Piece 8",
+          "dbKey": "ChoirPiece7",
+          "column": 2
+        },
+        {
+          "id": "Piece8",
+          "type": "music-select",
+          "registryKey": "Piece8",
+          "label": "Piece 9",
+          "dbKey": "ChoirPiece8",
+          "column": 2
+        },
+        {
+          "id": "TimePair6",
+          "type": "time-pair",
+          "label": "Piece 7",
+          "pairIndex": 6,
+          "dbKeyVon": "ChoirVon6",
+          "dbKeyBis": "ChoirBis6",
+          "column": 3
+        },
+        {
+          "id": "TimePair7",
+          "type": "time-pair",
+          "label": "Piece 8",
+          "pairIndex": 7,
+          "dbKeyVon": "ChoirVon7",
+          "dbKeyBis": "ChoirBis7",
+          "column": 3
+        },
+        {
+          "id": "TimePair8",
+          "type": "time-pair",
+          "label": "Piece 9",
+          "pairIndex": 8,
+          "dbKeyVon": "ChoirVon8",
+          "dbKeyBis": "ChoirBis8",
+          "column": 3
+        },
+        {
+          "id": "SLDivider",
+          "type": "divider",
+          "label": "Section Leader Rehearsal",
+          "column": 2
+        },
+        {
+          "id": "SLPiece1",
+          "type": "music-select",
+          "registryKey": "SLPiece1",
+          "label": "SL Piece 1",
+          "dbKey": "SLPiece1",
+          "group": "section-leader",
+          "column": 2
+        },
+        {
+          "id": "SLPiece2",
+          "type": "music-select",
+          "registryKey": "SLPiece2",
+          "label": "SL Piece 2",
+          "dbKey": "SLPiece2",
+          "group": "section-leader",
+          "column": 2
+        },
+        {
+          "id": "SLPiece3",
+          "type": "music-select",
+          "registryKey": "SLPiece3",
+          "label": "SL Piece 3",
+          "dbKey": "SLPiece3",
+          "group": "section-leader",
+          "column": 2
+        },
+        {
+          "id": "SLDividerTime",
+          "type": "divider",
+          "label": "",
+          "column": 3
+        },
+        {
+          "id": "SLTimePair1",
+          "type": "time-pair",
+          "label": "SL Piece 1",
+          "pairIndex": 9,
+          "dbKeyVon": "SLVon1",
+          "dbKeyBis": "SLBis1",
+          "column": 3
+        },
+        {
+          "id": "SLTimePair2",
+          "type": "time-pair",
+          "label": "SL Piece 2",
+          "pairIndex": 10,
+          "dbKeyVon": "SLVon2",
+          "dbKeyBis": "SLBis2",
+          "column": 3
+        },
+        {
+          "id": "SLTimePair3",
+          "type": "time-pair",
+          "label": "SL Piece 3",
+          "pairIndex": 11,
+          "dbKeyVon": "SLVon3",
+          "dbKeyBis": "SLBis3",
+          "column": 3
+        }
+      ]
+    },
+    {
+      "id": "sec_notes",
+      "title": "Notes",
+      "columns": 1,
+      "collapsible": false,
+      "fields": [
+        {
+          "id": "Bemerkung",
+          "type": "textarea",
+          "label": "Notes",
+          "dbKey": "Bemerkung",
+          "column": 0,
+          "hideLabel": true
+        }
+      ]
+    }
+  ],
+  "behaviors": [
+    {
+      "name": "choir-multiselect",
+      "params": {
+        "showWarmUp": false
+      },
+      "position": "header"
+    },
+    {
+      "name": "sub-conductor",
+      "position": "header",
+      "adminOnly": true
+    },
+    {
+      "name": "time-validation",
+      "params": {
+        "pairCount": 11
+      }
+    },
+    {
+      "name": "rehearsal-print",
+      "position": "footer"
+    },
+    {
+      "name": "download-all",
+      "position": "footer"
+    },
+    {
+      "name": "rehearsal-service-music"
+    },
+    "move-pieces-up"
+  ],
+  "defaults": []
+}

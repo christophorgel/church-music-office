@@ -1,0 +1,211 @@
+/**
+ * /modules/Settings/css/general.css
+ * Settings → General (SettingsGeneral.js): Karten mit Feldern, Autosave-Status, Schalter.
+ * Basis (.settings-card, .field-*, .checkbox-inline, .btn) kommt aus _base.css / module-layout.css /
+ * main.css. Nur Tokens, gescoped auf #settings-module.
+ */
+
+:where(#settings-module) .gen-page .gen-cards {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+/* SearchableSelect-Dropdowns dürfen über den Kartenrand hinaus */
+:where(#settings-module) .gen-page .gen-card { overflow: visible; }
+
+:where(#settings-module) .gen-page .gen-card-body { padding: 0.9rem 1rem 1rem; }
+:where(#settings-module) .gen-page .gen-card-desc {
+    margin: 0 0 0.9rem;
+    max-width: 80ch;
+    font-size: 0.82rem;
+    line-height: 1.45;
+    color: var(--color-text-secondary);
+}
+
+
+:where(#settings-module) .gen-page .gen-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 0.9rem 1.25rem;
+    align-items: start;
+}
+:where(#settings-module) .gen-page .gen-field { min-width: 0; }
+:where(#settings-module) .gen-page .gen-field-wide { grid-column: 1 / -1; }
+
+/* Beschriftung + Speicher-Status in einer Zeile */
+:where(#settings-module) .gen-page .gen-field-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.5rem;
+    min-height: 1rem;
+}
+
+/* Kompakte Felder: die globale input[type=…]-Regel aus main.css ist spezifischer als .field-input */
+:where(#settings-module) .gen-page .field-input,
+:where(#settings-module) .gen-page .field-select {
+    width: 100%;
+    min-width: 0;
+    height: 34px;
+    box-sizing: border-box;
+    padding: 0 0.6rem;
+    font-size: 0.875rem;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+}
+:where(#settings-module) .gen-page .field-select { padding-right: 1.6rem; background-position: right 8px center; }
+
+/* SearchableSelect an die Feldhöhe angleichen (Farben setzt die Komponente selbst) */
+:where(#settings-module) .gen-page .searchable-select-input {
+    height: 34px;
+    box-sizing: border-box;
+    padding-top: 0;
+    padding-bottom: 0;
+    font-size: 0.875rem;
+    border-radius: var(--radius-sm);
+}
+
+:where(#settings-module) .gen-page .gen-hint {
+    margin: 0.3rem 0 0;
+    font-size: 0.78rem;
+    line-height: 1.4;
+    color: var(--color-text-secondary);
+}
+:where(#settings-module) .gen-page .gen-link-btn {
+    padding: 0;
+    font: inherit;
+    font-weight: 600;
+    color: var(--color-primary);
+    background: none;
+    border: none;
+    text-decoration: underline;
+    cursor: pointer;
+}
+:where(#settings-module) .gen-page .field-group label.gen-allusers {
+    margin-top: 0.35rem;
+    font-size: 0.78rem;
+    font-weight: 400;
+    text-transform: none;
+    letter-spacing: normal;
+    color: var(--color-text-secondary);
+}
+:where(#settings-module) .gen-page .gen-allusers input { width: 14px; height: 14px; }
+
+/* ---------------- Autosave-Status ---------------- */
+:where(#settings-module) .gen-page .gen-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    font-size: 0.72rem;
+    font-weight: 600;
+    white-space: nowrap;
+    color: var(--color-text-muted);
+}
+:where(#settings-module) .gen-page .gen-status:empty { display: none; }
+:where(#settings-module) .gen-page .gen-status.is-saved { color: var(--color-success); }
+:where(#settings-module) .gen-page .gen-status.is-error { color: var(--color-error); }
+:where(#settings-module) .gen-page .gen-req { color: var(--color-error); font-weight: 700; }
+
+/* ---------------- Schalter ---------------- */
+:where(#settings-module) .gen-page .gen-switch-list { display: flex; flex-direction: column; }
+:where(#settings-module) .gen-page .gen-switch-row {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.7rem 0;
+    border-bottom: 1px solid var(--color-border-light);
+}
+:where(#settings-module) .gen-page .gen-switch-row:first-child { padding-top: 0; }
+:where(#settings-module) .gen-page .gen-switch-row:last-child { border-bottom: none; padding-bottom: 0; }
+:where(#settings-module) .gen-page .gen-switch-text {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+}
+:where(#settings-module) .gen-page .gen-switch-label { font-size: 0.9rem; font-weight: 600; color: var(--color-text); }
+:where(#settings-module) .gen-page .gen-switch-hint { font-size: 0.78rem; line-height: 1.4; color: var(--color-text-secondary); }
+
+:where(#settings-module) .gen-page .gen-switch-state {
+    min-width: 5.5rem;
+    text-align: right;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--color-text-muted);
+}
+:where(#settings-module) .gen-page .gen-switch-state.is-on { color: var(--color-success); }
+
+:where(#settings-module) .gen-page .gen-switch {
+    position: relative;
+    display: inline-flex;
+    flex-shrink: 0;
+    width: 40px;
+    height: 22px;
+    cursor: pointer;
+}
+:where(#settings-module) .gen-page .gen-switch input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    opacity: 0;
+    cursor: pointer;
+}
+:where(#settings-module) .gen-page .gen-switch input:disabled { cursor: wait; }
+:where(#settings-module) .gen-page .gen-switch-track {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    background: var(--color-border);
+    border-radius: var(--radius-full);
+    transition: background-color 0.15s ease;
+    pointer-events: none;
+}
+:where(#settings-module) .gen-page .gen-switch-track::after {
+    content: '';
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: 16px;
+    height: 16px;
+    background: var(--color-bg-elevated);
+    border-radius: var(--radius-full);
+    box-shadow: var(--shadow-sm);
+    transition: transform 0.15s ease;
+}
+:where(#settings-module) .gen-page .gen-switch input:checked + .gen-switch-track { background: var(--color-success); }
+:where(#settings-module) .gen-page .gen-switch input:checked + .gen-switch-track::after { transform: translateX(18px); }
+:where(#settings-module) .gen-page .gen-switch input:focus-visible + .gen-switch-track {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+}
+:where(#settings-module) .gen-page .gen-switch input:disabled + .gen-switch-track { opacity: 0.6; }
+
+:where(#settings-module) .gen-page .gen-btn {
+    flex-shrink: 0;
+    height: 32px;
+    padding: 0 0.85rem;
+    font-size: 0.8rem;
+}
+
+@media (max-width: 600px) {
+    :where(#settings-module) .gen-page .gen-switch-state { display: none; }
+}
+
+/* ---------------- AI (Claude) ---------------- */
+:where(#settings-module) .gen-page .gen-ai-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    align-items: center;
+}
+:where(#settings-module) .gen-page .gen-ai-row .field-input { flex: 1 1 16rem; min-width: 0; }
+:where(#settings-module) .gen-page .gen-ai-state {
+    margin: 0 0 0.75rem;
+    font-size: 0.85rem;
+    line-height: 1.45;
+}
+:where(#settings-module) .gen-page .gen-ai-state.is-ok { color: var(--color-success); }
+:where(#settings-module) .gen-page .gen-ai-state.is-warn { color: var(--color-warning, var(--color-text-secondary)); }

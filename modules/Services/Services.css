@@ -1,0 +1,1174 @@
+/**
+ * /modules/Services/Services.css
+ * Services Module - Light Theme
+ */
+/* Generische Klassen (.btn, .modal-header, .form-group …) sind hier auf
+   :where(#tab-content…) begrenzt — sonst restylen sie bei aktivem Tab die
+   Shell und geteilte Modale (Sidebar-Button, Lader, Upload-, Mail-Dialog).
+   :where() hat Spezifität 0: die Kaskade im Modul bleibt unverändert.
+   Neue generische Regeln bitte genauso scopen. */
+
+/* ============================================
+   ROW VARIANTS
+   ============================================ */
+
+.ghost-row {
+    opacity: 0.55;
+    border-left: 4px dashed #9ca3af !important;
+    background-color: rgba(156, 163, 175, 0.08) !important;
+}
+.ghost-row:hover { opacity: 0.75; }
+.status-ghost {
+    background: rgba(156, 163, 175, 0.15);
+    color: #6b7280;
+    border: 1px dashed #9ca3af;
+    border-radius: 4px;
+    padding: 2px 6px;
+    font-size: 11px;
+}
+
+.wedding-unpaid-row {
+    background-color: rgba(153, 27, 27, 0.12) !important;
+    border-left: 4px solid #991b1b !important;
+}
+.wedding-unpaid-row:hover {
+    background-color: rgba(153, 27, 27, 0.2) !important;
+}
+
+.with-choir-row {
+    background-color: rgba(34, 197, 94, 0.08) !important;
+}
+.with-choir-row:hover {
+    background-color: rgba(34, 197, 94, 0.14) !important;
+}
+
+.one-and-done-row {
+    background-color: rgba(59, 130, 246, 0.08) !important;
+}
+.one-and-done-row:hover {
+    background-color: rgba(59, 130, 246, 0.14) !important;
+}
+
+
+/* Dynamic choir color via CSS custom property */
+.choir-color-row {
+    background-color: color-mix(in srgb, var(--choir-row-color) 10%, transparent) !important;
+}
+.choir-color-row:hover {
+    background-color: color-mix(in srgb, var(--choir-row-color) 18%, transparent) !important;
+}
+
+.choir-rehearsal-row {
+    background-color: rgba(250, 204, 21, 0.1) !important;
+}
+.choir-rehearsal-row:hover {
+    background-color: rgba(250, 204, 21, 0.18) !important;
+}
+
+
+.liturgical-hint-row {
+    background-color: rgba(99, 102, 241, 0.04) !important;
+    opacity: 0.72;
+}
+.liturgical-hint-row td {
+    border-top: 1px dashed rgba(99, 102, 241, 0.2);
+    color: #9ca3af;
+    font-size: 0.83rem;
+}
+.liturgical-hint-row .hint-feast {
+    color: #c7d2fe;
+    font-style: italic;
+}
+.liturgical-hint-row .hint-label {
+    margin-right: 4px;
+    opacity: 0.6;
+}
+.liturgical-hint-row .hint-note {
+    font-size: 0.75rem;
+    color: #6b7280;
+    font-style: italic;
+}
+.liturgical-hint-row:hover {
+    opacity: 1;
+    background-color: rgba(99, 102, 241, 0.08) !important;
+}
+
+.no-rehearsal-row {
+    background-color: rgba(239, 68, 68, 0.08) !important;
+}
+.no-rehearsal-row:hover {
+    background-color: rgba(239, 68, 68, 0.12) !important;
+}
+
+.no-rehearsal-text {
+    color: var(--color-error);
+}
+
+/* ============================================
+   FEAST CELL
+   ============================================ */
+
+.feast-cell {
+    position: relative;
+    max-width: 320px;
+    min-width: 200px;
+}
+
+/* Wrapper für Text + Badges nebeneinander */
+.feast-cell > div {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+/* Text kann abgeschnitten werden */
+.feast-content {
+    flex: 1;
+    min-width: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* Badges werden nie abgeschnitten */
+.feast-badges {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    flex-shrink: 0;
+}
+
+/* ============================================
+   CELL ELEMENTS
+   ============================================ */
+
+.color-cell {
+    text-align: center;
+    width: 50px;
+}
+
+.color-dot {
+    display: inline-block;
+    width: 16px;
+    height: 16px;
+    border-radius: 4px;
+    border: 1px solid rgba(0, 0, 0, 0.1);
+    vertical-align: middle;
+}
+
+.rang-badge {
+    display: inline-block;
+    padding: 0.125rem 0.4rem;
+    background: var(--color-bg-subtle);
+    border: 1px solid var(--color-border-light);
+    border-radius: var(--radius-full);
+    font-size: 0.6rem;
+    font-weight: 500;
+    color: var(--color-text-secondary);
+    white-space: nowrap;
+}
+
+.status-badge {
+    display: inline-block;
+    padding: 0.125rem 0.5rem;
+    background: var(--color-bg-subtle);
+    border-radius: var(--radius-full);
+    font-size: 0.7rem;
+    font-weight: 500;
+    color: var(--color-text-muted);
+}
+
+.status-badge.status-sent {
+    background: #16a34a;
+    color: white;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+    border: 1px solid #15803d;
+}
+
+/* Status-Icon zusätzlich zur Farbe — WCAG-AA für Farbblinde. */
+.status-badge.status-sent::before {
+    content: '✓';
+    margin-right: 0.3em;
+    font-weight: 700;
+}
+
+/* ============================================
+   CHOIR LABELS & ANTHEM INDICATOR
+   ============================================ */
+
+.choir-label {
+    display: inline-block;
+    padding: 0.125rem 0.5rem;
+    border-radius: var(--radius-full);
+    font-size: 0.65rem;
+    font-weight: 600;
+    vertical-align: middle;
+    white-space: nowrap;
+}
+
+.choir-label.one-done {
+    background: rgba(59, 130, 246, 0.15);
+    color: #2563eb;
+}
+
+
+.anthem-indicator {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    font-size: 0.7rem;
+    vertical-align: middle;
+}
+
+.anthem-indicator.has-anthem {
+    background: rgba(34, 197, 94, 0.15);
+    color: #16a34a;
+}
+
+.anthem-indicator.no-anthem {
+    background: rgba(245, 158, 11, 0.15);
+    color: #d97706;
+}
+
+/* ============================================
+   CANTOR SELECT
+   ============================================ */
+
+.kantor-cell,
+.organist-cell {
+    min-width: 110px;
+    max-width: 130px;
+}
+
+.cantor-select,
+.organist-select {
+    width: 100%;
+    padding: 0.375rem 2rem 0.375rem 0.5rem;
+    border: 1px solid transparent;
+    border-radius: var(--radius-sm);
+    background-color: transparent;
+    font-size: 0.8rem;
+    color: var(--color-text);
+    cursor: pointer;
+    transition: all 0.15s ease;
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%236b7280' stroke-width='2'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' d='M19 9l-7 7-7-7' /%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 0.5rem center;
+    background-size: 14px;
+}
+
+.cantor-select:hover,
+.organist-select:hover {
+    background-color: var(--color-bg-subtle);
+    border-color: var(--color-border);
+}
+
+.cantor-select:focus,
+.organist-select:focus {
+    outline: none;
+    background-color: var(--color-bg);
+    border-color: var(--color-primary);
+}
+
+.cantor-select.has-value,
+.organist-select.has-value {
+    background-image: none;
+    padding-right: 0.5rem;
+}
+
+.cantor-name {
+    font-size: 0.85rem;
+    color: var(--color-text);
+    padding: 0.25rem 0;
+}
+
+/* ============================================
+   ACTIONS
+   ============================================ */
+
+.actions-cell {
+    white-space: nowrap;
+    text-align: right;          /* Edit + Löschen dicht zusammen am rechten Rand */
+    align-items: center;
+    justify-content: flex-end;
+    gap: 2px;
+    min-width: 70px;
+    padding-right: 0.25rem;
+}
+
+.btn-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    border: none;
+    border-radius: var(--radius-md);
+    background: transparent;
+    color: var(--color-text-muted);
+    cursor: pointer;
+    transition: all 0.15s ease;
+}
+
+.btn-icon:hover {
+    background: var(--color-bg-hover);
+    color: var(--color-primary);
+}
+
+.btn-icon svg {
+    width: 16px;
+    height: 16px;
+}
+
+/* ============================================
+   CLICKABLE STATUS
+   ============================================ */
+
+.clickable-status {
+    cursor: pointer;
+    transition: all 0.15s ease;
+}
+
+.clickable-status:hover {
+    transform: scale(1.05);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.status-empty {
+    color: var(--text-tertiary, #9ca3af);
+    padding: 2px 8px;
+    border-radius: 4px;
+}
+.status-empty:hover {
+    background: var(--accent-bg, #eff6ff);
+    color: var(--accent, #3b82f6);
+}
+
+/* ============================================
+   STATES
+   ============================================ */
+
+.loading-state,
+.empty-state,
+.error-state {
+    text-align: center;
+    padding: 3rem 1rem;
+    color: var(--color-text-muted);
+}
+
+.loading-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+}
+
+:where(#tab-content) .spinner {
+    width: 24px;
+    height: 24px;
+    border: 3px solid var(--color-border);
+    border-top-color: var(--color-primary);
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+}
+
+.spinner-large {
+    width: 40px;
+    height: 40px;
+    border: 4px solid var(--color-border-light, #e5e7eb);
+    border-top-color: var(--color-primary, #1e3a5f);
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+.error-state {
+    color: var(--color-error);
+}
+
+:where(#tab-content) .fade-out {
+    opacity: 0 !important;
+    pointer-events: none;
+}
+/* ============================================
+   RESPONSIVE
+   ============================================ */
+
+@media (max-width: 1024px) {
+    .toolbar-row {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    
+    .toolbar-group {
+        justify-content: center;
+    }
+}
+
+@media (max-width: 768px) {
+    .filter-bar {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    
+    /* Hide some columns on mobile — Spalten: 1 Date, 2 Time, 3 Service, 4 Cantor, 5 Organist,
+       6 Music, 7 Attendance, 8 Aktionen (Trenner-Zeilen haben nur eine Zelle und bleiben) */
+    .data-table th:nth-child(5),
+    .data-table td:nth-child(5),
+    .data-table th:nth-child(6),
+    .data-table td:nth-child(6) {
+        display: none;
+    }
+}
+
+/* ============================================
+   ROOM WARNING (Konzerte & spezielle Proben)
+   ============================================ */
+
+.needs-room-row {
+    animation: pulse-room-warning 2s ease-in-out infinite;
+    box-shadow: inset 0 0 0 2px rgba(185, 28, 28, 0.6);
+}
+
+.needs-room-row:hover {
+    animation: none;
+    background-color: rgba(185, 28, 28, 0.25) !important;
+}
+
+@keyframes pulse-room-warning {
+    0%, 100% { 
+        background-color: rgba(185, 28, 28, 0.12);
+    }
+    50% { 
+        background-color: rgba(185, 28, 28, 0.25);
+    }
+}
+
+.room-warning {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    font-size: 0.75rem;
+    background: rgba(185, 28, 28, 0.25);
+    color: #991b1b;
+    vertical-align: middle;
+}
+
+
+/* ============================================
+   FIND SUBSTITUTE BUTTON (Non-Admin)
+   ============================================ */
+
+.cantor-with-btn {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.cantor-with-btn .cantor-name {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    min-width: 0;
+}
+
+.btn-substitute {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 22px;
+    height: 22px;
+    padding: 0;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    background: transparent;
+    color: var(--color-text-muted);
+    cursor: pointer;
+    transition: all 0.15s ease;
+    font-size: 0.7rem;
+    flex-shrink: 0;
+}
+
+.btn-substitute:hover {
+    background: rgba(99, 102, 241, 0.1);
+    border-color: var(--color-primary);
+    color: var(--color-primary);
+}
+
+/* Normaler Benutzer: "Request Absence"-Button — deutlich hervorgehoben */
+.btn-request-absence {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 12px;
+    border: 1px solid #d97706;
+    border-radius: 999px;
+    background: #f59e0b;
+    color: #fff;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    font-size: 0.72rem;
+    font-weight: 700;
+    white-space: nowrap;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12);
+}
+
+.btn-request-absence:hover {
+    background: #d97706;
+    border-color: #b45309;
+}
+
+/* Zustand nach Klick (normales Mitglied): grün, Kreis mit Haken + "Absence" */
+.btn-absence-marked {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 12px;
+    border: 1px solid #16a34a;
+    border-radius: 999px;
+    background: #dcfce7;
+    color: #15803d;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    font-size: 0.72rem;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.btn-absence-marked:hover {
+    background: #bbf7d0;
+}
+
+.btn-absence-marked .absence-check {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: #16a34a;
+    color: #fff;
+    font-size: 0.62rem;
+    font-weight: 800;
+    line-height: 1;
+}
+
+.room-warning.clickable {
+    cursor: pointer;
+    transition: transform 0.15s ease;
+}
+
+.room-warning.clickable:hover {
+    transform: scale(1.2);
+}
+
+.user-view-select {
+    background: #1e2030;
+    color: #e5e7eb;
+    border: 1px solid rgba(251, 146, 60, 0.3);
+    border-radius: 4px;
+    padding: 2px 6px;
+    font-size: 0.8rem;
+    margin-left: 6px;
+    cursor: pointer;
+}
+
+.user-view-select:focus {
+    outline: none;
+    border-color: rgba(251, 146, 60, 0.6);
+}
+
+/* ============================================
+   CALENDAR VIEW
+   ============================================ */
+
+.services-calendar {
+    padding: 1rem;
+}
+
+.calendar-header {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+
+.calendar-title {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--color-text);
+    min-width: 180px;
+    text-align: center;
+}
+
+.calendar-nav {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    background: var(--color-bg);
+    color: var(--color-text-muted);
+    cursor: pointer;
+    transition: all 0.15s ease;
+}
+
+.calendar-nav:hover {
+    background: var(--color-bg-hover);
+    color: var(--color-primary);
+    border-color: var(--color-primary-light);
+}
+
+.calendar-nav svg {
+    width: 16px;
+    height: 16px;
+}
+
+.calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 1px;
+    background: var(--color-border-light);
+    border: 1px solid var(--color-border-light);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+}
+
+.calendar-weekday {
+    padding: 0.5rem;
+    font-size: 0.7rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    text-align: center;
+    color: var(--color-text-muted);
+    background: var(--color-bg-subtle);
+}
+
+.calendar-day {
+    min-height: 100px;
+    padding: 0.5rem;
+    background: var(--color-bg-elevated);
+    position: relative;
+    cursor: pointer;
+    transition: background 0.15s ease;
+}
+
+.calendar-day:hover {
+    background: var(--color-bg-hover);
+}
+
+.calendar-day.other-month {
+    background: var(--color-bg-subtle);
+}
+
+.calendar-day.other-month .calendar-date {
+    color: var(--color-text-muted);
+    opacity: 0.5;
+}
+
+.calendar-day.today {
+    background: rgba(99, 102, 241, 0.08);
+}
+
+.calendar-day.today .calendar-date {
+    background: var(--color-primary);
+    color: white;
+}
+
+.calendar-date {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: var(--color-text);
+    border-radius: 50%;
+    margin-bottom: 0.25rem;
+}
+
+.calendar-events {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.calendar-event {
+    padding: 0.2rem 0.4rem;
+    font-size: 0.65rem;
+    border-radius: var(--radius-sm);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    cursor: pointer;
+    transition: all 0.15s ease;
+}
+
+.calendar-event:hover {
+    transform: scale(1.02);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+/* Event Types */
+.calendar-event.event-mass {
+    background: rgba(34, 197, 94, 0.15);
+    color: #16a34a;
+    border-left: 2px solid #16a34a;
+}
+
+.calendar-event.event-rehearsal {
+    background: rgba(250, 204, 21, 0.15);
+    color: #ca8a04;
+    border-left: 2px solid #eab308;
+}
+
+.calendar-event.event-section-rehearsal {
+    background: rgba(236, 72, 153, 0.15);
+    color: #db2777;
+    border-left: 2px solid #ec4899;
+}
+
+.calendar-event.event-funeral {
+    background: rgba(107, 114, 128, 0.15);
+    color: #4b5563;
+    border-left: 2px solid #6b7280;
+}
+
+.calendar-event.event-wedding {
+    background: rgba(236, 72, 153, 0.15);
+    color: #be185d;
+    border-left: 2px solid #ec4899;
+}
+
+.calendar-event.event-concert {
+    background: rgba(139, 92, 246, 0.15);
+    color: #7c3aed;
+    border-left: 2px solid #8b5cf6;
+}
+
+.calendar-event.event-school {
+    background: rgba(59, 130, 246, 0.15);
+    color: #2563eb;
+    border-left: 2px solid #3b82f6;
+}
+
+.calendar-event.event-with-choir {
+    background: rgba(34, 197, 94, 0.25);
+    border-left: 3px solid #16a34a;
+}
+
+.calendar-event.event-no-rehearsal {
+    background: rgba(239, 68, 68, 0.15);
+    color: #dc2626;
+    border-left: 2px solid #ef4444;
+    text-decoration: line-through;
+}
+
+/* More events indicator */
+.calendar-more {
+    font-size: 0.6rem;
+    color: var(--color-text-muted);
+    text-align: center;
+    padding: 0.2rem;
+    cursor: pointer;
+}
+
+/* Tag-Info im Kalender (z.B. „Office Closed") — Verwaltung im Jahreskalender */
+.calendar-daymarker {
+    font-size: 0.62rem;
+    font-weight: 600;
+    color: var(--color-primary, #1e3a5f);
+    background: rgba(99, 102, 241, 0.12);
+    border-radius: 4px;
+    padding: 1px 4px;
+    margin: 1px 0 3px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.calendar-more:hover {
+    color: var(--color-primary);
+    text-decoration: underline;
+}
+
+/* Past days when showPast is off */
+.calendar-day.past-day {
+    opacity: 0.5;
+}
+
+.calendar-day.past-day .calendar-events {
+    display: none;
+}
+
+/* ============================================
+   FILTER TOGGLE - responsive adjustments
+   ============================================ */
+
+.filter-toggle {
+    display: none; /* Now using filter-right instead */
+}
+
+@media (max-width: 768px) {
+    .filter-right {
+        flex-wrap: wrap;
+        justify-content: flex-end;
+    }
+
+    .calendar-day {
+        min-height: 80px;
+        padding: 0.25rem;
+    }
+
+    .calendar-date {
+        width: 20px;
+        height: 20px;
+        font-size: 0.7rem;
+    }
+
+    .calendar-event {
+        font-size: 0.55rem;
+        padding: 0.15rem 0.25rem;
+    }
+}
+/* ── Tagesgruppierung ohne Querlinien: Datum pro Tag nur einmal (renderRow showDate).
+   Wochen-Schiene links: jede Kalenderwoche (= Wochenend-Block) bekommt am linken Rand der
+   ersten Zelle einen vertikalen Strich; die Farbe wechselt pro Woche (wk-alt) → so sind
+   aufeinanderfolgende Wochenenden klar voneinander abgesetzt, ohne unruhige Trennlinien. ── */
+/* Wochen-Schiene als inset-Schatten (nicht border-left) → wird pro Zelle abgeschnitten und
+   ergibt am Zeilenrand die kleine Unterbrechung zwischen jedem Eintrag. */
+#servicesTable tbody tr td:first-child { box-shadow: inset 3px 0 0 0 rgba(30,58,95,0.13); }
+#servicesTable tbody tr.wk-alt td:first-child { box-shadow: inset 3px 0 0 0 rgba(30,58,95,0.38); }
+/* Liturgische Saison: gleiche Stelle + Optik, nur Saison-Farbe (überschreibt die Wochen-Schiene).
+   Nur bei Messen (data-Attribut ist bei Chorproben leer). */
+#servicesTable tbody tr[data-liturgical-season="ADVENT"]    td:first-child { box-shadow: inset 3px 0 0 0 #6b21a8; }
+#servicesTable tbody tr[data-liturgical-season="CHRISTMAS"] td:first-child { box-shadow: inset 3px 0 0 0 #d4a017; }
+#servicesTable tbody tr[data-liturgical-season="LENT"]      td:first-child { box-shadow: inset 3px 0 0 0 #7c3aed; }
+#servicesTable tbody tr[data-liturgical-season="EASTER"]    td:first-child { box-shadow: inset 3px 0 0 0 #eab308; }
+#servicesTable tbody tr[data-liturgical-season="HOLY_WEEK"] td:first-child { box-shadow: inset 3px 0 0 0 #b91c1c; }
+#servicesTable tbody td.day-col { white-space: nowrap; }   /* gleiche Farbe wie die übrigen Zellen (z.B. Uhrzeit) */
+/* Feast inline bearbeiten (Doppelklick) */
+.feast-edit-input { width: 100%; box-sizing: border-box; padding: 3px 6px; font: inherit; border: 1px solid var(--color-primary, #1e3a5f); border-radius: 4px; background: #fff; color: var(--color-text, #222); }
+#servicesTable tbody .feast-text { cursor: text; }
+/* „Nicht zuständig": Inhalt ausgrauen, aber Datum/Wochentag klar lassen */
+#servicesTable tbody tr.not-responsible td:not(.day-col) { opacity: .5; }
+#servicesTable tbody tr.not-responsible td.day-col { opacity: 1; }
+/* Nicht mehr im Pfarrkalender: Zeile ausgrauen, der Hinweis bleibt klar lesbar */
+#servicesTable tbody tr.calendar-gone td:not(.day-col):not(.feast-cell) { opacity: .45; }
+#servicesTable tbody tr.calendar-gone .feast-text { opacity: .45; text-decoration: line-through; }
+#servicesTable tbody .cal-gone-note { display: inline-block; margin-left: 8px; padding: 1px 8px; border-radius: 10px; font-size: 12px; font-weight: 600; color: #8a4b00; background: #fff1d6; border: 1px solid #f0c987; cursor: help; }
+
+/* Tag-Info-Banner-Zeile */
+/* Tag-Info als eigene Zeile (📌 unter „Feast"). Helles Theme → dunkle, lesbare Farben. */
+#servicesTable tr.day-marker-row td { background: rgba(99,102,241,0.10); }
+.day-banner-icon { margin-right: 6px; }
+.day-banner-text { font-weight: 700; color: var(--color-primary, #1e3a5f); letter-spacing: .3px; }
+.day-banner-note { margin-left: 10px; color: var(--color-text-muted, #6b7280); font-size: 12px; }
+.day-banner-edit, .day-marker-btn, .hint-action {
+    background: none; border: none; cursor: pointer; color: #8b91a7; font-size: 13px;
+    padding: 2px 5px; border-radius: 4px; line-height: 1;
+}
+.day-banner-edit { margin-left: 10px; }
+.day-marker-btn { opacity: 0; margin-left: 6px; transition: opacity .12s; }
+#servicesTable tbody tr:hover .day-marker-btn { opacity: .55; }
+.day-marker-btn.has-marker { opacity: .9; }
+.day-marker-btn:hover, .day-banner-edit:hover, .hint-action:hover { color: #fff; background: rgba(255,255,255,0.1); }
+.hint-action.hint-hide:hover { background: #dc2626; color: #fff; }
+.hint-actions { white-space: nowrap; text-align: right; }
+
+/* ── „Nicht zuständig": Inhalt ausgegraut (Datum/Wochentag bleibt klar, s. day-col oben) ── */
+#servicesTable tbody tr.not-responsible .feast-text { text-decoration: line-through; text-decoration-color: rgba(255,255,255,.35); }
+#servicesTable tbody tr.not-responsible:hover td:not(.day-col) { opacity: .72; }
+.not-resp-badge { font-size: 12px; opacity: .9; cursor: help; }
+
+/* „No Music provided"-Vermerk in der Cantor-Spalte */
+#servicesTable .no-music-tag { font-style: italic; color: #8b91a7; font-size: 12px; }
+
+/* Badge vor der Uhrzeit (Dienste.Badge), z. B. „🎺 Brass Ensemble" */
+.date-cell { white-space: nowrap; }
+.svc-badge { display: inline-flex; align-items: center; gap: 2px; margin-left: 4px; padding: 1px 8px; border-radius: 999px;
+  background: #fef3c7; color: #92400e; border: 1px solid #fcd34d; font-size: 0.78rem; font-weight: 600; line-height: 1.5;
+  font-family: inherit; cursor: default; }
+button.svc-badge { cursor: pointer; }
+.svc-badge-add { margin-left: 4px; width: 18px; height: 18px; border-radius: 50%; border: 1px dashed #cbd5e1; background: transparent;
+  color: #94a3b8; font-size: 12px; line-height: 1; cursor: pointer; opacity: 0; transition: opacity .15s; padding: 0; }
+tr:hover .svc-badge-add, .svc-badge-add:focus-visible { opacity: 1; }
+.svc-badge-overlay { position: fixed; inset: 0; display: none; align-items: flex-start; justify-content: center; padding: 12vh 16px 16px; }
+.svc-badge-overlay.modal-active { display: flex; }
+.svc-badge-box { background: var(--color-surface, #fff); border-radius: 12px; padding: 18px 20px; width: min(420px, 92vw);
+  box-shadow: 0 20px 50px rgba(0,0,0,.25); display: flex; flex-direction: column; gap: 10px; }
+.svc-badge-title { font-weight: 700; font-size: 1.05rem; }
+.svc-badge-sub { color: #64748b; font-size: .85rem; }
+.svc-badge-picks { display: flex; flex-wrap: wrap; gap: 6px; }
+.svc-badge-pick { border: 1px solid #fcd34d; background: #fffbeb; color: #92400e; border-radius: 999px; padding: 2px 10px; font-size: .8rem; cursor: pointer; }
+.svc-badge-actions { display: flex; align-items: center; gap: 8px; margin-top: 4px; }
+.svc-badge-spacer { flex: 1; }
+
+/* Dress Rehearsal: wichtiger Termin — kraeftiges Violett statt Proben-Gelb */
+.dress-rehearsal-row td { background: rgba(124, 58, 237, 0.12) !important; }
+.dress-rehearsal-row td:first-child { box-shadow: inset 4px 0 0 #7c3aed; }
+.dress-rehearsal-row .feast-text { color: #6d28d9; font-weight: 700; }
+.calendar-event.event-dress-rehearsal { background: rgba(124, 58, 237, 0.18); color: #6d28d9; border-left: 3px solid #7c3aed; font-weight: 700; }
+
+/* School Service: „School" in der Kantor-Spalte, bündig mit dem Text der Kantor-Auswahl (padding 0.5rem + 1px Rahmen) */
+.school-cantor {
+    display: inline-block;
+    padding-left: calc(0.5rem + 1px);
+    font-size: 0.8rem;
+    color: var(--color-text);
+}
+
+/* Zusätzliche Musiker unter dem Anlass (Hochzeit/Beerdigung) */
+.feast-musicians { margin-top: 2px; font-size: 0.72rem; color: var(--color-text-secondary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 320px; }
+
+/* Attendance-Spalte (Admin): Zähler als ruhige Pille, offene Bestätigung als deutlicher Button */
+.att-chip,
+.att-confirm {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    height: 26px;
+    padding: 0 11px;
+    border-radius: var(--radius-pill, 999px);
+    font-size: 0.74rem;
+    font-weight: 600;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background .15s, border-color .15s, box-shadow .15s;
+}
+.att-chip { border: 1px solid transparent; background: transparent; color: var(--color-text-muted); font-weight: 500; }
+.att-chip:hover { border-color: var(--color-border); background: var(--color-bg-elevated, #fff); color: var(--color-text); }
+.att-chip--absent { border-color: transparent; background: var(--color-error-bg); color: var(--color-error); }
+.att-chip--pending { border-color: transparent; background: var(--color-warning-bg); color: #92400e; }
+.att-chip--ok { border-color: transparent; background: var(--color-success-bg); color: var(--color-success); }
+.att-chip--absent:hover, .att-chip--pending:hover, .att-chip--ok:hover { border-color: currentColor; color: inherit; }
+.att-confirm {
+    border: 1px solid #d97706;
+    background: #f59e0b;
+    color: #fff;
+    font-weight: 700;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, .12);
+}
+.att-confirm::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: #fff; opacity: .9; }
+.att-confirm:hover { background: #d97706; border-color: #b45309; }
+
+
+/* ============================================================
+   LISTE NEU (29.09.2026): Wochen-Trenner, Wochenend-Block, Aufgaben-Leiste,
+   einzeilige Zeilen, Kantor/Organist „Missing". Vorbild: Vorschau „Services (Preview)".
+   ============================================================ */
+#servicesTable td.date-cell, #servicesTable td.time-cell { white-space: nowrap; }
+#servicesTable td.date-cell { font-weight: 600; color: var(--color-text); }
+#servicesTable td.time-cell { color: var(--color-text-secondary); font-variant-numeric: tabular-nums; }
+#servicesTable tbody tr.is-past:not(.needs-confirm) td { opacity: .6; }
+#servicesTable tbody tr.needs-confirm td { background: #fffbeb; }
+#servicesTable .feast-same { display: none; }   /* Sonntags-Anlass steht im Wochen-Trenner */
+#servicesTable .feast-cell .color-dot { width: 10px; height: 10px; vertical-align: -1px; }
+
+/* Wochen-Trenner — haftet beim Scrollen unter dem Tabellenkopf */
+#servicesTable tr.svc-week-row td {
+    position: sticky; top: 0; z-index: 2;
+    padding: 9px 14px; background: #f1f5f9; border-top: 1px solid #e2e8f0; border-bottom: 1px solid #e2e8f0;
+    box-shadow: none !important;
+}
+#servicesTable .svc-week-dot { display: inline-block; width: 12px; height: 12px; border-radius: 50%; vertical-align: -2px; margin-right: 8px; box-shadow: inset 0 0 0 1px rgb(0 0 0 / .12); }
+#servicesTable .svc-week-date { font-size: 0.72rem; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: #64748b; margin-right: 8px; }
+#servicesTable .svc-week-feast { font-weight: 700; color: #0f172a; margin-right: 6px; }
+
+/* Wochenend-Block: Kopfzeile zum Auf-/Zuklappen, Messen mit Schiene links */
+#servicesTable tr.svc-weekend-row td {
+    padding: 6px 14px 6px 11px; cursor: pointer; background: var(--brand-softer, #fffdf7);
+    border-left: 3px solid var(--brand-gold); box-shadow: none !important;
+    font-size: 0.72rem; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--brand-deep, #7a5c00);
+}
+#servicesTable tr.svc-weekend-row:hover td { background: var(--brand-soft, #fbf3dc); }
+#servicesTable .svc-weekend-sum { margin-left: 6px; font-weight: 600; letter-spacing: 0; text-transform: none; color: #64748b; }
+#servicesTable .svc-sum-warn { color: #b45309; }
+#servicesTable .svc-sum-alert { color: #dc2626; }
+#servicesTable .svc-caret { display: inline-block; width: 12px; }
+#servicesTable tbody tr.weekend-mass td { background: #fffdf7; }
+#servicesTable tbody tr.weekend-mass.needs-confirm td { background: #fffbeb; }
+#servicesTable tbody tr.weekend-mass td:first-child { box-shadow: inset 3px 0 0 0 var(--brand-gold) !important; }
+
+/* Kantor/Organist: noch nicht eingetragen → rot; „— None —" bewusst keiner → neutral */
+#servicesTable select.is-missing { color: #dc2626 !important; border-color: #fca5a5 !important; background-color: #fef2f2 !important; font-weight: 600; }
+
+/* Aufgaben-Leiste */
+.svc-action-bar { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 12px; }
+.svc-action-bar[hidden] { display: none; }
+.svc-action {
+    display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 12px; border-radius: 999px;
+    border: 1px solid transparent; font-size: 0.8rem; cursor: pointer; white-space: nowrap;
+}
+.svc-action strong { font-size: 0.95rem; }
+.svc-action--warn { background: #fef3c7; color: #92400e; }
+.svc-action--alert { background: var(--color-error-bg); color: var(--color-error); }
+.svc-action--info { background: #e0e7ff; color: #3730a3; }
+.svc-action.is-zero { background: #f1f5f9; color: #94a3b8; }
+.svc-action.is-on { border-color: currentColor; }
+.svc-action--plain { background: #fff; border-color: #cbd5e1; color: #334155; }
+/* Chor-Badges direkt hinter dem Anlass (im Wochenend-Block ohne Anlass: ganz links) */
+#servicesTable .feast-content { flex: 0 1 auto; }
+
+/* ── Monat: ‹ October 2026 › + Monatsauswahl (29.09.2026) ── */
+.month-nav { position: relative; display: flex; align-items: center; gap: 6px; }
+.month-nav-btn {
+    width: 34px; height: 36px; border: 1px solid var(--color-border); border-radius: 8px; background: var(--color-bg-elevated, #fff);
+    color: var(--color-text-secondary); font-size: 1.2rem; line-height: 1; cursor: pointer;
+}
+.month-nav-btn:hover { border-color: var(--color-text-muted); color: var(--color-text); }
+.month-nav-label {
+    min-width: 150px; height: 36px; padding: 0 12px; border: 1px solid transparent; border-radius: 8px; background: transparent;
+    font-size: 1rem; font-weight: 700; color: var(--color-primary); cursor: pointer;
+}
+.month-nav-label:hover, .month-nav-label[aria-expanded="true"] { background: var(--color-bg-subtle); border-color: var(--color-border); }
+.month-nav-label::after { content: ' ▾'; font-size: 0.7rem; color: var(--color-text-muted); }
+.month-picker {
+    position: absolute; top: calc(100% + 6px); left: 0; z-index: 50; width: 300px;
+    padding: 10px 12px; background: #fff; border: 1px solid var(--color-border); border-radius: 12px;
+    box-shadow: 0 10px 30px rgb(15 23 42 / .15);
+}
+.month-picker[hidden] { display: none; }
+.mp-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
+.mp-year-label { font-size: 0.95rem; font-weight: 700; color: var(--color-primary); }
+.mp-nav {
+    width: 30px; height: 30px; border: 1px solid var(--color-border); border-radius: 8px; background: #fff;
+    color: var(--color-text-secondary); font-size: 1.1rem; line-height: 1; cursor: pointer;
+}
+.mp-nav:hover { border-color: var(--color-text-muted); color: var(--color-text); }
+.mp-months { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; }
+.mp-month {
+    height: 32px; border: 1px solid transparent; border-radius: 8px; background: transparent;
+    font-size: 0.82rem; color: #cbd5e1; cursor: pointer;
+}
+.mp-month.has-services { color: var(--color-text); font-weight: 600; background: var(--color-bg-subtle); }
+.mp-month:hover { border-color: var(--color-text-muted); }
+.mp-month.is-today { border-color: var(--brand-gold); }
+.mp-month.is-current { background: var(--color-primary); color: #fff; }
+
+/* ── Meetings & „Mine" (früher Year Calendar, 29.09.2026) ── */
+#servicesTable tr.meeting-row td { background: #f5f3ff; }
+#servicesTable tr.meeting-row.is-past td { opacity: .6; }
+#servicesTable .meeting-cell { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 0; }
+#servicesTable .meeting-title { font-weight: 600; color: #4c1d95; }
+#servicesTable .meeting-meta { margin-left: 8px; font-size: 0.78rem; color: var(--color-text-secondary); }
+/* Events (Mitarbeiter unterwegs) und Payroll-Deadlines (Timesheets), seit 30.09.2026 */
+#servicesTable tr.meeting-row.is-event td { background: #ecfeff; }
+#servicesTable tr.meeting-row.is-event .meeting-title { color: #155e75; }
+/* Pending (noch nicht bestätigt, 21.10.2026) */
+#servicesTable tr.meeting-row.is-pending .meeting-title { font-style: italic; opacity: .75; }
+#servicesTable tr.meeting-row .meeting-pending { display: inline-block; margin-left: 6px; padding: 1px 7px; border: 1px dashed #d97706;
+    border-radius: 999px; font-size: 11px; font-weight: 600; color: #b45309; background: #fffbeb; vertical-align: 1px; }
+#servicesTable tr.meeting-row.is-deadline td { background: #fff7ed; }
+#servicesTable tr.meeting-row.is-deadline .meeting-title { color: #9a3412; }
+.filter-btn.mine-toggle.active { background: var(--color-primary); color: #fff; border-color: var(--color-primary); }
+
+/* „👁 Show“ — Zeilenarten ein-/ausblenden (seit 30.09.2026) */
+.svc-show-wrap { position: relative; display: inline-block; }
+.svc-show-pop { position: absolute; top: calc(100% + 6px); right: 0; z-index: 50; min-width: 250px; padding: 10px 12px; background: var(--color-bg-elevated, #fff); border: 1px solid var(--color-border); border-radius: 8px; box-shadow: var(--shadow-lg, 0 8px 24px rgba(0,0,0,.12)); }
+.svc-show-pop[hidden] { display: none; }
+.svc-show-pop label { display: flex; align-items: center; gap: 8px; padding: 4px 0; font-size: 13px; cursor: pointer; white-space: nowrap; }
+.svc-show-title { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; color: var(--color-text-secondary); margin-bottom: 4px; }
+.svc-show-hint { margin-top: 6px; font-size: 11px; color: var(--color-text-secondary); }
+#servicesTable tr.meeting-row.is-audition td { background: #fdf4ff; }
+#servicesTable tr.meeting-row.is-audition .meeting-title { color: #86198f; }
+/* Externe Konzerte (Menü Concerts): Proben/Aufführungen fremder Gruppen */
+#servicesTable tr.meeting-row.is-concert td { background: #fff7ed; }
+#servicesTable tr.meeting-row.is-concert .meeting-title { color: #9a3412; }
+
+/* Anfragen an Kantoren/Organisten (📞, seit 30.09.2026) */
+.person-req-wrap { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.person-req-wrap .prw-row { display: flex; align-items: center; gap: 4px; min-width: 0; }
+.person-req-wrap .prw-row > select { flex: 1 1 auto; min-width: 0; }
+.btn-req { flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center; width: 26px; height: 26px; padding: 0; border: 1px solid var(--color-border); border-radius: 6px; background: var(--color-bg-elevated, #fff); cursor: pointer; font-size: 13px; }
+.btn-req:hover { border-color: var(--color-primary, #1e3a5f); }
+.req-modal { width: min(820px, calc(100vw - var(--sidebar-w, 0px) - 32px)); padding: 18px 20px; }
+.req-modal .req-hd { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; margin-bottom: 10px; }
+.req-modal .req-title { font-size: 1.05rem; font-weight: 700; color: var(--color-primary); }
+.req-modal .req-sub { font-size: 0.82rem; color: var(--color-text-secondary); }
+.req-modal .req-x { width: 32px; height: 32px; border: 0; border-radius: 50%; background: var(--color-bg-hover, #f1f5f9); color: var(--color-text-secondary); font-size: 20px; cursor: pointer; }
+.req-modal .req-body { max-height: 52vh; overflow-y: auto; border: 1px solid var(--color-border); border-radius: 8px; }
+.req-modal .req-table { margin: 0; }
+.req-modal .req-table td { vertical-align: middle; padding: 6px 8px; font-size: 13px; }
+.req-modal .req-name { font-weight: 600; }
+.req-modal .req-text { border: 0; background: none; padding: 0 2px; font-size: 14px; line-height: 1; cursor: pointer; opacity: .75; vertical-align: middle; }
+.req-modal .req-text:hover { opacity: 1; }
+.req-modal .req-assigned { font-size: 11px; font-weight: 600; color: #166534; background: #dcfce7; border-radius: 4px; padding: 1px 6px; margin-left: 4px; }
+.req-modal .req-chip { font-size: 12px; font-weight: 600; border-radius: 4px; padding: 2px 6px; white-space: nowrap; }
+.req-modal .req-chip.req-asked { background: #fef3c7; color: #92400e; }
+.req-modal .req-chip.req-declined { background: #fee2e2; color: #991b1b; }
+.req-modal .req-chip.req-accepted { background: #dcfce7; color: #166534; }
+.req-modal tr.req-declined .req-name { color: var(--color-text-secondary); text-decoration: line-through; }
+.req-modal .req-when { font-size: 11px; color: var(--color-text-secondary); }
+.req-modal .req-none { color: var(--color-text-secondary); }
+.req-modal .req-note .field-input { height: 30px; padding: 0 8px; font-size: 12px; width: 100%; box-sizing: border-box; }
+.req-modal .req-actions { white-space: nowrap; text-align: right; }
+.req-modal .req-actions button { height: 28px; min-width: 28px; margin-left: 2px; border: 1px solid var(--color-border); border-radius: 6px; background: var(--color-bg-elevated, #fff); cursor: pointer; font-size: 13px; }
+.req-modal .req-actions button:hover { border-color: var(--color-primary, #1e3a5f); }
+.req-modal .req-actions .req-assign { padding: 0 10px; background: #15803d; border-color: #15803d; color: #fff; font-weight: 600; }
+.req-modal .req-send { margin-top: 12px; padding: 12px; border: 1px dashed var(--color-border); border-radius: 8px; }
+.req-modal .req-send-hd { font-size: 13px; margin-bottom: 8px; line-height: 1.45; }
+.req-modal .req-link { background: none; border: 0; color: var(--color-primary, #1e3a5f); text-decoration: underline; cursor: pointer; font-size: 12px; padding: 0; margin-left: 6px; }
+.req-modal textarea.field-input { width: 100%; box-sizing: border-box; font-family: inherit; font-size: 13px; padding: 6px 8px; }
+.req-modal .req-send-ft { display: flex; justify-content: flex-end; margin-top: 8px; }
+/* Anfrage-Fenster v2: Name anklicken → Mail-Formular */
+.req-modal { width: min(720px, calc(100vw - var(--sidebar-w, 0px) - 32px)); }
+.req-modal .req-tip { font-size: 12px; color: var(--color-text-secondary); margin: -4px 0 8px; }
+.req-modal .req-body { max-height: 40vh; }
+.req-modal button.req-name { background: none; border: 0; padding: 0; font: inherit; font-weight: 600; color: var(--color-primary, #1e3a5f); cursor: pointer; text-align: left; }
+.req-modal button.req-name:hover { text-decoration: underline; }
+.req-modal tr.req-declined button.req-name { color: var(--color-text-secondary); text-decoration: line-through; }
+.req-modal tr.is-open td { background: #eff6ff; }
+.req-modal .req-to { font-size: 12px; color: var(--color-text-secondary); }
+.req-modal .req-warn { color: #b91c1c; }
+.req-modal .req-lbl { display: flex; flex-direction: column; gap: 4px; font-size: 12px; font-weight: 600; color: var(--color-text-secondary); margin-bottom: 8px; }
+.req-modal .req-lbl .field-input { font-weight: 400; font-size: 14px; }
+.req-modal .req-lbl input.field-input { height: 34px; padding: 0 10px; }
+.req-modal .req-lbl textarea.field-input { font-family: inherit; line-height: 1.45; padding: 8px 10px; }
+.req-modal .req-sig { font-size: 13px; padding: 8px 10px; border-left: 3px solid var(--color-border); margin-bottom: 8px; color: var(--color-text); }
+.req-modal .req-sig-hd { font-size: 11px; color: var(--color-text-secondary); margin-bottom: 4px; }
+.req-modal .req-sig img { max-width: 220px; height: auto; }
+.req-modal .req-check { display: flex; gap: 8px; align-items: center; font-size: 13px; }
+.req-modal .req-send-ft { gap: 8px; }
+/* Kantor steht für diese Art Dienst nicht zur Verfügung (Cantor availability) */
+.req-modal tr.req-na button.req-name { color: var(--color-text-secondary); font-weight: 500; }
+.req-modal .req-na-chip { font-size: 12px; color: var(--color-text-secondary); font-style: italic; }
+.btn-req[hidden] { display: none; }
+
+/* Abweichender Ort eines Termins (Dienste.Location, 24.10.2026) */
+.svc-location { display: inline-block; margin-left: 4px; padding: 1px 8px; border-radius: 999px; font-size: 0.72rem; font-weight: 700; color: #92400e; background: #fef3c7; white-space: nowrap; }
+
+/* 🎤 Zusatzsänger bei Sondermessen (SingerRequests.js, seit 31.10.2026) */
+.svc-singers { margin-left: 4px; padding: 1px 7px; border: 1px solid #fcd34d; border-radius: 999px; background: #fff; cursor: pointer; font-size: 11px; line-height: 1.5; }
+.svc-singers:hover { border-color: var(--color-primary, #1e3a5f); }
+.svc-singers-n { font-weight: 600; color: #166534; }
+.sreq-modal .sreq-summary { display: flex; flex-wrap: wrap; gap: 6px 14px; margin: 0 0 10px; font-size: 13px; }
+.sreq-modal .sreq-sum { padding: 3px 10px; border: 1px solid var(--color-border); border-radius: 999px; }
+.sreq-modal .sreq-y { color: #166534; font-weight: 600; }
+.sreq-modal .sreq-a { color: #92400e; }
+.sreq-modal .sreq-d { color: #991b1b; }
+.sreq-modal tr.sreq-group td { background: var(--color-bg-hover, #f1f5f9); font-weight: 700; font-size: 12px; text-transform: uppercase; letter-spacing: .04em; color: var(--color-text-secondary); padding: 4px 8px; }
+.sreq-modal .sreq-pick { width: 28px; }
+.sreq-modal .sreq-voice { font-size: 11px; color: var(--color-text-secondary); border: 1px solid var(--color-border); border-radius: 4px; padding: 0 4px; }
+.sreq-modal .sreq-tools { display: flex; align-items: center; gap: 8px; margin-top: 10px; }
+.sreq-modal .sreq-tools select { max-width: 260px; height: 34px; }
+.sreq-modal .sreq-spacer { flex: 1; }
+.sreq-modal .sreq-toggle { background: none; border: 0; color: var(--color-text-secondary); text-decoration: underline; cursor: pointer; font-size: 13px; padding: 0 4px; }
+#servicesTable tbody .cal-missing-note { display: inline-block; margin-left: 8px; padding: 1px 8px; border-radius: 10px; font-size: 12px; font-weight: 600; color: #1e40af; background: #e0ecff; border: 1px solid #a9c4f5; cursor: help; }

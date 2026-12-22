@@ -1,0 +1,171 @@
+/* /practice/practice.css — Übungsseite für Chormitglieder (öffentlich über Token, Handy zuerst) */
+
+:root {
+    --gold: #CC9500;
+    --gold-dark: #A87A00;
+    --navy: #1e3a5f;
+    --ink: #1f2937;
+    --muted: #6b7280;
+    --line: #e5e7eb;
+    --bg: #faf8f4;
+    --card: #ffffff;
+    --chip: #f3f4f6;
+    --note: #fff7ed;
+    --note-line: #fed7aa;
+}
+@media (prefers-color-scheme: dark) {
+    :root {
+        --ink: #e5e7eb; --muted: #9ca3af; --line: #374151; --bg: #111827; --card: #1f2937;
+        --chip: #374151; --note: #3b2f1a; --note-line: #78350f; --navy: #93c5fd;
+    }
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    background: var(--bg); color: var(--ink); line-height: 1.5;
+    min-height: 100vh; display: flex; flex-direction: column;
+}
+a { color: var(--navy); }
+
+.pp-header { background: var(--card); border-bottom: 3px solid var(--gold); padding: 16px 16px 14px; text-align: center; }
+.pp-logo { display: block; width: 132px; height: auto; margin: 0 auto 6px; border-radius: 10px; background: #fff; }
+/* Kopf: Logo links neben dem Textblock (Platz sparen), Breite wie der Inhalt */
+.pp-head-inner { display: flex; align-items: center; justify-content: center; gap: 18px; width: fit-content; max-width: 100%; margin: 0 auto; text-align: left; }   /* Logo + Text als Gruppe mittig */
+.pp-head-inner .pp-logo { width: 96px; flex-shrink: 0; margin: 0; }
+.pp-head-inner .pp-parish { margin: 0; }
+.pp-head-text { flex: 0 1 auto; min-width: 0; max-width: 560px; }
+.pp-head-text .pp-hello { margin-left: 0; margin-right: 0; }
+@media (max-width: 520px) { .pp-head-inner { gap: 12px; } .pp-head-inner .pp-logo { width: 68px; } }
+@media (prefers-color-scheme: dark) { .pp-logo { padding: 6px; } }
+.pp-parish { font-size: .75rem; letter-spacing: .18em; text-transform: uppercase; color: var(--gold-dark); margin-bottom: 4px; }
+.pp-header h1 { font-family: Georgia, "Times New Roman", serif; font-size: 1.7rem; font-weight: 600; }
+.pp-hello { color: var(--muted); margin-top: 6px; font-size: .95rem; max-width: 520px; margin-left: auto; margin-right: auto; }
+.pp-preview { display: inline-block; margin-top: 10px; font-size: .78rem; background: #fef3c7; color: #92400e; padding: 3px 10px; border-radius: 999px; }
+
+.pp-main { flex: 1; width: 100%; max-width: 720px; margin: 0 auto; padding: 16px 12px 32px; }
+.pp-choir { font-family: Georgia, serif; font-size: 1.25rem; margin: 18px 4px 6px; padding-left: 10px; border-left: 5px solid var(--c, var(--gold)); }
+
+.pp-nav { display: flex; gap: 8px; margin: 4px 0 12px; overflow-x: auto; }
+.pp-nav a { flex: 1; text-align: center; text-decoration: none; font-size: .85rem; font-weight: 600; padding: 8px 10px; border-radius: 999px; background: var(--card); border: 1px solid var(--line); color: var(--ink); white-space: nowrap; }
+.pp-nav a:active { background: var(--chip); }
+
+.pp-card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 16px 14px; margin-bottom: 14px; box-shadow: 0 1px 2px rgba(0,0,0,.04); }
+.pp-intro { color: var(--ink); font-size: .95rem; }
+.pp-sec-head { margin-bottom: 10px; }
+.pp-kicker { display: block; font-size: .72rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--gold-dark); }
+.pp-sec-head h2 { font-family: Georgia, serif; font-size: 1.25rem; font-weight: 600; margin-top: 2px; }
+.pp-sub { color: var(--muted); font-size: .9rem; margin-top: 2px; }
+.pp-none { color: var(--muted); font-size: .9rem; padding: 6px 0; }
+
+.pp-folder { display: flex; align-items: center; gap: 10px; background: var(--chip); border-radius: 10px; padding: 10px 12px; margin: 6px 0 12px; flex-wrap: wrap; }
+.pp-folder-ic { font-size: 1.3rem; }
+.pp-folder-txt { flex: 1; min-width: 140px; display: flex; flex-direction: column; font-size: .9rem; }
+.pp-folder-txt span { color: var(--muted); font-size: .8rem; }
+
+/* Aufklappbare Stücke (details/summary) */
+.pp-piece { border-top: 1px solid var(--line); }
+.pp-piece:first-of-type { border-top: 0; }
+.pp-piece > summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 10px; padding: 11px 2px; min-height: 48px; }
+.pp-piece > summary::-webkit-details-marker { display: none; }
+.pp-piece > summary:hover { background: var(--chip); border-radius: 8px; }
+.pp-sum-main { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.pp-title { font-size: 1rem; font-weight: 600; line-height: 1.3; }
+.pp-sum-side { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+.pp-icons { font-size: .8rem; letter-spacing: 1px; color: var(--muted); }
+.pp-dim { font-style: italic; letter-spacing: 0; }
+.pp-chev { font-size: 1.4rem; line-height: 1; color: var(--muted); transition: transform .15s; }
+.pp-piece[open] > .pp-chev, .pp-piece[open] > summary .pp-chev { transform: rotate(90deg); }
+.pp-piece[open] > summary { background: var(--chip); border-radius: 8px 8px 0 0; }
+.pp-piece-body { padding: 4px 6px 14px; }
+.pp-slot { font-size: .72rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.pp-meta { color: var(--muted); font-size: .85rem; margin-top: 1px; }
+.pp-note { background: var(--note); border: 1px solid var(--note-line); border-radius: 8px; padding: 6px 10px; margin: 6px 0 4px; font-size: .9rem; }
+.pp-tap { font-size: .8rem; }
+.pp-dl-link { font-size: .8rem; font-weight: 600; text-decoration: none; color: var(--navy); white-space: nowrap; padding: 2px 6px; border-radius: 6px; }
+.pp-dl-link:hover { background: var(--chip); }
+
+/* Kachel „Next week" über dem Archiv: ausgegraut, wenn die Übersicht gerade zu sehen ist */
+.pp-tile { display: flex; align-items: center; gap: 12px; text-decoration: none; color: inherit; padding: 14px 14px; }
+.pp-tile-ic { font-size: 1.5rem; }
+.pp-tile:hover { border-color: var(--gold); }
+.pp-tile.current { opacity: .5; pointer-events: none; }
+.pp-tile.current .pp-chev { visibility: hidden; }
+
+/* Archiv-Liste links und Stück-Ansicht im Hauptbereich */
+.pp-arch-link { display: flex; align-items: center; gap: 10px; padding: 11px 6px; min-height: 48px; text-decoration: none; color: inherit; border-top: 1px solid var(--line); border-radius: 8px; }
+.pp-arch-link:first-of-type { border-top: 0; }
+.pp-arch-link:hover { background: var(--chip); }
+.pp-arch-link.active { background: var(--brand-soft, var(--note)); }
+.pp-back { display: inline-block; font-size: .9rem; font-weight: 600; text-decoration: none; color: var(--navy); margin-bottom: 10px; padding: 6px 10px 6px 4px; border-radius: 8px; }
+.pp-back:hover { background: var(--chip); }
+/* Stück im Archiv: Titel mit Komponist/Besetzung in einer Zeile */
+.pp-when { display: inline-block; margin: 2px 0 6px; font-size: .85rem; font-weight: 600; color: var(--gold-dark); background: var(--brand-soft, var(--note)); border-radius: 999px; padding: 3px 12px; }
+.pp-arch-title { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 10px; }
+.pp-arch-meta { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; font-size: .9rem; font-weight: 400; color: var(--muted); }
+
+/* Layout: Inhalt (Messe, Probe) und Archiv; ab Tablet Archiv links */
+.pp-layout { display: grid; grid-template-columns: 1fr; gap: 0; }
+.pp-mass .pp-folder { margin-bottom: 4px; }
+@media (min-width: 900px) {
+    .pp-main { max-width: 1080px; }
+    .pp-layout { grid-template-columns: 340px 1fr; gap: 16px; align-items: start; }
+    .pp-side { grid-column: 1; grid-row: 1; }
+    .pp-content { grid-column: 2; grid-row: 1; }
+    .pp-nav { display: none; }
+}
+
+.pp-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.pp-chipgrp { display: inline-flex; }
+.pp-chipgrp .pp-chip:first-child { border-radius: 999px 0 0 999px; }
+.pp-chipgrp .pp-chip-dl { border-radius: 0 999px 999px 0; border-left: 0; padding: 8px 10px; }
+.pp-chip { display: inline-flex; align-items: center; gap: 4px; text-decoration: none; font-size: .88rem; font-weight: 600; padding: 8px 14px; border-radius: 999px; background: var(--chip); border: 1px solid var(--line); color: var(--ink); min-height: 40px; }
+.pp-chip:hover { border-color: var(--gold); }
+.pp-chip-file { font-weight: 500; }
+
+.pp-audio { margin-top: 10px; min-width: 0; }
+/* Übetracks: zwei je Zeile, jede Stimmgruppe eigene Zeile (index.php ppTrackLayout) */
+.pp-tracks { margin-top: 4px; }
+.pp-tracks-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0 12px; }
+@media (max-width: 360px) { .pp-tracks-row { grid-template-columns: 1fr; } }
+.pp-audio-label span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pp-audio-label { font-size: .85rem; color: var(--muted); margin-bottom: 3px; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.pp-audio audio { width: 100%; height: 40px; }
+.pp-audio video { width: 100%; border-radius: 10px; background: #000; max-height: 60vw; }
+
+.pp-yt { position: relative; margin-top: 10px; border-radius: 10px; overflow: hidden; background: #000; aspect-ratio: 16 / 9; cursor: pointer; }
+.pp-yt img { width: 100%; height: 100%; object-fit: cover; opacity: .85; display: block; }
+.pp-play { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 64px; height: 64px; border-radius: 50%; background: rgba(var(--brand-rgb, 204,149,0),.95); color: #fff; font-size: 1.6rem; display: flex; align-items: center; justify-content: center; padding-left: 4px; box-shadow: 0 4px 14px rgba(0,0,0,.35); }
+.pp-yt-cap { position: absolute; left: 10px; bottom: 8px; color: #fff; font-size: .8rem; text-shadow: 0 1px 3px rgba(0,0,0,.8); }
+.pp-yt-frame { width: 100%; aspect-ratio: 16 / 9; border: 0; border-radius: 10px; margin-top: 10px; display: block; }
+
+.pp-footer { text-align: center; color: var(--muted); font-size: .82rem; padding: 18px 16px 28px; border-top: 1px solid var(--line); }
+.pp-footer p + p { margin-top: 6px; }
+
+/* Hinweisseiten (abgelaufen, ungültig) */
+body.pp-msg { justify-content: center; align-items: center; padding: 16px; }
+.pp-center { text-align: center; max-width: 480px; }
+.pp-center h1, .pp-center h2 { font-family: Georgia, serif; font-size: 1.35rem; margin: 6px 0 8px; }
+.pp-center p { color: var(--muted); }
+
+@media (min-width: 640px) {
+    .pp-main { padding: 22px 16px 40px; }
+    .pp-card { padding: 20px 22px; }
+    .pp-header h1 { font-size: 2rem; }
+}
+
+/* Section Leaders only (29.11.2026) */
+.pp-badge-sl { display: inline-block; margin-left: 6px; padding: 1px 8px; border-radius: 999px; font-size: .72rem; font-weight: 700; letter-spacing: .01em; vertical-align: middle; white-space: nowrap; color: #5b21b6; background: #ede9fe; }
+@media (prefers-color-scheme: dark) { .pp-badge-sl { color: #ddd6fe; background: rgba(139, 92, 246, .28); } }
+
+/* Proben-Akkordeon „Next rehearsals“ (Ausnahme Dezember 2026) */
+.pp-reh { border-top: 1px solid var(--line); }
+.pp-reh:first-of-type { border-top: 0; }
+.pp-reh > summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 10px; padding: 12px 2px; min-height: 52px; }
+.pp-reh > summary::-webkit-details-marker { display: none; }
+.pp-reh > summary:hover { background: var(--chip); border-radius: 8px; }
+.pp-reh > summary .pp-title { font-weight: 700; }
+.pp-reh[open] > summary { background: var(--chip); border-radius: 8px 8px 0 0; }
+.pp-reh[open] > summary .pp-chev { transform: rotate(90deg); }
+.pp-reh-body { padding: 4px 4px 14px 12px; border-left: 3px solid var(--brand-soft, var(--chip)); margin: 0 0 6px 4px; }

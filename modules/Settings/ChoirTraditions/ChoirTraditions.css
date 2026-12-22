@@ -1,0 +1,45 @@
+/* /modules/Settings/ChoirTraditions/ChoirTraditions.css — Seite unter #traditions-module, Fenster unter .ct-modal (hängt am body).
+ * Aufbau wie Organ Recitals (15.10.2026). Basis kommt zentral (module-layout.css: .toolbar-card; main.css: .btn). Farben über Tokens (theme.css). */
+:where(#traditions-module, .ct-modal) [hidden] { display: none !important; }
+#traditions-module .toolbar-group { display: flex; flex-direction: row; align-items: center; gap: 8px; flex-wrap: wrap; }
+:where(#traditions-module) .toolbar-group .field-input, :where(#traditions-module) .toolbar-group .field-select { height: 34px; padding: 0 10px; font-size: 13px; box-sizing: border-box; }
+#traditions-module #ctSearch { width: 260px; flex: 0 0 auto; }
+#traditions-module #ctCategory { width: 170px; flex: 0 0 auto; }
+#traditions-module #ctArchiveToggle.active { background: var(--color-primary); border-color: var(--color-primary); color: #fff; }
+:where(#traditions-module) .ct-empty { padding: 32px; text-align: center; color: var(--color-text-secondary); }
+
+/* ---- Monatsgruppen ---- */
+#traditions-module #ctList { display: flex; flex-direction: column; gap: 14px; }
+:where(#traditions-module) .ct-group { padding: 14px 18px 6px; margin: 0; }
+:where(#traditions-module) .ct-group.is-now { border-left: 3px solid var(--brand-gold); }
+:where(#traditions-module) .ct-group-title { display: flex; align-items: center; gap: 8px; margin: 0 0 4px; font-size: 1rem; font-weight: 700; color: var(--color-primary); }
+:where(#traditions-module) .ct-badge { padding: 1px 8px; border-radius: var(--radius-pill); font-size: 0.7rem; font-weight: 600; color: var(--color-text-secondary); background: rgba(71,85,105,.1); }
+:where(#traditions-module) .ct-badge.is-now { color: var(--amber-text); background: var(--amber-bg); }
+:where(#traditions-module) .ct-items { list-style: none; margin: 0; padding: 0; }
+:where(#traditions-module) .ct-item { display: flex; align-items: flex-start; gap: 12px; padding: 10px 0; border-top: 1px solid var(--color-border); cursor: pointer; }
+:where(#traditions-module) .ct-item:first-child { border-top: 0; }
+:where(#traditions-module) .ct-item:hover .ct-title, :where(#traditions-module) .ct-item:focus-visible .ct-title { color: var(--color-primary); }
+:where(#traditions-module) .ct-main { flex: 1; min-width: 0; }
+:where(#traditions-module) .ct-title { font-weight: 600; color: var(--color-text); }
+:where(#traditions-module) .ct-chips { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 4px; }
+:where(#traditions-module) .ct-chip { display: inline-flex; padding: 1px 8px; border-radius: var(--radius-pill); font-size: 0.72rem; font-weight: 600; line-height: 1.6; color: var(--color-text-secondary); background: rgba(71,85,105,.1); }
+:where(#traditions-module) .ct-chip.is-purple { color: var(--purple); background: var(--purple-bg); }
+:where(#traditions-module) .ct-chip.is-green { color: var(--green); background: var(--green-bg); }
+:where(#traditions-module) .ct-chip.is-blue { color: var(--blue); background: var(--blue-bg); }
+:where(#traditions-module) .ct-chip.is-amber { color: var(--amber-text); background: var(--amber-bg); }
+:where(#traditions-module) .ct-last { font-size: 0.78rem; color: var(--color-text-secondary); }
+:where(#traditions-module) .ct-notes { margin-top: 6px; font-size: 0.85rem; color: var(--color-text-secondary); white-space: pre-line; overflow-wrap: anywhere; }
+:where(#traditions-module) .ct-done { flex: 0 0 auto; height: 30px; padding: 0 10px; font-size: 12.5px; }
+:where(#traditions-module) .ct-done.is-done { color: var(--green); border-color: var(--green); }
+
+/* ---- Fenster ---- */
+.ct-modal { padding: 20px; width: min(640px, calc(100vw - 32px)); max-height: 92vh; overflow-y: auto; }
+:where(.ct-modal) .ct-hd { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 12px; }
+:where(.ct-modal) .ct-modal-title { font-size: 1.15rem; font-weight: 700; color: var(--color-primary); }
+.ct-modal .ct-x { width: 32px; height: 32px; border: 0; border-radius: 50%; background: rgba(71,85,105,.1); color: var(--color-text-secondary); font-size: 20px; line-height: 1; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; }
+:where(.ct-modal) .ct-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+:where(.ct-modal) .ct-field { display: flex; flex-direction: column; gap: 4px; font-size: 0.8rem; font-weight: 600; color: var(--color-text-secondary); }
+:where(.ct-modal) .ct-wide { grid-column: 1 / -1; }
+:where(.ct-modal) .ct-field textarea { resize: vertical; font: inherit; font-size: 0.9rem; font-weight: 400; }
+:where(.ct-modal) .ct-foot { display: flex; gap: 8px; align-items: center; margin-top: 16px; flex-wrap: wrap; }
+@media (max-width: 560px) { :where(.ct-modal) .ct-grid { grid-template-columns: 1fr; } #traditions-module #ctSearch { width: 100%; } }

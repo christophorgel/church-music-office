@@ -1,0 +1,362 @@
+/* /src/core/archive-completion/completion.css
+   Styles der wiederverwendbaren Bausteine aus src/core/archive-completion/*
+   (Stueck-Editor .cbe-*, Anlass-Panel .cmp-occ*, weitere Komponisten .cmp-cocomp*,
+   Dialog „Seiten loeschen" .delpg-*). Geladen einmal per <link> (styles.js → ensureCompletionCss).
+   Alles ist auf die Wurzeln der Bausteine gescoped (:where(...) haelt die Spezifitaet gleich),
+   damit die Datei global haengen bleiben darf. Herkunft: modules/Complete/Complete.css. */
+
+/* ---- Gemeinsame Mini-Knoepfe + Hinweistext ---- */
+:where(.cbe-overlay, .cbe-inline, .cmp-occ) .cmp-mini-btn {
+    border: 1px solid #d1d5db;
+    background: #fff;
+    color: #374151;
+    border-radius: 7px;
+    padding: 4px 10px;
+    font-size: .78rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+:where(.cbe-overlay, .cbe-inline, .cmp-occ) .cmp-mini-btn:hover { background: #f3f4f6; }
+:where(.cbe-overlay, .cbe-inline, .cmp-occ) .cmp-mini-btn:disabled { opacity: .5; cursor: not-allowed; }
+:where(.cbe-overlay, .cbe-inline, .cmp-occ) .cmp-ai-btn { border-color: var(--brand-gold); color: #b45309; background: #fffbeb; }
+:where(.cbe-overlay, .cbe-inline, .cmp-occ) .cmp-ai-btn:hover { background: #fef3c7; }
+:where(.cbe-overlay, .cbe-inline, .cmp-occ) .cmp-muted { color: #9ca3af; font-size: .82rem; }
+
+/* ============================================================
+   ANLASS-PANEL (occasion-panel.js) — Liturgical Year
+   ============================================================ */
+:where(.cmp-occ) .cmp-occ-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: .75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .04em;
+    color: #6b7280;
+    margin-bottom: 8px;
+}
+:where(.cmp-occ) .cmp-occ-actions { display: inline-flex; gap: 6px; }
+/* Occasion chips */
+:where(.cmp-occ) .cmp-occ-list { display: flex; flex-wrap: wrap; gap: 6px; }
+/* Gruppen nach Kirchenjahr (occasion-panel.js groupOccasions): Zeile je Zeit, Chips kompakt */
+:where(.cmp-occ) .cmp-occ-group { flex: 1 1 100%; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; }
+:where(.cmp-occ) .cmp-occ-group + .cmp-occ-group { margin-top: 2px; }
+:where(.cmp-occ) .cmp-occ-season { font-size: .7rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: #6b7280; min-width: 84px; }
+:where(.cmp-occ) .cmp-occ-rest { display: contents; }
+:where(.cmp-occ) .cmp-occ-rest[hidden] { display: none; }
+:where(.cmp-occ) .cmp-occ-more { font: inherit; font-size: .75rem; font-weight: 600; color: #6d2d87; background: none; border: 1px dashed #d8b4fe; border-radius: 999px; padding: 2px 10px; cursor: pointer; }
+:where(.cmp-occ) .cmp-occ-more:hover { background: #f3e8ff; }
+:where(.cmp-occ) .cmp-occ-chip {
+    background: #f3e8ff;
+    border: 1px solid #d8b4fe;
+    color: #6d2d87;
+    border-radius: 999px;
+    padding: 2px 9px;
+    font-size: .76rem;
+    white-space: nowrap;
+}
+:where(.cmp-occ) .cmp-occ-chip b { font-weight: 700; opacity: .75; margin-left: 2px; }
+:where(.cmp-occ) .cmp-occ-chip.cmp-occ-src-ai { background: #fef3c7; border-color: #fcd34d; color: #92400e; }
+
+/* AI suggestions */
+:where(.cmp-occ) .cmp-occ-suggest { margin-top: 10px; }
+:where(.cmp-occ) .cmp-occ-suggest:empty { margin-top: 0; }
+:where(.cmp-occ) .cmp-occ-suggest-head { font-size: .78rem; font-weight: 700; color: #6d2d87; margin-bottom: 6px; }
+:where(.cmp-occ) .cmp-occ-row {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: 8px;
+    padding: 5px 0;
+    border-bottom: 1px solid #f3f4f6;
+    cursor: pointer;
+}
+:where(.cmp-occ) .cmp-occ-label { font-size: .86rem; color: #1f2937; }
+:where(.cmp-occ) .cmp-occ-conf {
+    font-size: .68rem;
+    text-transform: uppercase;
+    font-weight: 700;
+    padding: 1px 7px;
+    border-radius: 999px;
+}
+:where(.cmp-occ) .cmp-occ-conf.conf-high { background: #dcfce7; color: #166534; }
+:where(.cmp-occ) .cmp-occ-conf.conf-medium { background: #fef9c3; color: #854d0e; }
+:where(.cmp-occ) .cmp-occ-conf.conf-low { background: #fee2e2; color: #991b1b; }
+:where(.cmp-occ) .cmp-occ-reason { grid-column: 2 / 4; font-size: .76rem; color: #6b7280; }
+:where(.cmp-occ) .cmp-occ-apply { margin-top: 8px; border-color: #6d2d87; color: #6d2d87; }
+:where(.cmp-occ) .cmp-occ-apply:hover { background: #f3e8ff; }
+
+/* ============================================================
+   WEITERE KOMPONISTEN (composer-tools.js → coComposerRowHtml)
+   ============================================================ */
+.cmp-cocomp {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    margin: -6px 0 10px;
+}
+:where(.cmp-cocomp) .cmp-cocomp-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 2px 4px 2px 9px;
+    border-radius: 999px;
+    background: #eef2ff;
+    border: 1px solid #c7d2fe;
+    color: #3730a3;
+    font-size: 0.82rem;
+    line-height: 1.5;
+}
+:where(.cmp-cocomp) .cmp-cocomp-x {
+    border: 0;
+    background: transparent;
+    color: #6366f1;
+    cursor: pointer;
+    font-size: 1rem;
+    line-height: 1;
+    padding: 0 3px;
+    border-radius: 999px;
+}
+:where(.cmp-cocomp) .cmp-cocomp-x:hover { background: #c7d2fe; color: #312e81; }
+:where(.cmp-cocomp) .cmp-cocomp-add {
+    border: 1px dashed #cbd5e1;
+    border-radius: 999px;
+    background: transparent;
+    color: #64748b;
+    font-size: 0.82rem;
+    padding: 3px 8px;
+    cursor: pointer;
+    max-width: 220px;
+}
+:where(.cmp-cocomp) .cmp-cocomp-add:hover { border-color: #94a3b8; color: #334155; }
+
+
+/* ============================================================
+   DELETE PAGES MODAL
+   ============================================================ */
+.delpg-overlay {
+    position: fixed; inset: 0; z-index: 10000;
+    background: rgba(15, 23, 42, .55);
+    display: flex; align-items: center; justify-content: center;
+}
+:where(.delpg-overlay) .delpg-modal {
+    background: #fff; border-radius: 14px; width: min(880px, 94vw);
+    max-height: 90vh; display: flex; flex-direction: column;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, .35); overflow: hidden;
+}
+:where(.delpg-overlay) .delpg-head { display: flex; align-items: center; justify-content: space-between; padding: 14px 20px; border-bottom: 1px solid #eee; }
+:where(.delpg-overlay) .delpg-head h3 { margin: 0; font-size: 1.05rem; }
+:where(.delpg-overlay) .delpg-close { background: none; border: none; font-size: 1.6rem; line-height: 1; cursor: pointer; color: #6b7280; }
+:where(.delpg-overlay) .delpg-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 20px; border-bottom: 1px solid #f3f4f6; }
+:where(.delpg-overlay) .delpg-hint { font-size: .8rem; color: #6b7280; }
+:where(.delpg-overlay) .delpg-count { font-size: .82rem; font-weight: 600; color: #b91c1c; white-space: nowrap; }
+:where(.delpg-overlay) .delpg-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 12px; padding: 16px 20px; overflow-y: auto; }
+:where(.delpg-overlay) .delpg-loading { grid-column: 1 / -1; text-align: center; color: #9ca3af; padding: 30px 0; }
+:where(.delpg-overlay) .delpg-cell { position: relative; cursor: pointer; border: 2px solid #e5e7eb; border-radius: 8px; padding: 6px; background: #fff; transition: border-color .12s ease; text-align: center; }
+:where(.delpg-overlay) .delpg-cell:hover { border-color: #cbd5e1; }
+:where(.delpg-overlay) .delpg-cell canvas { width: 100%; height: auto; display: block; border-radius: 3px; }
+:where(.delpg-overlay) .delpg-cell-lbl { display: block; margin-top: 4px; font-size: .72rem; color: #6b7280; }
+:where(.delpg-overlay) .delpg-cell.is-marked { border-color: #b91c1c; background: #fef2f2; }
+:where(.delpg-overlay) .delpg-cell.is-marked canvas { opacity: .3; }
+:where(.delpg-overlay) .delpg-cell.is-marked::after { content: "🗑"; position: absolute; top: 6px; right: 8px; font-size: 1.1rem; }
+:where(.delpg-overlay) .delpg-foot { display: flex; justify-content: flex-end; gap: 10px; padding: 14px 20px; border-top: 1px solid #eee; }
+:where(.delpg-overlay) .delpg-cancel { background: #f3f4f6; border: 1px solid #e5e7eb; border-radius: 8px; padding: 9px 16px; cursor: pointer; }
+:where(.delpg-overlay) .delpg-apply { background: #b91c1c; color: #fff; border: none; border-radius: 8px; padding: 9px 18px; cursor: pointer; font-weight: 600; }
+:where(.delpg-overlay) .delpg-apply:disabled { opacity: .5; cursor: not-allowed; }
+
+/* ============================================================
+   STUECK-EDITOR (pieces-editor.js) — Overlay .cbe-overlay oder inline .cbe-inline
+   ============================================================ */
+.cbe-overlay {
+    /* Unter dem Anlass-Editor (9500) und der Bestaetigungsabfrage/Toasts (10000), damit die
+       beiden ueber der Tabelle liegen, wenn sie aus ihr heraus geoeffnet werden. */
+    position: fixed; inset: 0; z-index: 9000;
+    background: rgba(15, 23, 42, .55);
+    display: flex; align-items: center; justify-content: center;
+}
+:where(.cbe-overlay, .cbe-inline) .cbe-modal {
+    background: #fff; border-radius: 14px; width: min(1180px, 96vw);
+    max-height: 92vh; display: flex; flex-direction: column;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, .35); overflow: hidden;
+}
+:where(.cbe-overlay, .cbe-inline) .cbe-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px 20px; border-bottom: 1px solid #eee; }
+:where(.cbe-overlay, .cbe-inline) .cbe-head h3 { margin: 0; font-size: 1.05rem; }
+:where(.cbe-overlay, .cbe-inline) .cbe-close { background: none; border: none; font-size: 1.6rem; line-height: 1; cursor: pointer; color: #6b7280; }
+:where(.cbe-overlay, .cbe-inline) .cbe-body { padding: 12px 20px 18px; overflow: auto; }
+
+:where(.cbe-overlay, .cbe-inline) .cbe-table { width: 100%; border-collapse: collapse; font-size: .85rem; }
+:where(.cbe-overlay, .cbe-inline) .cbe-table th { text-align: left; font-size: .68rem; text-transform: uppercase; letter-spacing: .5px; color: #6b7280; padding: 6px 6px; }
+:where(.cbe-overlay, .cbe-inline) .cbe-table thead tr:first-child th { border-bottom: 1px solid #eee; }
+:where(.cbe-overlay, .cbe-inline) .cbe-table td { padding: 4px 6px; border-bottom: 1px solid #f3f4f6; vertical-align: middle; }
+:where(.cbe-overlay, .cbe-inline) .cbe-col-page, :where(.cbe-overlay, .cbe-inline) .cbe-page { width: 62px; white-space: nowrap; color: #6b7280; font-variant-numeric: tabular-nums; }
+
+:where(.cbe-overlay, .cbe-inline) .cbe-input { width: 100%; box-sizing: border-box; border: 1px solid #d1d5db; border-radius: 6px; padding: 5px 7px; font-size: .84rem; background: #fff; }
+:where(.cbe-overlay, .cbe-inline) .cbe-input:focus { outline: none; border-color: var(--brand-gold); box-shadow: 0 0 0 2px var(--brand-gold-18, rgb(var(--brand-rgb) / .18)); }
+:where(.cbe-overlay, .cbe-inline) .cbe-input.is-empty { border-color: #e6b8b8; background: #fff7f7; }
+:where(.cbe-overlay, .cbe-inline) .cbe-req { color: #c0392b; font-weight: 700; }
+
+/* Liturgical-Year-Spalte: Anzeige + Sprung in den Anlass-Editor des einzelnen Stuecks. */
+:where(.cbe-overlay, .cbe-inline) .cbe-col-lit { width: 15%; }
+:where(.cbe-overlay, .cbe-inline) .cbe-lit { white-space: nowrap; }
+:where(.cbe-overlay, .cbe-inline) .cbe-lit-val { display: inline-block; max-width: calc(100% - 26px); overflow: hidden;
+    text-overflow: ellipsis; vertical-align: middle; font-size: .8rem; color: #4a1e5f; }
+:where(.cbe-overlay, .cbe-inline) .cbe-lit-val.is-none { color: #b8bcc4; }
+:where(.cbe-overlay, .cbe-inline) .cbe-lit-edit { background: none; border: none; cursor: pointer; font-size: .9rem; padding: 0 2px; vertical-align: middle; }
+:where(.cbe-overlay, .cbe-inline) .cbe-lit-edit:hover { transform: scale(1.15); }
+:where(.cbe-overlay, .cbe-inline) .cbe-lit-fill { color: #b8bcc4 !important; font-weight: 400 !important; text-transform: none !important;
+    letter-spacing: 0 !important; font-size: .7rem !important; }
+
+/* "Set for all"-Zeile: faellt farblich ab, damit sie nicht mit den Daten verwechselt wird. */
+:where(.cbe-overlay, .cbe-inline) .cbe-fillrow th { background: #fafaf7; border-bottom: 2px solid #e5e7eb; padding: 7px 6px; }
+:where(.cbe-overlay, .cbe-inline) .cbe-fill-label { color: var(--brand-deep) !important; font-weight: 700; white-space: nowrap; }
+:where(.cbe-overlay, .cbe-inline) .cbe-fillrow .cbe-input { border-style: dashed; background: #fffdf5; }
+
+:where(.cbe-overlay, .cbe-inline) .cbe-rows tr.is-saved td { background: #f2fbf4; }
+:where(.cbe-overlay, .cbe-inline) .cbe-rows tr.is-failed td { background: #fdf2f2; }
+
+:where(.cbe-overlay, .cbe-inline) .cbe-foot { display: flex; align-items: center; gap: 10px; padding: 12px 20px; border-top: 1px solid #eee; }
+:where(.cbe-overlay, .cbe-inline) .cbe-status { margin-right: auto; font-size: .8rem; color: #6b7280; }
+:where(.cbe-overlay, .cbe-inline) .cbe-cancel { background: #f3f4f6; border: 1px solid #e5e7eb; border-radius: 8px; padding: 9px 16px; cursor: pointer; }
+:where(.cbe-overlay, .cbe-inline) .cbe-save { background: var(--brand-gold); color: #fff; border: none; border-radius: 8px; padding: 9px 18px; cursor: pointer; font-weight: 600; }
+:where(.cbe-overlay, .cbe-inline) .cbe-save:disabled { opacity: .55; cursor: not-allowed; }
+
+@media (max-width: 900px) {
+    :where(.cbe-overlay, .cbe-inline) .cbe-table { font-size: .8rem; }
+    :where(.cbe-overlay, .cbe-inline) .cbe-input { padding: 4px 5px; }
+}
+
+/* ---------------------------------------------------------------
+   Stueck-Dialog eines Sammelbands (openPiecesEditor): Seiten je Stueck,
+   neue Zeilen, KI-Erkennung und band-weite Felder. Baut auf .cbe-* oben auf.
+   --------------------------------------------------------------- */
+:where(.cbe-overlay, .cbe-inline) .cbe-album {
+    display: flex; align-items: center; flex-wrap: wrap; gap: 10px;
+    padding: 10px 12px; margin-bottom: 10px;
+    background: var(--brand-cream); border: 1px solid var(--brand-mid2); border-radius: 10px;
+}
+:where(.cbe-overlay, .cbe-inline) .cbe-album-label { font-weight: 700; color: var(--brand-deep); font-size: .82rem; white-space: nowrap; }
+:where(.cbe-overlay, .cbe-inline) .cbe-album .cbe-input { width: auto; min-width: 220px; flex: 0 1 320px; }
+:where(.cbe-overlay, .cbe-inline) .cbe-album-hint { font-size: .75rem; color: #8a7a4a; }
+:where(.cbe-overlay, .cbe-inline) .cbe-tools { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 10px; }
+:where(.cbe-overlay, .cbe-inline) .cbe-tools .cmp-muted { font-size: .78rem; }
+:where(.cbe-overlay, .cbe-inline) .cbe-col-pg { width: 58px; }
+:where(.cbe-overlay, .cbe-inline) .cbe-input.cbe-pg { width: 58px; padding: 5px 4px; text-align: center; font-variant-numeric: tabular-nums; }
+:where(.cbe-overlay, .cbe-inline) .cbe-col-del { width: 30px; }
+:where(.cbe-overlay, .cbe-inline) .cbe-del { background: none; border: none; cursor: pointer; color: #c33; font-size: .95rem; padding: 0 2px; }
+:where(.cbe-overlay, .cbe-inline) .cbe-rows tr.is-new td { background: #fffdf5; }
+:where(.cbe-overlay, .cbe-inline) .cbe-rows tr.is-invalid td { background: #fdf2f2; }
+:where(.cbe-overlay, .cbe-inline) .cbe-addrow {
+    margin-top: 10px; padding: 6px 12px; cursor: pointer; font-size: .85rem;
+    border: 1px dashed #cbd5e1; background: #f8fafc; border-radius: 8px;
+}
+:where(.cbe-overlay, .cbe-inline) .cbe-addrow:hover { border-color: var(--brand-mid2); background: var(--brand-cream); }
+
+/* ---------------------------------------------------------------
+   Notenvorschau im Stueck-Dialog: Tabelle links, ganzes Heft rechts.
+   --------------------------------------------------------------- */
+:where(.cbe-overlay, .cbe-inline) .cbe-modal.has-viewer { width: min(1600px, 98vw); height: 92vh; }
+:where(.cbe-overlay, .cbe-inline) .cbe-split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(340px, 42%); flex: 1 1 auto; min-height: 0; }
+:where(.cbe-overlay, .cbe-inline) .cbe-split > .cbe-body { min-height: 0; overflow: auto; }
+:where(.cbe-overlay, .cbe-inline) .cbe-modal.viewer-off .cbe-split { grid-template-columns: minmax(0, 1fr); }
+:where(.cbe-overlay, .cbe-inline) .cbe-modal.viewer-off .cbe-viewer { display: none; }
+:where(.cbe-overlay, .cbe-inline) .cbe-vtoggle {
+    margin-left: auto; margin-right: 4px; padding: 4px 12px; cursor: pointer;
+    border: 1px solid var(--brand-mid2); background: var(--brand-cream); color: var(--brand-deep); border-radius: 999px;
+    font-size: .78rem; font-weight: 600; white-space: nowrap;
+}
+:where(.cbe-overlay, .cbe-inline) .cbe-viewer { display: flex; flex-direction: column; min-height: 0; border-left: 1px solid #e5e7eb; background: #eef0f3; }
+:where(.cbe-overlay, .cbe-inline) .cbe-vbar { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; padding: 8px 10px; background: #fff; border-bottom: 1px solid #e5e7eb; }
+:where(.cbe-overlay, .cbe-inline) .cbe-vbtn { width: 28px; height: 28px; cursor: pointer; border: 1px solid #d1d5db; background: #fff; border-radius: 6px; font-size: 1rem; line-height: 1; color: #334155; }
+:where(.cbe-overlay, .cbe-inline) .cbe-vbtn:hover { border-color: var(--brand-gold); }
+:where(.cbe-overlay, .cbe-inline) .cbe-vpageinfo { font-size: .8rem; color: #475569; white-space: nowrap; }
+:where(.cbe-overlay, .cbe-inline) .cbe-vpage-input { width: 56px; padding: 3px 4px; border: 1px solid #d1d5db; border-radius: 6px; text-align: center; font-size: .8rem; }
+:where(.cbe-overlay, .cbe-inline) .cbe-vpiece { margin-left: auto; max-width: 55%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: .78rem; font-weight: 600; color: var(--brand-deep); }
+:where(.cbe-overlay, .cbe-inline) .cbe-vhint { padding: 4px 10px; font-size: .72rem; color: #6b7280; background: #fff; border-bottom: 1px solid #e5e7eb; }
+:where(.cbe-overlay, .cbe-inline) .cbe-vpages { position: relative; flex: 1 1 auto; min-height: 0; overflow-y: auto; padding: 12px; display: flex; flex-direction: column; align-items: center; gap: 12px; }
+:where(.cbe-overlay, .cbe-inline) .cbe-vpage { position: relative; flex: 0 0 auto; background: #fff; box-shadow: 0 1px 4px rgba(0, 0, 0, .18); cursor: pointer; }
+:where(.cbe-overlay, .cbe-inline) .cbe-vpage canvas { display: block; }
+:where(.cbe-overlay, .cbe-inline) .cbe-vpage.is-in-piece { outline: 3px solid var(--brand-gold); outline-offset: 2px; }
+:where(.cbe-overlay, .cbe-inline) .cbe-vnum { position: absolute; right: 6px; bottom: 4px; padding: 0 5px; border-radius: 4px; background: rgba(255, 255, 255, .9); font-size: .7rem; color: #6b7280; }
+:where(.cbe-overlay, .cbe-inline) .cbe-vtag {
+    position: absolute; left: 6px; top: 6px; max-width: calc(100% - 12px);
+    overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+    padding: 2px 9px; border-radius: 999px; background: var(--brand-gold); color: #fff; font-size: .72rem; font-weight: 600;
+}
+:where(.cbe-overlay, .cbe-inline) .cbe-vloading { padding: 24px; text-align: center; color: #6b7280; }
+:where(.cbe-overlay, .cbe-inline) .cbe-rows tr.is-active td { background: #eef6ff; }
+
+@media (max-width: 1000px) {
+    :where(.cbe-overlay, .cbe-inline) .cbe-split { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) minmax(0, 45%); }
+    :where(.cbe-overlay, .cbe-inline) .cbe-viewer { border-left: none; border-top: 1px solid #e5e7eb; }
+}
+
+/* Vorgeschlagener Wert (Archiv/KI) — noch nicht gespeichert, bitte pruefen. */
+:where(.cbe-overlay, .cbe-inline) .cbe-input.is-suggested { border-color: #93c5fd; background: #eff6ff; }
+
+/* Seite per Doppelklick zum Loeschen markiert — geloescht wird erst beim Speichern. */
+:where(.cbe-overlay, .cbe-inline) .cbe-vpage { user-select: none; }
+:where(.cbe-overlay, .cbe-inline) .cbe-vpage.is-deleted canvas { opacity: .25; filter: grayscale(1); }
+:where(.cbe-overlay, .cbe-inline) .cbe-vdel {
+    position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+    background: rgba(254, 226, 226, .45); color: #b91c1c; font-weight: 700; font-size: .95rem; pointer-events: none;
+}
+:where(.cbe-overlay, .cbe-inline) .cbe-vdelcount { font-size: .78rem; font-weight: 600; color: #b91c1c; white-space: nowrap; }
+:where(.cbe-overlay, .cbe-inline) .cbe-vdelclear { background: none; border: none; padding: 0 2px; color: #2563eb; cursor: pointer; font-size: .75rem; text-decoration: underline; }
+
+/* Stueck-Dialog: bestehendes Stueck zum Loeschen vorgemerkt (wird mit „Save all" geloescht) */
+:where(.cbe-overlay, .cbe-inline) .cbe-rows tr.is-removing td { opacity: .45; text-decoration: line-through; }
+:where(.cbe-overlay, .cbe-inline) .cbe-rows tr.is-removing .cbe-del { opacity: 1; text-decoration: none; filter: none; }
+:where(.cbe-overlay, .cbe-inline) .cbe-rows tr.is-removing { background: color-mix(in srgb, #dc2626 8%, transparent); }
+
+/* Inline (Karte = Tabelle, Organ Literature): ohne Overlay-Rahmen. */
+.cbe-inline { flex: 1; min-height: 0; display: flex; }
+.cbe-inline .cbe-modal, .cbe-inline .cbe-modal.has-viewer {
+    width: 100%; height: auto; max-height: none; flex: 1; min-height: 0;
+    border-radius: 0; box-shadow: none;
+}
+
+/* Stueck-Tabelle: Textfelder (Titel …) so hoch und schlank wie die Auswahlfelder (Composer, Tune). */
+:where(.cbe-overlay, .cbe-inline) .cbe-table .cbe-input { height: 30px; padding: 4px 7px; font-size: .82rem; }
+:where(.cbe-overlay, .cbe-inline) .cbe-table .cbe-input.cbe-pg { padding: 4px 3px; }
+
+/* Noten-Leiste: Knoepfe nie stauchen oder uebereinanderschieben; der Stueckname nimmt nur den Rest. */
+:where(.cbe-overlay, .cbe-inline) .cbe-vbar > * { flex: 0 0 auto; }
+:where(.cbe-overlay, .cbe-inline) .cbe-vbtn {
+    width: auto; min-width: 28px; padding: 0 6px; box-sizing: border-box;
+    display: inline-flex; align-items: center; justify-content: center;
+}
+:where(.cbe-overlay, .cbe-inline) .cbe-vbar .cbe-vpiece { flex: 1 1 120px; min-width: 0; max-width: none; text-align: right; }
+:where(.cbe-overlay, .cbe-inline) .cbe-vpage-input { box-sizing: border-box; }
+
+/* Die globale Formularregel (main.css: input[type=number|text], select → width 100%, padding 14px 16px,
+   2px-Rahmen) ist spezifischer als eine einzelne Klasse und blaehte die Felder hier auf — das
+   Seitenzahl-Feld der Notenleiste wurde so breit wie die Leiste und schob sich ueber ‹ › − +.
+   Deshalb hier mit zwei Klassen (schlaegt input[type=…]). */
+:where(.cbe-overlay, .cbe-inline) .cbe-vbar .cbe-vpage-input {
+    width: 56px; height: 28px; min-height: 0; padding: 2px 4px;
+    font-size: .8rem; border: 1px solid #d1d5db; border-radius: 6px; text-align: center;
+    -webkit-appearance: textfield; appearance: textfield;
+}
+:where(.cbe-overlay, .cbe-inline) .cbe-modal .cbe-input {
+    width: 100%; min-height: 0; padding: 4px 7px; font-size: .82rem;
+    border: 1px solid #d1d5db; border-radius: 6px;
+}
+:where(.cbe-overlay, .cbe-inline) .cbe-modal .cbe-table .cbe-input { height: 30px; }
+:where(.cbe-overlay, .cbe-inline) .cbe-modal .cbe-input.cbe-pg { width: 58px; padding: 4px 3px; text-align: center; }
+:where(.cbe-overlay, .cbe-inline) .cbe-modal .cbe-input:focus { border-color: var(--brand-gold); box-shadow: 0 0 0 2px var(--brand-gold-18, rgb(var(--brand-rgb) / .18)); }
+:where(.cbe-overlay, .cbe-inline) .cbe-modal .cbe-input.is-empty { border-color: #e6b8b8; background: #fff7f7; }
+:where(.cbe-overlay, .cbe-inline) .cbe-modal .cbe-input.is-suggested { border-color: #93c5fd; background: #eff6ff; }
+
+/* Duplikat-Warnung je Stueck (pieces-editor.js, runDupCheck): Pille unter dem Titelfeld.
+   .ip-pill kommt aus styles/components.css. */
+:where(.cbe-overlay, .cbe-inline) .cbe-dup:empty { display: none; }
+:where(.cbe-overlay, .cbe-inline) .cbe-dup { margin-top: 4px; }
+:where(.cbe-overlay, .cbe-inline) .cbe-dup .ip-pill { max-width: 100%; white-space: normal; text-align: left; line-height: 1.25; cursor: help; }
+
+/* Opus eines Stuecks (aus dem Titel geloest, pieces-editor.js setRowOpus) — klein unter dem Titel. */
+/* Opus-Spalte: nur sichtbar, wenn eine Zeile ein Opus hat (Tabelle .has-opus) */
+:where(.cbe-overlay, .cbe-inline) .cbe-table:not(.has-opus) .cbe-col-opus { display: none; }
+:where(.cbe-overlay, .cbe-inline) .cbe-table .cbe-input.cbe-opus { width: 96px; padding: 4px 6px; font-variant-numeric: tabular-nums; }

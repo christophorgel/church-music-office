@@ -1,0 +1,145 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&display=swap');   /* Kartentitel wie im Entwurf */
+/* /modules/Todo/Todo.css — To-Do als Karten (Meeting-Agenden links, Bereiche rechts).
+   Toolbar/Seitenrand: styles/module-layout.css. Dialog: .mm-modal (styles/components.css). */
+:where(#todo-module) {
+    --td-accent: var(--color-primary, #2D4786);
+    --td-accent-soft: #E6EBF6;
+    --td-gold: #9A7631;
+    --td-gold-soft: #F5EEDF;
+    --td-line: #DDE1EA;
+    --td-muted: #5E6679;
+    --td-faint: #8C93A4;
+    --td-done: #A2A8B6;
+    --td-serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+}
+
+/* Fortschritt */
+:where(#todo-module) .td-progress { display: flex; flex-direction: column; align-items: stretch; gap: 6px; width: 240px; }
+:where(#todo-module) .td-progress-label { font-size: 0.82rem; color: var(--td-muted); font-variant-numeric: tabular-nums; }
+:where(#todo-module) .td-bar { width: 100%; height: 6px; background: var(--td-line); border-radius: 3px; overflow: hidden; }
+:where(#todo-module) .td-bar i { display: block; height: 100%; width: 0; background: var(--td-accent); transition: width .3s; }
+
+/* Raster: Agenden (breiter) | Bereiche */
+:where(#todo-module) .td-grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 24px; align-items: start; margin-top: 16px; }
+@media (max-width: 900px) { :where(#todo-module) .td-grid { grid-template-columns: 1fr; } }
+:where(#todo-module) .td-col { display: flex; flex-direction: column; gap: 20px; min-width: 0; }
+:where(#todo-module) .td-empty { color: var(--td-faint); padding: 20px; text-align: center; border: 1px dashed var(--td-line); border-radius: 8px; }
+:where(#todo-module) .td-foot { margin-top: 18px; font-size: 0.78rem; color: var(--td-faint); }
+
+/* Meeting-Karte */
+:where(#todo-module) .td-meeting { background: #fff; border: 1px solid var(--td-line); border-top: 3px solid var(--td-gold); border-radius: 8px; padding: 20px 20px 14px; }
+:where(#todo-module) .td-meeting-head { display: flex; gap: 12px; align-items: flex-start; justify-content: space-between; flex-wrap: wrap; }
+:where(#todo-module) .td-meeting h2 { font-family: var(--td-serif); font-size: 1.9rem; font-weight: 600; margin: 0; line-height: 1.1; color: #1A2030; }
+:where(#todo-module) .td-tag { display: inline-block; font-family: inherit; font-size: 0.7rem; font-weight: 700; letter-spacing: .08em; vertical-align: 6px;
+    color: var(--td-gold); background: var(--td-gold-soft); border-radius: 3px; padding: 2px 7px; margin-right: 8px; font-family: system-ui, sans-serif; }
+:where(#todo-module) .td-hint { color: var(--td-muted); font-size: 0.82rem; margin-top: 4px; }
+:where(#todo-module) .td-meeting-tools { display: flex; align-items: center; gap: 6px; }
+:where(#todo-module) .td-held { display: flex; align-items: center; gap: 6px; font-size: 0.82rem; color: var(--td-muted); margin-right: 4px; }
+:where(#todo-module) .td-meeting .td-section { margin-top: 16px; }
+/* Akzentfarben */
+:where(#todo-module) .td-accent-blue { border-top-color: var(--td-accent); }
+:where(#todo-module) .td-accent-blue .td-tag { color: var(--td-accent); background: var(--td-accent-soft); }
+:where(#todo-module) .td-accent-green { border-top-color: #15803d; }
+:where(#todo-module) .td-accent-green .td-tag { color: #15803d; background: #dcfce7; }
+:where(#todo-module) .td-accent-purple { border-top-color: #7c3aed; }
+:where(#todo-module) .td-accent-purple .td-tag { color: #7c3aed; background: #ede9fe; }
+
+/* Bereich */
+:where(#todo-module) .td-panel { background: #fff; border: 1px solid var(--td-line); border-radius: 8px; padding: 16px 16px 12px; }
+:where(#todo-module) .td-panel.td-accent-gold, :where(#todo-module) .td-panel.td-accent-blue,
+:where(#todo-module) .td-panel.td-accent-green, :where(#todo-module) .td-panel.td-accent-purple { border-top-width: 3px; border-top-style: solid; }
+:where(#todo-module) .td-panel.td-accent-gold { border-top-color: var(--td-gold); }
+
+/* Abschnittstitel */
+:where(#todo-module) h3 { display: flex; align-items: center; gap: 8px; margin: 0 0 4px; font-size: 0.72rem; font-weight: 700;
+    letter-spacing: .12em; text-transform: uppercase; color: var(--td-accent); }
+:where(#todo-module) .td-count { margin-left: auto; color: var(--td-faint); letter-spacing: 0; font-weight: 600; text-transform: none; font-variant-numeric: tabular-nums; }
+:where(#todo-module) .td-section-empty { display: none; }
+
+/* Einträge */
+:where(#todo-module) .td-section ul { list-style: none; margin: 0; padding: 0; }
+:where(#todo-module) .td-item { display: grid; grid-template-columns: 22px minmax(0, 1fr) auto; gap: 10px; align-items: start; padding: 8px 0; border-bottom: 1px solid var(--td-line); }
+:where(#todo-module) .td-item:last-child { border-bottom: 0; }
+:where(#todo-module) .td-item input[type=checkbox] { width: 17px; height: 17px; margin: 3px 0 0; accent-color: var(--td-accent); cursor: pointer; }
+:where(#todo-module) .td-body { min-width: 0; }
+:where(#todo-module) .td-text { cursor: text; overflow-wrap: anywhere; font-size: 0.95rem; color: #1A2030; }
+:where(#todo-module) .td-text:focus-visible { outline: 2px solid var(--td-accent); outline-offset: 2px; border-radius: 2px; }
+:where(#todo-module) .td-note { display: block; color: var(--td-muted); font-size: 0.84rem; margin-top: 3px; white-space: pre-line; }
+:where(#todo-module) .td-due, :where(#todo-module) .td-who { display: inline-block; margin-left: 8px; font-size: 0.72rem; color: var(--td-muted); white-space: nowrap; }
+:where(#todo-module) .td-due.is-late { color: #B03A3A; font-weight: 600; }
+:where(#todo-module) .td-item.done .td-text { color: var(--td-done); text-decoration: line-through; }
+:where(#todo-module) .td-item.done .td-note { color: var(--td-done); }
+:where(#todo-module) .td-item-tools { display: flex; gap: 2px; opacity: 0; transition: opacity .15s; }
+:where(#todo-module) .td-item:hover .td-item-tools, :where(#todo-module) .td-item-tools:focus-within { opacity: 1; }
+@media (hover: none) { :where(#todo-module) .td-item-tools { opacity: .7; } }
+:where(#todo-module) .td-icon, :where(#todo-module) .td-del {
+    border: 0; background: none; color: var(--td-faint); cursor: pointer; border-radius: 4px; padding: 2px 6px; font-size: 0.85rem; line-height: 1.4;
+}
+:where(#todo-module) .td-icon:hover { color: var(--td-accent); background: var(--td-accent-soft); }
+:where(#todo-module) .td-del { font-size: 1.1rem; }
+:where(#todo-module) .td-del:hover, :where(#todo-module) .td-del.armed { color: #B03A3A; }
+:where(#todo-module) .td-del.armed { font-size: 0.75rem; font-weight: 600; }
+:where(#todo-module) h3 .td-icon { opacity: .6; }
+:where(#todo-module) .td-edit-input { width: 100%; font: inherit; border: 1px solid var(--td-accent); border-radius: 4px; padding: 2px 6px; }
+
+/* Hinzufügen */
+:where(#todo-module) .td-add { display: flex; gap: 8px; margin-top: 6px; }
+:where(#todo-module) .td-add input { flex: 1; min-width: 0; font: inherit; font-size: 0.88rem; background: transparent; border: 0; border-bottom: 1px dashed var(--td-line); padding: 6px 2px; }
+:where(#todo-module) .td-add input:focus { outline: 0; border-bottom-color: var(--td-accent); }
+:where(#todo-module) .td-add button { font: inherit; font-size: 0.8rem; font-weight: 600; color: var(--td-accent); background: var(--td-accent-soft); border: 0; border-radius: 4px; padding: 4px 12px; cursor: pointer; }
+
+/* Erledigte ausblenden */
+:where(#todo-module).hide-done .td-item.done:not(.just-done) { display: none; }
+:where(#todo-module).hide-done .td-item.just-done { animation: td-fade-out 4s ease-in forwards; }
+@keyframes td-fade-out { 0%, 70% { opacity: 1; } 100% { opacity: .25; } }
+
+/* Sticky view: kompakt, eine Spalte (für ein kleines, immer offenes Fenster) */
+:where(#todo-module).sticky .td-grid { grid-template-columns: 1fr; gap: 12px; }
+:where(#todo-module).sticky .td-col { gap: 12px; }
+:where(#todo-module).sticky .td-meeting, :where(#todo-module).sticky .td-panel { padding: 10px 12px 6px; }
+:where(#todo-module).sticky .td-meeting h2 { font-size: 1.3rem; }
+:where(#todo-module).sticky .td-hint, :where(#todo-module).sticky .td-foot { display: none; }
+:where(#todo-module).sticky .td-meeting .td-section { margin-top: 8px; }
+:where(#todo-module).sticky .td-item { padding: 4px 0; gap: 8px; }
+:where(#todo-module).sticky .td-note { font-size: 0.78rem; }
+
+/* Dialog (hängt am body, deshalb eigene Klasse statt Modul-Scope) */
+.td-modal { width: 600px; max-width: calc(100vw - 32px); padding: 20px; }
+.td-modal-title { font-size: 1.05rem; font-weight: 700; color: var(--color-primary); margin-bottom: 14px; }
+.td-modal-body { display: flex; flex-direction: column; gap: 10px; }
+.td-field { display: flex; flex-direction: column; gap: 4px; font-size: 0.78rem; color: var(--color-text-secondary); }
+.td-field input, .td-field select, .td-field textarea { font: inherit; font-size: 0.9rem; padding: 8px 10px; border: 1px solid var(--color-border); border-radius: 8px; background: #fff; color: var(--color-text); }
+.td-field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.td-modal-actions { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-top: 16px; }
+.td-modal-actions > div { display: flex; gap: 8px; }
+
+/* Zuweisen, Anhänge, Druckaufträge (04.10.2026) */
+:where(#todo-module) .td-assigned h3 { color: var(--td-accent); }
+:where(#todo-module) .td-doneby { font-size: 0.75rem; font-weight: 600; color: #15803d; background: #dcfce7; border-radius: 8px; padding: 1px 7px; }
+:where(#todo-module) .td-item.done-by-other .td-text { text-decoration: line-through; }
+:where(#todo-module) .td-atts { display: flex; flex-direction: column; gap: 4px; margin-top: 4px; width: 100%; }
+:where(#todo-module) .td-att { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; font-size: 0.82rem; text-decoration: none; color: inherit;
+    border: 1px solid var(--hairline, #e2e8f0); border-radius: 6px; padding: 4px 8px; background: var(--td-accent-soft, #f8fafc); }
+:where(#todo-module) .td-att:hover { border-color: var(--td-accent, #313c7a); }
+:where(#todo-module) .td-att.not-ready { opacity: .65; }
+:where(#todo-module) .td-att em { font-size: 0.75rem; color: #b45309; font-style: normal; }
+.td-att-print { font-size: 0.78rem; color: #9a3412; font-weight: 600; white-space: nowrap; }
+.td-att-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 0.85rem; padding: 3px 0; border-bottom: 1px dashed var(--hairline, #e2e8f0); }
+.td-muted { color: var(--color-text-muted, #94a3b8); font-size: 0.85rem; }
+.td-attach-more summary { cursor: pointer; color: var(--color-primary); font-size: 0.88rem; margin: 4px 0 8px; }
+.td-attform { display: flex; flex-direction: column; gap: 8px; }
+.td-attform [hidden] { display: none !important; }
+.td-attform .td-field-row.td-print-row { display: flex; align-items: flex-end; flex-wrap: wrap; gap: 6px 14px; }
+.td-check { display: inline-flex; align-items: center; gap: 5px; font-size: 0.85rem; white-space: nowrap; padding-bottom: 8px; color: var(--color-text); }
+
+/* Anhänge entfernen / Druckangaben ändern (04.10.2026) */
+:where(#todo-module) .td-att-wrap { display: flex; align-items: stretch; gap: 4px; }
+:where(#todo-module) .td-att-wrap .td-att { flex: 1; }
+.td-att-x { background: none; border: 1px solid transparent; border-radius: 6px; cursor: pointer; color: var(--color-text-muted, #94a3b8); font-size: 1rem; padding: 0 8px; }
+.td-att-x:hover, .td-att-x.armed { color: #B03A3A; border-color: #fecaca; background: #fef2f2; }
+.td-att-x.armed { font-size: 0.75rem; font-weight: 600; }
+.td-att-row { display: block; padding: 6px 0; }
+.td-att-row-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.td-att-row-head .td-att-x { font-size: 0.78rem; border-color: var(--hairline, #e2e8f0); padding: 2px 8px; }
+.td-att-row-print { display: flex; flex-wrap: wrap; gap: 4px 14px; align-items: center; margin-top: 4px; }
+.td-att-row-print .td-check { padding-bottom: 0; }

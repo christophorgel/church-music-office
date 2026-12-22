@@ -1,0 +1,120 @@
+/**
+ * Settings → Recurring Services (SettingsServiceTemplates.js)
+ * Seite unter :where(#settings-module), Formular unter .settings-modal. Nur Tokens.
+ */
+
+:where(#settings-module) .stp-sr {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+}
+
+:where(#settings-module) .stp-search { min-width: 240px; }
+:where(#settings-module) .stp-count { margin-left: 0.25rem; font-variant-numeric: tabular-nums; opacity: 0.75; }
+
+/* Tabelle */
+:where(#settings-module) .stp-table .stp-col-active { width: 64px; }
+:where(#settings-module) .stp-table .stp-col-actions { width: 1%; white-space: nowrap; text-align: right; }
+:where(#settings-module) .stp-nowrap { white-space: nowrap; font-variant-numeric: tabular-nums; }
+:where(#settings-module) .stp-sub {
+    display: block;
+    margin-top: 2px;
+    font-size: var(--fs-caption);
+    color: var(--color-text-muted);
+}
+:where(#settings-module) .stp-muted { color: var(--color-text-muted); }
+:where(#settings-module) .stp-choir { margin-left: 0.35rem; vertical-align: 1px; }
+:where(#settings-module) .stp-inactive .stp-dim { opacity: 0.5; }
+:where(#settings-module) .stp-actions { display: inline-flex; align-items: center; gap: 2px; }
+
+:where(#settings-module) .stp-foot {
+    margin: 0.5rem 0 0;
+    font-size: var(--fs-caption);
+    color: var(--color-text-muted);
+}
+
+/* Schalter (Tabelle + Formular) */
+:where(#settings-module, .settings-modal) .stp-switch {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    cursor: pointer;
+}
+:where(#settings-module, .settings-modal) .stp-switch input {
+    position: absolute;
+    width: 36px;
+    height: 20px;
+    margin: 0;
+    opacity: 0;
+    cursor: pointer;
+}
+:where(#settings-module, .settings-modal) .stp-switch-track {
+    position: relative;
+    flex-shrink: 0;
+    width: 36px;
+    height: 20px;
+    background: var(--color-border);
+    border-radius: var(--radius-full);
+    transition: background-color 0.15s ease;
+}
+:where(#settings-module, .settings-modal) .stp-switch-track::before {
+    content: '';
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    width: 16px;
+    height: 16px;
+    background: var(--color-bg-elevated);
+    border-radius: 50%;
+    box-shadow: var(--shadow-sm);
+    transition: transform 0.15s ease;
+}
+:where(#settings-module, .settings-modal) .stp-switch input:checked + .stp-switch-track { background: var(--color-primary); }
+:where(#settings-module, .settings-modal) .stp-switch input:checked + .stp-switch-track::before { transform: translateX(16px); }
+:where(#settings-module, .settings-modal) .stp-switch input:focus-visible + .stp-switch-track { outline: 2px solid var(--color-primary); outline-offset: 2px; }
+:where(#settings-module, .settings-modal) .stp-switch input:disabled + .stp-switch-track { opacity: 0.5; }
+.settings-modal .stp-switch-labeled { min-height: 32px; }
+.settings-modal .stp-switch-text { font-size: 0.85rem; color: var(--color-text); }
+
+/* Formular */
+.settings-modal .stp-form { display: flex; flex-direction: column; gap: 1rem; }
+.settings-modal .stp-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem 1rem;
+}
+.settings-modal .stp-span-2 { grid-column: 1 / -1; }
+.settings-modal .stp-section {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--color-border-light);
+}
+.settings-modal .stp-section.stp-form-grid { display: grid; }
+.settings-modal .stp-section[hidden] { display: none; }
+.settings-modal .stp-hint { font-size: var(--fs-caption); color: var(--color-text-muted); font-weight: 400; }
+
+.settings-modal .stp-next {
+    margin: 0;
+    padding: 0.55rem 0.8rem;
+    font-size: 0.82rem;
+    font-variant-numeric: tabular-nums;
+    color: var(--color-text-secondary);
+    background: var(--color-bg-subtle);
+    border-radius: var(--radius-md);
+}
+.settings-modal .stp-next:empty { display: none; }
+.settings-modal .stp-next.is-error { color: var(--color-error); background: var(--color-error-bg); }
+
+@media (max-width: 600px) {
+    .settings-modal .stp-form-grid { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* Recurring Meeting: nur die Felder, die ein Meeting braucht */
+.settings-modal .stp-form:not(.is-meeting) .stp-meeting-only,
+.settings-modal .stp-form.is-meeting .stp-svc-only { display: none !important; }

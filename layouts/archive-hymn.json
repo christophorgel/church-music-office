@@ -1,0 +1,144 @@
+{
+    "version": 3,
+    "mode": "archive",
+    "name": "archive-hymn",
+    "modalTitle": "Hymn",
+    "badge": "Hymn",
+    "categoryId": 4,
+    "headerGradient": "#1e3a5f, #2d5a87",
+    "accentColor": "#2196F3",
+    "modalWidth": "1100px",
+    "modalMaxHeight": "96vh",
+    "previewColumn": true,
+    "hasPreferred": true,
+    "defaultFileTypeId": 7,
+    "allowedFileTypes": [
+        "Melody",
+        "Octavo",
+        "Text Sheet",
+        "Other",
+        "Dorico"
+    ],
+    "hasTags": false,
+    "hasLinks": true,
+    "hasDuration": false,
+    "sections": [
+        {
+            "id": "sec_main",
+            "fields": [
+                {
+                    "id": "Title",
+                    "type": "archive-title",
+                    "row": 0,
+                    "rowColumns": 2,
+                    "columnInRow": 0,
+                    "dbKey": "Title"
+                },
+                {
+                    "id": "ComposerID",
+                    "type": "archive-composer",
+                    "row": 0,
+                    "rowColumns": 2,
+                    "columnInRow": 1,
+                    "dbKey": "ComposerID"
+                },
+                {
+                    "id": "Opus",
+                    "type": "archive-opus",
+                    "row": 1,
+                    "rowColumns": 1,
+                    "columnInRow": 0,
+                    "dbKey": "Opus"
+                },
+                {
+                    "id": "TunesID",
+                    "type": "archive-tune",
+                    "row": 2,
+                    "rowColumns": 2,
+                    "columnInRow": 0,
+                    "dbKey": "TunesID"
+                },
+                {
+                    "id": "LanguageID",
+                    "type": "archive-language",
+                    "row": 2,
+                    "rowColumns": 2,
+                    "columnInRow": 1,
+                    "dbKey": "LanguageID"
+                },
+                {
+                    "id": "Key",
+                    "type": "archive-key",
+                    "row": 3,
+                    "rowColumns": 2,
+                    "columnInRow": 0,
+                    "dbKey": "Key"
+                },
+                {
+                    "id": "Difficulty",
+                    "type": "archive-difficulty",
+                    "row": 3,
+                    "rowColumns": 2,
+                    "columnInRow": 1,
+                    "dbKey": "Difficulty"
+                },
+                {
+                    "id": "OrganWorks",
+                    "type": "archive-tune-organ-works",
+                    "row": 4,
+                    "rowColumns": 1,
+                    "columnInRow": 0,
+                    "position": "after-editions",
+                    "label": "Organ Works on this Tune"
+                }
+            ]
+        }
+    ],
+    "behaviors": [
+        {
+            "name": "archive-edit-toggle",
+            "position": "header"
+        },
+        {
+            "name": "archive-print-label",
+            "position": "header"
+        },
+        {
+            "name": "archive-delete",
+            "position": "header"
+        },
+        {
+            "name": "archive-documents",
+            "params": {
+                "defaultFileTypeId": 7,
+                "allowedFileTypes": [
+                    "Melody",
+                    "Octavo",
+                    "Text Sheet",
+                    "Other",
+                    "Dorico"
+                ]
+            }
+        },
+        "archive-preferred",
+        "archive-liturgical-occasions",
+        "archive-links",
+        {
+            "name": "archive-promote-collection"
+        },
+        {
+            "name": "archive-pdf-preview",
+            "params": {
+                "fileTypes": [
+                    "Melody",
+                    "Octavo",
+                    "Full Score"
+                ],
+                "target": "column"
+            }
+        }
+    ],
+    "statusPosition": "links",
+    "preferredPosition": "links",
+    "licensePosition": "links"
+}

@@ -1,0 +1,128 @@
+{
+    "version": 3,
+    "mode": "archive",
+    "name": "archive-psalm",
+    "modalTitle": "Psalm",
+    "badge": "Psalm",
+    "categoryId": 5,
+    "headerGradient": "#065f46, #059669",
+    "accentColor": "#059669",
+    "modalWidth": "1100px",
+    "modalMaxHeight": "96vh",
+    "previewColumn": true,
+    "hasPreferred": true,
+    "defaultFileTypeId": 1,
+    "allowedFileTypes": [
+        "Cantor",
+        "Melody",
+        "Octavo",
+        "Instrumental Part",
+        "Recording",
+        "Rehearsal Track"
+    ],
+    "hasTags": false,
+    "hasLinks": true,
+    "hasDuration": false,
+    "sections": [
+        {
+            "id": "sec_main",
+            "fields": [
+                {
+                    "id": "Title",
+                    "type": "archive-title",
+                    "row": 0,
+                    "rowColumns": 3,
+                    "columnInRow": 0,
+                    "dbKey": "Title"
+                },
+                {
+                    "id": "ComposerID",
+                    "type": "archive-composer",
+                    "row": 0,
+                    "rowColumns": 3,
+                    "columnInRow": 1,
+                    "dbKey": "ComposerID"
+                },
+                {
+                    "id": "Jahreskreis",
+                    "type": "archive-jahreskreis",
+                    "row": 0,
+                    "rowColumns": 3,
+                    "columnInRow": 2,
+                    "dbKey": "Jahreskreis",
+                    "label": "Lectionary Cycle"
+                },
+                {
+                    "id": "Opus",
+                    "type": "archive-opus",
+                    "row": 1,
+                    "rowColumns": 1,
+                    "columnInRow": 0,
+                    "dbKey": "Opus"
+                },
+                {
+                    "id": "Verses",
+                    "type": "archive-verses",
+                    "row": 2,
+                    "rowColumns": 1,
+                    "columnInRow": 0,
+                    "dbKey": "Verses",
+                    "label": "Verses"
+                }
+            ]
+        }
+    ],
+    "behaviors": [
+        {
+            "name": "archive-edit-toggle",
+            "position": "header"
+        },
+        {
+            "name": "archive-print-label",
+            "position": "header"
+        },
+        {
+            "name": "archive-delete",
+            "position": "header"
+        },
+        {
+            "name": "archive-documents",
+            "params": {
+                "defaultFileTypeId": 1,
+                "allowedFileTypes": [
+                    "Cantor",
+                    "Melody",
+                    "Octavo",
+                    "Instrumental Part",
+                    "Recording",
+                    "Rehearsal Track"
+                ]
+            }
+        },
+        "archive-liturgical-occasions",
+        "archive-links",
+        "archive-verses",
+        "archive-verses-extract",
+        {
+            "name": "archive-promote-collection"
+        },
+        "archive-preferred",
+        {
+            "name": "archive-pdf-preview",
+            "params": {
+                "fileTypes": [
+                    "Cantor",
+                    "Melody"
+                ],
+                "target": "column"
+            }
+        }
+    ],
+    "singleUploadTypes": [
+        "Melody",
+        "Cantor"
+    ],
+    "statusPosition": "links",
+    "preferredPosition": "links",
+    "licensePosition": "links"
+}

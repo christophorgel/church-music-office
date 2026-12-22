@@ -1,0 +1,4 @@
+{
+  "note": "Screens of the app that have no page in the user manual yet. This list only shrinks: write the page, then remove the screen here. Checked by scripts/tests/test-help-coverage.mjs.",
+  "screens": []
+}

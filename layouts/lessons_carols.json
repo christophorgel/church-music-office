@@ -1,0 +1,465 @@
+{
+    "version": 4,
+    "name": "lessons_carols",
+    "modalTitle": "Lessons and Carols",
+    "prefix": "lessonscarols",
+    "serviceTypeCode": 45,
+    "options": [],
+    "sections": [
+        {
+            "id": "sec_music",
+            "title": "Music Selection",
+            "columns": 2,
+            "flow": "row",
+            "collapsible": false,
+            "fields": [
+                {
+                    "id": "Prelude",
+                    "type": "music-select",
+                    "registryKey": "Prelude",
+                    "label": "Prelude",
+                    "dbKey": "Prelude",
+                    "column": 0,
+                    "freeTextDbKey": "PreludeText"
+                },
+                {
+                    "id": "PreludeNote",
+                    "type": "textarea",
+                    "label": "Note on the prelude",
+                    "dbKey": "PreludeNote",
+                    "placeholder": "Program note / explanation for this piece",
+                    "height": 110,
+                    "column": 0
+                },
+                {
+                    "id": "Introit",
+                    "type": "music-select",
+                    "registryKey": "Introit",
+                    "label": "Introit",
+                    "dbKey": "Introit",
+                    "column": 0
+                },
+                {
+                    "id": "ProcessionalHymn",
+                    "type": "music-select",
+                    "registryKey": "ProcessionalHymn1",
+                    "label": "Processional Hymn",
+                    "dbKey": "ProcessionalHymn1",
+                    "column": 0,
+                    "overrides": {
+                        "categories": [
+                            "hymntune",
+                            "choir"
+                        ]
+                    }
+                },
+                {
+                    "id": "Lesson1Music",
+                    "type": "music-select",
+                    "registryKey": "Lesson1Music",
+                    "label": "After Lesson 1",
+                    "dbKey": "Lesson1Music",
+                    "column": 0
+                },
+                {
+                    "id": "Lesson1MusicNote",
+                    "type": "textarea",
+                    "label": "Note on the piece after lesson 1",
+                    "dbKey": "Lesson1MusicNote",
+                    "placeholder": "Program note / explanation for this piece",
+                    "height": 110,
+                    "column": 0
+                },
+                {
+                    "id": "Lesson2Music",
+                    "type": "music-select",
+                    "registryKey": "Lesson2Music",
+                    "label": "After Lesson 2",
+                    "dbKey": "Lesson2Music",
+                    "column": 0
+                },
+                {
+                    "id": "Lesson2MusicNote",
+                    "type": "textarea",
+                    "label": "Note on the piece after lesson 2",
+                    "dbKey": "Lesson2MusicNote",
+                    "placeholder": "Program note / explanation for this piece",
+                    "height": 110,
+                    "column": 0
+                },
+                {
+                    "id": "Lesson3Music",
+                    "type": "music-select",
+                    "registryKey": "Lesson3Music",
+                    "label": "After Lesson 3",
+                    "dbKey": "Lesson3Music",
+                    "column": 0
+                },
+                {
+                    "id": "Lesson3MusicNote",
+                    "type": "textarea",
+                    "label": "Note on the piece after lesson 3",
+                    "dbKey": "Lesson3MusicNote",
+                    "placeholder": "Program note / explanation for this piece",
+                    "height": 110,
+                    "column": 0
+                },
+                {
+                    "id": "Lesson4Music",
+                    "type": "music-select",
+                    "registryKey": "Lesson4Music",
+                    "label": "After Lesson 4",
+                    "dbKey": "Lesson4Music",
+                    "column": 0
+                },
+                {
+                    "id": "Lesson4MusicNote",
+                    "type": "textarea",
+                    "label": "Note on the piece after lesson 4",
+                    "dbKey": "Lesson4MusicNote",
+                    "placeholder": "Program note / explanation for this piece",
+                    "height": 110,
+                    "column": 0
+                },
+                {
+                    "id": "Lesson5Music",
+                    "type": "music-select",
+                    "registryKey": "Lesson5Music",
+                    "label": "After Lesson 5",
+                    "dbKey": "Lesson5Music",
+                    "column": 0
+                },
+                {
+                    "id": "Lesson5MusicNote",
+                    "type": "textarea",
+                    "label": "Note on the piece after lesson 5",
+                    "dbKey": "Lesson5MusicNote",
+                    "placeholder": "Program note / explanation for this piece",
+                    "height": 110,
+                    "column": 0
+                },
+                {
+                    "id": "Lesson6Music",
+                    "type": "music-select",
+                    "registryKey": "Lesson6Music",
+                    "label": "After Lesson 6",
+                    "dbKey": "Lesson6Music",
+                    "column": 0
+                },
+                {
+                    "id": "Lesson6MusicNote",
+                    "type": "textarea",
+                    "label": "Note on the piece after lesson 6",
+                    "dbKey": "Lesson6MusicNote",
+                    "placeholder": "Program note / explanation for this piece",
+                    "height": 110,
+                    "column": 0
+                },
+                {
+                    "id": "Lesson7Music",
+                    "type": "music-select",
+                    "registryKey": "Lesson7Music",
+                    "label": "After Lesson 7",
+                    "dbKey": "Lesson7Music",
+                    "column": 0
+                },
+                {
+                    "id": "Lesson7MusicNote",
+                    "type": "textarea",
+                    "label": "Note on the piece after lesson 7",
+                    "dbKey": "Lesson7MusicNote",
+                    "placeholder": "Program note / explanation for this piece",
+                    "height": 110,
+                    "column": 0
+                },
+                {
+                    "id": "Lesson8Music",
+                    "type": "music-select",
+                    "registryKey": "Lesson8Music",
+                    "label": "After Lesson 8",
+                    "dbKey": "Lesson8Music",
+                    "column": 0
+                },
+                {
+                    "id": "Lesson8MusicNote",
+                    "type": "textarea",
+                    "label": "Note on the piece after lesson 8",
+                    "dbKey": "Lesson8MusicNote",
+                    "placeholder": "Program note / explanation for this piece",
+                    "height": 110,
+                    "column": 0
+                },
+                {
+                    "id": "Lesson9Music",
+                    "type": "music-select",
+                    "registryKey": "Lesson9Music",
+                    "label": "After Lesson 9",
+                    "dbKey": "Lesson9Music",
+                    "column": 0
+                },
+                {
+                    "id": "Lesson9MusicNote",
+                    "type": "textarea",
+                    "label": "Note on the piece after lesson 9",
+                    "dbKey": "Lesson9MusicNote",
+                    "placeholder": "Program note / explanation for this piece",
+                    "height": 110,
+                    "column": 0
+                },
+                {
+                    "id": "VesperResponsory",
+                    "type": "music-select",
+                    "registryKey": "VesperResponsory",
+                    "label": "The Vesper Responsory",
+                    "dbKey": "VesperResponsory",
+                    "column": 0
+                },
+                {
+                    "id": "VesperResponsoryNote",
+                    "type": "textarea",
+                    "label": "Note on the Vesper Responsory",
+                    "dbKey": "VesperResponsoryNote",
+                    "placeholder": "Program note / explanation for this piece",
+                    "height": 110,
+                    "column": 0
+                },
+                {
+                    "id": "HymnClose",
+                    "type": "music-select",
+                    "registryKey": "HymnClose",
+                    "label": "Closing Hymn",
+                    "dbKey": "Closing",
+                    "column": 0,
+                    "overrides": {
+                        "categories": [
+                            "hymntune",
+                            "choir"
+                        ]
+                    }
+                },
+                {
+                    "id": "Postlude",
+                    "type": "music-select",
+                    "registryKey": "Postlude",
+                    "label": "Postlude",
+                    "dbKey": "Postlude",
+                    "column": 0,
+                    "freeTextDbKey": "PostludeText"
+                },
+                {
+                    "id": "PostludeNote",
+                    "type": "textarea",
+                    "label": "Note on the postlude",
+                    "dbKey": "PostludeNote",
+                    "placeholder": "Program note / explanation for this piece",
+                    "height": 110,
+                    "column": 0
+                }
+            ]
+        },
+        {
+            "id": "sec_readings",
+            "title": "Lessons",
+            "sidebarTitle": "Lessons",
+            "columns": 1,
+            "collapsible": false,
+            "isReadingsSidebar": true,
+            "hideLectionary": true,
+            "fields": [
+                {
+                    "id": "Lesson1Ref",
+                    "type": "text",
+                    "label": "Lesson 1",
+                    "dbKey": "Lesson1Ref",
+                    "placeholder": "Passage, e.g. Genesis 3:8-15",
+                    "column": 0
+                },
+                {
+                    "id": "Lesson1Text",
+                    "type": "textarea",
+                    "label": "Text of lesson 1",
+                    "dbKey": "Lesson1Text",
+                    "placeholder": "Paste the text of the reading here",
+                    "height": 160,
+                    "column": 0
+                },
+                {
+                    "id": "Lesson2Ref",
+                    "type": "text",
+                    "label": "Lesson 2",
+                    "dbKey": "Lesson2Ref",
+                    "placeholder": "Passage, e.g. Genesis 3:8-15",
+                    "column": 0
+                },
+                {
+                    "id": "Lesson2Text",
+                    "type": "textarea",
+                    "label": "Text of lesson 2",
+                    "dbKey": "Lesson2Text",
+                    "placeholder": "Paste the text of the reading here",
+                    "height": 160,
+                    "column": 0
+                },
+                {
+                    "id": "Lesson3Ref",
+                    "type": "text",
+                    "label": "Lesson 3",
+                    "dbKey": "Lesson3Ref",
+                    "placeholder": "Passage, e.g. Genesis 3:8-15",
+                    "column": 0
+                },
+                {
+                    "id": "Lesson3Text",
+                    "type": "textarea",
+                    "label": "Text of lesson 3",
+                    "dbKey": "Lesson3Text",
+                    "placeholder": "Paste the text of the reading here",
+                    "height": 160,
+                    "column": 0
+                },
+                {
+                    "id": "Lesson4Ref",
+                    "type": "text",
+                    "label": "Lesson 4",
+                    "dbKey": "Lesson4Ref",
+                    "placeholder": "Passage, e.g. Genesis 3:8-15",
+                    "column": 0
+                },
+                {
+                    "id": "Lesson4Text",
+                    "type": "textarea",
+                    "label": "Text of lesson 4",
+                    "dbKey": "Lesson4Text",
+                    "placeholder": "Paste the text of the reading here",
+                    "height": 160,
+                    "column": 0
+                },
+                {
+                    "id": "Lesson5Ref",
+                    "type": "text",
+                    "label": "Lesson 5",
+                    "dbKey": "Lesson5Ref",
+                    "placeholder": "Passage, e.g. Genesis 3:8-15",
+                    "column": 0
+                },
+                {
+                    "id": "Lesson5Text",
+                    "type": "textarea",
+                    "label": "Text of lesson 5",
+                    "dbKey": "Lesson5Text",
+                    "placeholder": "Paste the text of the reading here",
+                    "height": 160,
+                    "column": 0
+                },
+                {
+                    "id": "Lesson6Ref",
+                    "type": "text",
+                    "label": "Lesson 6",
+                    "dbKey": "Lesson6Ref",
+                    "placeholder": "Passage, e.g. Genesis 3:8-15",
+                    "column": 0
+                },
+                {
+                    "id": "Lesson6Text",
+                    "type": "textarea",
+                    "label": "Text of lesson 6",
+                    "dbKey": "Lesson6Text",
+                    "placeholder": "Paste the text of the reading here",
+                    "height": 160,
+                    "column": 0
+                },
+                {
+                    "id": "Lesson7Ref",
+                    "type": "text",
+                    "label": "Lesson 7",
+                    "dbKey": "Lesson7Ref",
+                    "placeholder": "Passage, e.g. Genesis 3:8-15",
+                    "column": 0
+                },
+                {
+                    "id": "Lesson7Text",
+                    "type": "textarea",
+                    "label": "Text of lesson 7",
+                    "dbKey": "Lesson7Text",
+                    "placeholder": "Paste the text of the reading here",
+                    "height": 160,
+                    "column": 0
+                },
+                {
+                    "id": "Lesson8Ref",
+                    "type": "text",
+                    "label": "Lesson 8",
+                    "dbKey": "Lesson8Ref",
+                    "placeholder": "Passage, e.g. Genesis 3:8-15",
+                    "column": 0
+                },
+                {
+                    "id": "Lesson8Text",
+                    "type": "textarea",
+                    "label": "Text of lesson 8",
+                    "dbKey": "Lesson8Text",
+                    "placeholder": "Paste the text of the reading here",
+                    "height": 160,
+                    "column": 0
+                },
+                {
+                    "id": "Lesson9Ref",
+                    "type": "text",
+                    "label": "Lesson 9",
+                    "dbKey": "Lesson9Ref",
+                    "placeholder": "Passage, e.g. Genesis 3:8-15",
+                    "column": 0
+                },
+                {
+                    "id": "Lesson9Text",
+                    "type": "textarea",
+                    "label": "Text of lesson 9",
+                    "dbKey": "Lesson9Text",
+                    "placeholder": "Paste the text of the reading here",
+                    "height": 160,
+                    "column": 0
+                }
+            ]
+        },
+        {
+            "id": "sec_notes",
+            "title": "Notes",
+            "columns": 1,
+            "collapsible": false,
+            "fields": [
+                {
+                    "id": "Bemerkung",
+                    "type": "textarea",
+                    "label": "Notes",
+                    "dbKey": "Bemerkung",
+                    "column": 0
+                }
+            ]
+        }
+    ],
+    "behaviors": [
+        {
+            "name": "lessons-carols"
+        },
+        {
+            "name": "choir-multiselect",
+            "position": "header",
+            "adminOnly": true
+        },
+        {
+            "name": "download-all",
+            "position": "footer"
+        },
+        {
+            "name": "cantor-email",
+            "position": "footer"
+        },
+        {
+            "name": "choir-suggestions"
+        },
+        {
+            "name": "readings-section"
+        }
+    ],
+    "defaults": []
+}

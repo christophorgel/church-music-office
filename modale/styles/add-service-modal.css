@@ -1,0 +1,389 @@
+/* /src/modale/styles/add-service-modal.css */
+
+#add-service-modal {
+    --styles-loaded: 1;
+}
+
+.add-service-dialog {
+    display: none;
+    flex-direction: column;
+    border: none;
+    border-radius: 12px;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.7);
+    padding: 0;
+    background: transparent;
+    width: 600px;
+    max-width: 95vw;
+    color: #1e293b;
+    font-family: system-ui, -apple-system, sans-serif;
+
+    /* Standard-Geometrie (styles/components.css .mm-modal): 4vh von oben,
+       über der Inhaltsfläche zentriert, OHNE transform — damit ein
+       position:fixed-Dropdown im Modal nicht geclippt wird. */
+    position: fixed;
+    top: 4vh;
+    bottom: auto;
+    left: var(--sidebar-w, 0px);   /* mittig zur Content-Fläche */
+    right: 0;
+    margin-inline: auto;
+    margin-block: 0;
+    height: fit-content;
+    max-height: 92vh;
+    z-index: 1002;
+}
+
+.add-service-dialog.modal-active {
+    display: flex !important;
+    animation: asmFadeIn 0.2s ease-out forwards;
+}
+
+@keyframes asmFadeIn {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+}
+
+.add-service-dialog .modal-content {
+    background: #ffffff;
+    border: 1px solid rgba(0,0,0,0.08);
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    max-height: 90vh;
+}
+
+/* HEADER */
+.add-service-dialog .modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 24px;
+    background: #ffffff;
+    border-bottom: 1px solid rgba(0,0,0,0.05);
+    flex-shrink: 0;
+}
+
+.add-service-dialog .modal-header h2 {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 700;
+    color: #1e3a5f;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.add-service-dialog .close-btn {
+    background: rgba(0,0,0,0.05);
+    border: none;
+    color: #6b7280;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-size: 20px;
+}
+
+.add-service-dialog .close-btn:hover {
+    background: rgba(239, 68, 68, 0.2);
+    color: #dc2626;
+}
+
+/* BODY */
+.add-service-dialog .modal-body {
+    padding: 24px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.add-service-dialog .form-row {
+    display: flex;
+    gap: 16px;
+    width: 100%;
+}
+
+.add-service-dialog .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    flex: 1; 
+}
+
+/* Helper f�r unsichtbare Elemente */
+.add-service-dialog .hidden {
+    display: none !important;
+}
+
+.add-service-dialog .form-group label {
+    font-size: 12px;
+    font-weight: 600;
+    color: #6b7280;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* FORM CONTROLS - FIXED HEIGHT & STYLE */
+.add-service-dialog .form-control {
+    /* Grundstyling f�r alle Felder */
+    background-color: #ffffff !important;
+    border: 1px solid #e5e7eb !important;
+    color: #1e293b !important;
+    
+    height: 42px; 
+    padding: 0 12px;
+    border-radius: 8px;
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.2s;
+    width: 100%;
+    box-sizing: border-box;
+    
+    /* System-Styles entfernen */
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+}
+
+/* Spezifisch f�r Date & Time: Zwingt den Browser in den Dark Mode */
+.add-service-dialog input[type="date"],
+.add-service-dialog input[type="time"] {
+    background-color: #ffffff !important;
+    color: #1e293b !important;
+    border: 1px solid #e5e7eb !important;
+    color-scheme: light;
+    line-height: 40px; /* Zentriert den Text vertikal */
+}
+
+/* Der Fokus-State */
+.add-service-dialog .form-control:focus {
+    border-color: var(--brand-gold) !important;
+    background-color: #ffffff !important;
+}
+
+/* CHECKBOX GRID */
+.add-service-dialog .checkbox-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    background: #ffffff;
+    padding: 12px;
+    border-radius: 8px;
+    border: 1px solid #e5e7eb;
+}
+
+.add-service-dialog .checkbox-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    color: #1e293b;
+    cursor: pointer;
+}
+
+.add-service-dialog .checkbox-item input[type="checkbox"] {
+    accent-color: var(--brand-gold);
+    width: 16px;
+    height: 16px;
+    cursor: pointer;
+}
+
+/* FOOTER */
+.add-service-dialog .modal-footer {
+    padding: 16px 24px;
+    background: #ffffff;
+    border-top: 1px solid rgba(0,0,0,0.05);
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    flex-shrink: 0;
+}
+
+.add-service-dialog .btn {
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    border: none;
+    transition: all 0.2s;
+}
+
+.add-service-dialog .btn.ghost {
+    background: transparent;
+    color: #6b7280;
+    border: 1px solid #4b5563;
+}
+
+.add-service-dialog .btn.ghost:hover {
+    border-color: #e5e7eb;
+    color: #1e293b;
+}
+
+.add-service-dialog .btn.primary {
+    background: var(--brand-gold);
+    color: white;
+}
+
+.add-service-dialog .btn.primary:hover {
+    background: var(--brand-dark);
+    box-shadow: 0 4px 12px rgb(var(--brand-rgb) / 0.3);
+}
+
+.add-service-dialog .btn.primary:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    background: #4b5563;
+}
+
+/* ============================================
+   CHOIR MULTISELECT DROPDOWN
+   ============================================ */
+#add-service-modal .choir-ms-wrapper {
+    position: relative;
+    width: 100%;
+}
+
+#add-service-modal .choir-ms-trigger {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 0 12px;
+    height: 42px;
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    color: #1e293b;
+    font-size: 14px;
+    cursor: pointer;
+    transition: border-color 0.2s;
+}
+
+#add-service-modal .choir-ms-trigger:hover {
+    border-color: var(--brand-gold);
+}
+
+#add-service-modal .choir-ms-text {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+#add-service-modal .choir-ms-arrow {
+    color: #6b7280;
+    font-size: 12px;
+    flex-shrink: 0;
+}
+
+/* position:fixed → schwebt über dem Modal; da das Modal transform-frei ist (siehe oben),
+   wird es nicht vom Modal-Overflow geclippt. Geometrie (top/left/width) setzt JS. */
+.choir-ms-dropdown#newServiceChoirMsDropdown {
+    display: none;
+    position: fixed;
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    z-index: 10001;
+    max-height: 240px;
+    overflow-y: auto;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.28);
+}
+
+.choir-ms-dropdown#newServiceChoirMsDropdown.open {
+    display: block;
+}
+
+#newServiceChoirMsDropdown .choir-ms-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 14px;
+    cursor: pointer;
+    transition: background 0.1s;
+    font-size: 14px;
+    color: #1e293b;
+}
+
+#newServiceChoirMsDropdown .choir-ms-item:hover {
+    background: rgb(var(--brand-rgb) / 0.1);
+}
+
+#newServiceChoirMsDropdown .choir-ms-item input[type="checkbox"] {
+    accent-color: var(--brand-gold);
+    cursor: pointer;
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+}
+
+#newServiceChoirMsDropdown .choir-ms-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+#newServiceChoirMsDropdown .choir-ms-name {
+    flex: 1;
+}
+
+#add-service-modal .choir-ms-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 14px;
+    cursor: pointer;
+    transition: background 0.1s;
+    font-size: 14px;
+    color: #1e293b;
+}
+
+#add-service-modal .choir-ms-item:hover {
+    background: rgb(var(--brand-rgb) / 0.1);
+}
+
+#add-service-modal .choir-ms-item input[type="checkbox"] {
+    accent-color: var(--brand-gold);
+    cursor: pointer;
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+}
+
+#add-service-modal .choir-ms-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+#add-service-modal .choir-ms-name {
+    flex: 1;
+}
+
+#add-service-modal .ordo-preview-box {
+    background: rgb(var(--brand-rgb) / 0.08);
+    border: 1px solid rgb(var(--brand-rgb) / 0.25);
+    border-radius: 8px;
+    padding: 0.6rem 0.85rem;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+#add-service-modal .ordo-preview-feast {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--brand-line);
+}
+
+#add-service-modal .ordo-preview-readings {
+    font-size: 0.78rem;
+    color: #6b7280;
+}

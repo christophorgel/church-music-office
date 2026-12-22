@@ -1,0 +1,1551 @@
+/**
+ * /modules/Archive/Archive.css
+ * Music Archive Module - Light Theme with Virtual Scrolling
+ */
+/* Generische Klassen (.btn, .modal-header, .form-group …) sind hier auf
+   :where(#tab-content…) begrenzt — sonst restylen sie bei aktivem Tab die
+   Shell und geteilte Modale (Sidebar-Button, Lader, Upload-, Mail-Dialog).
+   :where() hat Spezifität 0: die Kaskade im Modul bleibt unverändert.
+   Neue generische Regeln bitte genauso scopen. */
+
+
+/* ============================================
+   BASE STYLES
+   ============================================ */
+/* Archive scrollt über die ganze Seite (window) statt im Tab-Container:
+   tab-content darf hier kein Scroll-Container sein, sonst entsteht wieder ein
+   innerer Scrollbalken und die sticky Toolbar pinnt nicht am Viewport.
+   (gesetzt/entfernt via JS-Klasse in Archive.js init/cleanup) */
+#tab-content.archive-fullpage {
+    overflow: visible;
+}
+
+#archive-module {
+    /* KEINE feste Höhe + kein interner Scroll-Container mehr: die Seite selbst scrollt
+       (Browser-Scrollbar am Rand). Modul wächst mit dem Inhalt, Virtual-Scrolling läuft
+       window-getrieben (siehe Archive.js setupVirtualScroll). */
+    --row-h: 72px;
+    /* Schrift, Textfarbe und Seitengrund kommen aus theme.css — das Modul hatte
+       hier eine eigene Systemschrift und ein eigenes #f8fafc gesetzt und sah
+       dadurch als einziges anders aus als der Rest der App. */
+    position: relative;
+}
+
+#archive-module.density-compact {
+    --row-h: 44px;
+}
+
+.stats-badge {
+    background: var(--color-primary, #1e3a5f);
+    color: white;
+    padding: 3px 12px;
+    border-radius: 20px;
+    font-size: 0.78rem;
+    font-weight: 600;
+}
+
+/* ============================================
+   TOOLBAR
+   ============================================ */
+/* Karte, Rand, Innenabstand und Knopfgroesse: .toolbar-card (styles/module-layout.css).
+   Hier bleibt nur, was Archive zusaetzlich braucht: eine Zeile ohne Umbruch und
+   das Kleben unter dem App-Header. */
+.archive-toolbar {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    flex-wrap: nowrap;
+    flex-shrink: 0;
+    /* Bleibt unter dem App-Header sichtbar, während die Seite scrollt.
+       --archive-sticky-top = gemessene App-Header-Höhe (gesetzt in Archive.js). */
+    position: sticky;
+    top: var(--archive-sticky-top, 0px);
+    z-index: 20;
+}
+
+/* Filter-Reihe: Suche + Filter-Button + Selects bleiben in EINER Zeile */
+.archive-filters {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    flex: 1 1 auto;
+    flex-wrap: nowrap;
+    min-width: 0;
+}
+
+/* Search — Hauptwerkzeug, darf breit sein */
+.search-container {
+    flex: 1 1 auto;
+    min-width: 130px;
+    max-width: 440px;
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.search-icon {
+    position: absolute;
+    left: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #94a3b8;
+    pointer-events: none;
+    z-index: 1;
+    width: 18px;
+    height: 18px;
+}
+
+#archive-module .search-input,
+.archive-toolbar .search-input {
+    width: 100%;
+    padding: 10px 12px 10px 44px !important;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    color: #1e293b;
+    background: white;
+    transition: all 0.15s;
+}
+
+.search-input:focus {
+    outline: none;
+    border-color: var(--brand-gold);
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+.search-input::placeholder {
+    color: #94a3b8;
+}
+
+/* Filter Group — auf das Modul begrenzt: `.filter-group` gehoert zur geteilten
+   Filterzeile (styles/module-layout.css) und wurde hier fuer die ganze App
+   ueberschrieben, solange der Archive-Tab geladen war. */
+#archive-module .filter-group {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    flex-wrap: nowrap;
+    flex-shrink: 0;
+}
+
+.filter-select {
+    padding: 10px 32px 10px 12px;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    color: #1e293b;
+    background: white url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 10px center;
+    cursor: pointer;
+    min-width: 120px;
+}
+
+/* Filter-Button (Advanced Search) behält seine Breite in der Filter-Reihe */
+.archive-filters #btnAdvancedSearch {
+    flex-shrink: 0;
+    white-space: nowrap;
+}
+
+.filter-select:disabled {
+    cursor: default;
+    color: #94a3b8;
+    background-color: #f8fafc;
+}
+
+.filter-select:focus {
+    outline: none;
+    border-color: var(--brand-gold);
+}
+
+/* Toolbar Actions */
+.toolbar-actions {
+    display: flex;
+    gap: 8px;
+    margin-left: auto;
+    flex-shrink: 0;
+}
+
+/* ============================================
+   BUTTONS — nur was es global nicht gibt
+   Die Basis (.btn / .btn-primary / .btn-secondary) kommt aus main.css +
+   shell.css. Archive hatte sie hier auf einen blauen Verlauf umgebogen und war
+   damit das einzige Modul mit blauen statt goldenen Hauptknoepfen.
+   ============================================ */
+/* Icon-Knopf der Zeilenaktionen — auf das Modul begrenzt, sonst faerbt er die
+   gleichnamigen Knoepfe in Shell und geteilten Modalen um. */
+:where(#archive-module, .wl-modal) .btn-icon {
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    border: 1px solid var(--color-border, #d1d5db);
+    border-radius: 8px;
+    background: var(--color-bg-elevated, #fff);
+    color: var(--color-text-secondary, #64748b);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.15s;
+}
+
+:where(#archive-module, .wl-modal) .btn-icon:hover {
+    background: var(--color-bg-subtle, #f1f5f9);
+    border-color: var(--slate, #94a3b8);
+    color: var(--navy, #1e293b);
+}
+
+:where(#archive-module, .wl-modal) .btn-icon.btn-danger:hover {
+    background: #fef2f2;
+    border-color: #fca5a5;
+    color: #dc2626;
+}
+
+:where(#tab-content, .wl-modal) .btn-link {
+    background: none;
+    border: none;
+    color: var(--color-primary, #1e3a5f);
+    cursor: pointer;
+    font-size: 0.875rem;
+    padding: 4px 8px;
+}
+
+:where(#tab-content, .wl-modal) .btn-link:hover {
+    text-decoration: underline;
+}
+
+/* ============================================
+   FILTER ZURUECKSETZEN
+   ============================================ */
+/* Steht in der Filter-Zeile direkt hinter dem Favoriten-Stern und erscheint nur,
+   solange ein Filter gesetzt ist (Archive.js updateActiveFilters). Die fruehere
+   Zeile „Active filters:" mit den Chips gibt es nicht mehr. */
+.btn-clear-filters[hidden] { display: none; }
+
+.btn-clear-filters {
+    height: 38px;
+    padding: 0 12px;
+    border: 1px solid #fcd34d;
+    border-radius: 8px;
+    background: #fffbeb;
+    color: #92400e;
+    font-size: 0.82rem;
+    white-space: nowrap;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: all 0.15s;
+}
+
+.btn-clear-filters:hover { background: #fef3c7; border-color: #f59e0b; }
+
+/* ============================================
+   RESULTS INFO
+   ============================================ */
+.results-info {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 8px;
+    padding: 0 4px;
+    flex-shrink: 0;
+}
+
+#resultsCount {
+    font-size: 0.875rem;
+    color: #64748b;
+}
+
+/* View-Controls: Ansicht (Komponisten/Liste) + Dichte */
+.view-controls {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-left: auto;
+}
+
+/* Eigener Ansichts-Umschalter (Composers | List). `.view-toggle` gehoert zur
+   geteilten Basis (styles/module-layout.css) — deshalb hier auf das Modul begrenzt. */
+#archive-module .view-toggle {
+    display: inline-flex;
+    border: 1px solid var(--color-border, #d1d5db);
+    border-radius: 8px;
+    overflow: hidden;
+    background: var(--color-bg-elevated, #fff);
+}
+
+.view-toggle-btn {
+    border: none;
+    background: transparent;
+    padding: 5px 12px;
+    font-size: 0.8rem;
+    color: #64748b;
+    cursor: pointer;
+    transition: all 0.15s;
+}
+
+.view-toggle-btn + .view-toggle-btn {
+    border-left: 1px solid #e2e8f0;
+}
+
+.view-toggle-btn.active {
+    background: var(--navy, #1e3a5f);
+    color: white;
+}
+
+.density-toggle {
+    width: 30px;
+    height: 30px;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    background: white;
+    color: #64748b;
+    cursor: pointer;
+    font-size: 0.9rem;
+}
+
+.density-toggle.active {
+    background: #eff6ff;
+    border-color: var(--brand-gold);
+    color: var(--color-primary, #1e3a5f);
+}
+
+/* Favoriten-Filter (Stern-Toggle in der Filter-Zeile) */
+.btn-fav-filter {
+    width: 38px;
+    height: 38px;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    background: white;
+    color: #94a3b8;
+    font-size: 1.1rem;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: all 0.15s;
+}
+
+.btn-fav-filter:hover { color: #f59e0b; }
+
+.btn-fav-filter.active {
+    background: #fffbeb;
+    border-color: #f59e0b;
+    color: #f59e0b;
+}
+
+.sort-control {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    white-space: nowrap;
+}
+
+.sort-control label {
+    font-size: 0.8rem;
+    color: #64748b;
+    flex-shrink: 0;
+}
+
+.sort-select {
+    padding: 6px 28px 6px 10px;
+    border: 1px solid #d1d5db;
+    border-radius: 6px;
+    font-size: 0.85rem;
+    color: #1e293b;
+    background: white url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 8px center;
+    cursor: pointer;
+}
+
+.sort-dir {
+    width: 28px;
+    height: 28px;
+}
+
+.sort-dir.asc svg {
+    transform: rotate(180deg);
+}
+
+/* ============================================
+   VIRTUAL SCROLL LIST
+   ============================================ */
+.archive-list-container {
+    /* Kein eigener Scroll-Container mehr — die Seite scrollt. Höhe wird vom virtuellen
+       Spacer (#archiveList) bestimmt, Zeilen sitzen absolut per translateY(). */
+    overflow-anchor: none;
+    background: white;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    position: relative;
+}
+
+.archive-list {
+    position: relative;
+}
+
+/* Row Styles — Spalten: Indikator | Titel/Komponist | Badges | Hymnal/Stücke | Aktionen
+   (die redundante Kategorie-Textspalte ist entfallen → mehr Platz für Titel) */
+.archive-row {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;   /* Vertikal-Position kommt per transform: translateY() — schiebt nie Nachbarn */
+    height: var(--row-h, 72px);
+    display: grid;
+    grid-template-columns: 40px minmax(0, 1fr) 170px 120px 110px;
+    align-items: center;
+    gap: 8px;
+    padding: 0 12px;
+    border-bottom: 1px solid #f1f5f9;
+    cursor: pointer;
+    transition: background-color 0.15s;
+    /* Layout/Paint pro Zeile isolieren — verhindert Subpixel-Zucken beim Hover-Repaint */
+    contain: layout paint;
+}
+
+/* Suchtreffer-Highlight */
+.archive-row mark {
+    background: #fef08a;
+    color: inherit;
+    border-radius: 2px;
+    padding: 0 1px;
+}
+
+/* Keyboard-Navigation: aktive Zeile */
+.archive-row.is-active {
+    outline: 2px solid var(--brand-gold);
+    outline-offset: -2px;
+    background: #eff6ff;
+}
+
+/* Kompakt-Modus: Titel + Komponist in EINER Zeile */
+.density-compact .row-main {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    min-width: 0;
+}
+
+.density-compact .row-title {
+    margin-bottom: 0;
+    flex-shrink: 1;
+}
+
+.density-compact .row-subtitle {
+    flex-shrink: 2;
+}
+
+.density-compact .file-indicator {
+    width: 26px;
+    height: 26px;
+    font-size: 13px;
+}
+
+.density-compact .badge {
+    padding: 2px 6px;
+    font-size: 0.7rem;
+}
+
+.density-compact .btn-row-fav,
+.density-compact .btn-row-delete,
+.density-compact .btn-row-open {
+    width: 26px;
+    height: 26px;
+}
+
+.archive-row:hover {
+    background: #f8fafc;
+}
+
+.archive-row.no-documents {
+    background: #fef2f2;
+}
+
+.archive-row.no-documents:hover {
+    background: #fee2e2;
+}
+
+/* File Indicator */
+.file-indicator {
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 6px;
+    font-size: 16px;
+}
+
+.file-indicator.has-files {
+    background: #dcfce7;
+    color: #16a34a;
+}
+
+.file-indicator.no-files {
+    background: #fee2e2;
+    color: #dc2626;
+}
+
+/* Title & Info */
+.row-main {
+    min-width: 0;
+}
+
+.row-title {
+    font-weight: 600;
+    color: #1e293b;
+    font-size: 0.95rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    margin-bottom: 2px;
+}
+
+.row-subtitle {
+    font-size: 0.8rem;
+    color: #64748b;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* Badges */
+.row-badges {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+}
+
+:where(#tab-content, .wl-modal) .badge {
+    padding: 3px 8px;
+    border-radius: 4px;
+    font-size: 0.75rem;
+    font-weight: 500;
+    white-space: nowrap;
+}
+
+.badge-category {
+    background: #ede9fe;
+    color: #6d28d9;
+}
+
+.badge-language {
+    background: #e0f2fe;
+    color: #0369a1;
+}
+
+.badge-difficulty {
+    background: #fef3c7;
+    color: #b45309;
+}
+
+/* Category Column */
+.row-category {
+    font-size: 0.85rem;
+    color: #475569;
+}
+
+/* Hymnal Info */
+.row-hymnal {
+    font-size: 0.8rem;
+    color: #64748b;
+}
+
+/* Quick Actions - always visible for better UX */
+.row-actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    justify-content: flex-end;
+}
+
+/* Delete-Button (war zuvor JS-injiziert) — nur bei Hover/Focus der Zeile sichtbar */
+.btn-row-delete {
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: 6px;
+    color: #94a3b8;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    /* gezielte Transitions statt "all" — keine Layout-Properties animieren */
+    transition: opacity 0.15s, background-color 0.15s, color 0.15s, border-color 0.15s;
+    flex-shrink: 0;
+    opacity: 0;
+}
+
+.archive-row:hover .btn-row-delete,
+.archive-row:focus-within .btn-row-delete {
+    opacity: 1;
+}
+
+.btn-row-delete:hover {
+    background: #fee2e2;
+    border-color: #fecaca;
+    color: #dc2626;
+}
+
+.btn-row-delete svg {
+    width: 16px;
+    height: 16px;
+}
+
+/* ============================================
+   A-Z-BUCHSTABEN (Level 1 der Komponisten-Ansicht)
+   ============================================ */
+.archive-row.letter-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: linear-gradient(to right, #e2e8f0, #f1f5f9 70%);
+    border-bottom: 1px solid #cbd5e1;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.archive-row.letter-row:hover {
+    background: linear-gradient(to right, #cbd5e1, #e2e8f0 70%);
+}
+
+.letter-avatar {
+    background: #0f172a;
+}
+
+.letter-name {
+    font-size: 1rem;
+    letter-spacing: 1px;
+}
+
+.archive-row.letter-row.is-expanded .collection-chevron {
+    transform: rotate(90deg);
+}
+
+/* Komponisten unter einem aufgeklappten Buchstaben einrücken */
+.archive-row.composer-row {
+    padding-left: 14px;
+}
+
+/* ============================================
+   KOMPONISTEN-GRUPPEN (Standard-Ansicht)
+   ============================================ */
+.archive-row.composer-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: linear-gradient(to right, #f1f5f9, #fafbfc 70%);
+    border-bottom: 1px solid #e2e8f0;
+    font-weight: 600;
+}
+
+.archive-row.composer-row:hover {
+    background: linear-gradient(to right, #e2e8f0, #f1f5f9 70%);
+}
+
+.composer-avatar {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: var(--navy, #1e3a5f);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.8rem;
+    font-weight: 700;
+    flex-shrink: 0;
+}
+
+.density-compact .composer-avatar {
+    width: 24px;
+    height: 24px;
+    font-size: 0.72rem;
+}
+
+/* Platzhalter: hält die Einrückung, wenn kein Buchstaben-Kreis gezeigt wird */
+.composer-avatar-spacer {
+    width: 28px;
+    flex-shrink: 0;
+}
+
+.density-compact .composer-avatar-spacer {
+    width: 24px;
+}
+
+.composer-name {
+    color: var(--navy, #1e3a5f);
+    font-size: 0.95rem;
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.composer-name .title-text {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    min-width: 0;
+}
+
+.composer-name .collection-chevron {
+    color: #334155;
+    background: #e2e8f0;
+    border-color: #cbd5e1;
+}
+
+.archive-row.letter-row:hover .collection-chevron,
+.archive-row.composer-row:hover .collection-chevron {
+    background: #cbd5e1;
+    border-color: #94a3b8;
+}
+
+.archive-row.composer-row.is-expanded .collection-chevron {
+    transform: rotate(90deg);
+}
+
+.composer-count {
+    margin-left: auto;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: #64748b;
+    background: white;
+    border: 1px solid #e2e8f0;
+    padding: 2px 10px;
+    border-radius: 999px;
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+
+/* Einträge innerhalb einer Komponisten-Gruppe leicht einrücken */
+.archive-row.in-group {
+    padding-left: 28px;
+}
+
+.archive-row.in-group.is-child {
+    padding-left: 40px;
+}
+
+/* ============================================
+   SAMMELBÄNDE: Parent-Kopf + eingerückte Stücke
+   ============================================ */
+
+/* Kopfzeile: wie ein Inhaltsverzeichnis-Titel */
+.archive-row.is-parent {
+    background: linear-gradient(to right, #f5f3ff, #fafafa 60%);
+    border-left: 3px solid #7c3aed;
+    border-bottom: 1px solid #ede9fe;
+}
+
+.archive-row.is-parent:hover {
+    background: linear-gradient(to right, #ede9fe, #f5f5f5 60%);
+}
+
+.archive-row.is-parent .row-title {
+    font-size: 1rem;
+    color: #4c1d95;
+}
+
+.collection-indicator {
+    background: #ede9fe;
+    color: #6d28d9;
+}
+
+/* Chevron: zeigt Auf-/Zuklapp-Zustand (A-Z-Buchstabe, Komponist, Sammelband).
+   Frueher ein 0.8rem-Zeichen ohne Flaeche — auf dem hellen Zeilenverlauf kaum zu erkennen.
+   Jetzt ueberall dieselbe 26px-Schaltflaeche, damit sichtbar UND treffbar. */
+.collection-chevron {
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 26px;
+    height: 26px;
+    font-size: 1rem;
+    font-weight: 700;
+    line-height: 1;
+    color: #5b21b6;
+    background: #ede9fe;
+    border: 1px solid #ddd6fe;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: transform 0.18s ease, background-color 0.15s, border-color 0.15s;
+}
+
+.archive-row.is-parent.is-expanded .collection-chevron {
+    transform: rotate(90deg);
+}
+
+/* Sammelband: Chevron ist die EINZIGE Auf-/Zuklapp-Klickzone (Titel öffnet Details).
+   Die Hit-Area lag frueher als Padding IM .row-title — das hat overflow:hidden und hat sie
+   oben/unten/links weggeschnitten. Uebrig blieb ein ~11px-Pfeil: kaum sichtbar und so schwer
+   zu treffen, dass Klicks daneben das Detail-Modal oeffneten statt zuzuklappen.
+   Jetzt: eigener Flex-Slot neben dem Titel, feste Groesse, sichtbar als kleine Schaltflaeche. */
+.archive-row.is-parent .row-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    overflow: visible;
+}
+
+.archive-row.is-parent .row-title .title-text {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    min-width: 0;
+}
+
+.archive-row.is-parent .collection-chevron:hover {
+    background: #ddd6fe;
+    border-color: #c4b5fd;
+    color: #4c1d95;
+}
+
+.archive-row.is-parent .row-title {
+    cursor: pointer;
+}
+
+/* Detail-Button im Sammelband-Kopf (Zeilen-Klick = auf-/zuklappen) */
+.btn-row-open {
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: 6px;
+    color: #7c3aed;
+    font-size: 15px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.15s;
+    flex-shrink: 0;
+}
+
+.btn-row-open:hover {
+    background: #ede9fe;
+    border-color: #ddd6fe;
+}
+
+.badge-collection {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    background: #7c3aed;
+    color: white;
+    white-space: nowrap;
+}
+
+/* Badge als Schalter: „nur Treffer" ⇄ „alle Stücke" (nur bei Sammelbänden mit Suchtreffern) */
+.badge-collection.is-toggle {
+    border: none;
+    font-family: inherit;
+    cursor: pointer;
+}
+
+.badge-collection.is-toggle:hover {
+    filter: brightness(1.12);
+}
+
+/* Sammelband durch die Suche gefiltert: nur die Treffer sind sichtbar ("3 of 42 pieces") */
+.badge-collection.is-filtered {
+    background: #f59e0b;
+    color: #1f1300;
+}
+
+/* Stücke: eingerückt mit Baum-Konnektor */
+.archive-row.is-child {
+    background: #fcfcfd;
+    border-left: 3px solid #ddd6fe;
+    border-bottom: 1px solid #f4f4f7;
+}
+
+.archive-row.is-child:hover {
+    background: #f5f3ff;
+}
+
+.archive-row.is-child .row-title {
+    font-weight: 500;
+    font-size: 0.88rem;
+}
+
+.archive-row.is-child .row-subtitle {
+    font-size: 0.75rem;
+}
+
+/* Baum-Konnektor: vertikale Linie + Abzweig */
+.child-connector {
+    position: relative;
+    width: 32px;
+    height: 100%;
+    margin-left: 14px;
+}
+
+.child-connector span {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 14px;
+    height: 50%;
+    border-left: 2px solid #c4b5fd;
+    border-bottom: 2px solid #c4b5fd;
+    border-bottom-left-radius: 8px;
+}
+
+.archive-row.is-child:not(.is-last-child) .child-connector::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 50%;
+    height: 50%;
+    border-left: 2px solid #c4b5fd;
+}
+
+/* Suchtreffer innerhalb eines Sammelbands hervorheben */
+.archive-row.is-child.is-hit {
+    background: #fefce8;
+}
+
+.archive-row.is-child.is-hit .row-title {
+    color: #854d0e;
+    font-weight: 600;
+}
+
+.archive-row.is-child.is-hit:hover {
+    background: #fef9c3;
+}
+
+/* Seiten-Badge der Stücke */
+.badge-page {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-size: 0.72rem;
+    font-weight: 600;
+    background: #ede9fe;
+    color: #6d28d9;
+    white-space: nowrap;
+}
+
+.quick-upload-btn {
+    padding: 4px 8px;
+    font-size: 0.75rem;
+    border-radius: 4px;
+    border: 1px solid #d1d5db;
+    background: white;
+    color: #475569;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.quick-upload-btn:hover {
+    background: #f1f5f9;
+    border-color: #94a3b8;
+}
+
+.btn-row-fav {
+    padding: 2px 6px;
+    font-size: 1.1rem;
+    line-height: 1;
+    border: none;
+    background: none;
+    color: #cbd5e1;
+    cursor: pointer;
+}
+
+.btn-row-fav:hover {
+    color: #f59e0b;
+}
+
+.btn-row-fav.is-fav {
+    color: #f59e0b;
+}
+
+/* Nur-Lese-Archiv: der Stern zeigt den Favoriten nur an, er schaltet nichts. */
+.btn-row-fav.is-static {
+    display: inline-block;
+    cursor: default;
+    pointer-events: none;
+}
+
+/* 👎 „schlecht"-Toggle: standardmäßig blass/ausgegraut, aktiv = rot.
+   Emoji einfärben via Graustufen-Filter (neutral) bzw. voll (aktiv). */
+.btn-row-dis {
+    padding: 2px 6px;
+    font-size: 1.05rem;
+    line-height: 1;
+    border: none;
+    background: none;
+    cursor: pointer;
+    filter: grayscale(1) opacity(0.35);
+    transition: filter 0.15s;
+}
+.btn-row-dis:hover { filter: grayscale(0.3) opacity(0.8); }
+.btn-row-dis.is-bad { filter: none; opacity: 1; }
+
+/* Zeile eines „schlecht" markierten Werks: leicht rötlich hinterlegt */
+.archive-row.is-bad { background: #fdf3f3; }
+.archive-row.is-bad:hover { background: #fbe9e9; }
+.density-compact .btn-row-dis { width: 26px; height: 26px; }
+
+/* ============================================
+   LOADING OVERLAY
+   ============================================ */
+:where(#tab-content, .wl-modal) .loading-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(255, 255, 255, 0.9);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    z-index: 10;
+    border-radius: 12px;
+}
+
+:where(#tab-content, .wl-modal) .loading-overlay[hidden] {
+    display: none !important;
+}
+
+:where(#tab-content, .wl-modal) .loading-spinner {
+    width: 40px;
+    height: 40px;
+    border: 3px solid #e2e8f0;
+    border-top-color: var(--brand-gold);
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+/* ============================================
+   MODALS
+   ============================================ */
+.archive-modal {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(0, 0, 0, 0.6)   /* gleicher Ton wie der Backdrop des modal-managers */;
+    z-index: 1000;
+    padding: 20px;
+}
+
+.archive-modal[hidden] {
+    display: none;
+}
+
+.archive-modal .modal-container {
+    width: 100%;
+    max-width: 600px;
+    max-height: 90vh;
+    background: white;
+    border-radius: 16px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.archive-modal .modal-container.modal-large {
+    max-width: 1000px;
+}
+
+:where(#tab-content, .wl-modal) .modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 24px;
+    border-bottom: 1px solid #e2e8f0;
+    background: #f8fafc;
+}
+
+:where(#tab-content, .wl-modal) .modal-header h2 {
+    margin: 0;
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: var(--navy, #1e3a5f);
+}
+
+.modal-header-actions {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+
+.modal-close {
+    width: 36px;
+    height: 36px;
+    border: none;
+    background: transparent;
+    font-size: 24px;
+    color: #64748b;
+    cursor: pointer;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.15s;
+}
+
+.modal-close:hover {
+    background: #e2e8f0;
+    color: #1e293b;
+}
+
+:where(#tab-content, .wl-modal) .modal-body {
+    flex: 1;
+    overflow-y: auto;
+    padding: 24px;
+}
+
+:where(#tab-content, .wl-modal) .modal-footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    padding: 16px 24px;
+    border-top: 1px solid #e2e8f0;
+    background: #f8fafc;
+}
+
+/* ============================================
+   DETAIL VIEW
+   ============================================ */
+.detail-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 300px;
+    gap: 20px;
+}
+
+.detail-section {
+    margin-bottom: 20px;
+}
+
+.detail-section h3 {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: #64748b;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin: 0 0 8px 0;
+}
+
+.detail-value {
+    font-size: 1rem;
+    color: #1e293b;
+}
+
+.detail-value.empty {
+    color: #94a3b8;
+    font-style: italic;
+}
+
+/* External Links */
+.external-links {
+    margin-top: 20px;
+    padding: 16px;
+    background: #f8fafc;
+    border-radius: 8px;
+    border: 1px solid #e2e8f0;
+}
+
+.external-links h4 {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--navy, #1e3a5f);
+    margin: 0 0 12px 0;
+}
+
+.video-embed {
+    position: relative;
+    width: 100%;
+    padding-top: 56.25%;
+    border-radius: 8px;
+    overflow: hidden;
+    margin-bottom: 12px;
+}
+
+.video-embed iframe {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+}
+
+.link-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.link-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 12px;
+    background: white;
+    border: 1px solid #e2e8f0;
+    border-radius: 6px;
+    font-size: 0.85rem;
+}
+
+.link-item a {
+    color: var(--color-primary, #1e3a5f);
+    text-decoration: none;
+    word-break: break-all;
+}
+
+.link-item a:hover {
+    text-decoration: underline;
+}
+
+/* Attachments */
+.attachments-section {
+    margin-top: 20px;
+}
+
+.attachment-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 12px;
+}
+
+.attachment-card {
+    padding: 12px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.attachment-icon {
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #e2e8f0;
+    border-radius: 6px;
+    font-size: 18px;
+}
+
+:where(#tab-content, .wl-modal) .attachment-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.attachment-name {
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: #1e293b;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.attachment-type {
+    font-size: 0.75rem;
+    color: #64748b;
+}
+
+/* ============================================
+   FORM STYLES
+   ============================================ */
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}
+
+/* Override SearchableSelect dark theme in Archive */
+#archive-module .searchable-select-input {
+    background: #fff !important;
+    border: 1px solid #d1d5db !important;
+    color: #1e293b !important;
+}
+
+#archive-module .searchable-select-input:focus {
+    border-color: var(--brand-gold) !important;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1) !important;
+}
+
+#archive-module .searchable-select-input::placeholder {
+    color: #94a3b8 !important;
+}
+
+#archive-module .searchable-select-dropdown {
+    background: #fff !important;
+    border: 1px solid #d1d5db !important;
+    border-top: none !important;
+}
+
+#archive-module .searchable-select-option {
+    background: #fff !important;
+    color: #1e293b !important;
+    border-bottom: 1px solid #f1f5f9 !important;
+}
+
+#archive-module .searchable-select-option:hover,
+#archive-module .searchable-select-option.highlighted {
+    background: #eff6ff !important;
+}
+
+#archive-module .searchable-select-option.selected {
+    background: #dbeafe !important;
+}
+
+/* Body-level Dropdown (fixed positioning) — war zuvor JS-injiziert */
+body > .searchable-select-dropdown {
+    background: #fff !important;
+    border: 1px solid #ddd !important;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15) !important;
+}
+
+body > .searchable-select-dropdown .searchable-select-option {
+    background: #fff !important;
+    color: #333 !important;
+    border-bottom: 1px solid #eee;
+}
+
+body > .searchable-select-dropdown .searchable-select-option:hover,
+body > .searchable-select-dropdown .searchable-select-option.highlighted {
+    background: #f0f7ff !important;
+}
+
+body > .searchable-select-dropdown .searchable-select-option.selected {
+    background: #e3f2fd !important;
+    font-weight: 500;
+}
+
+body > .searchable-select-dropdown::-webkit-scrollbar-track { background: #f5f5f5; }
+body > .searchable-select-dropdown::-webkit-scrollbar-thumb { background: #ccc; }
+body > .searchable-select-dropdown::-webkit-scrollbar-thumb:hover { background: #999; }
+
+:where(#tab-content, .wl-modal) .form-group {
+    margin-bottom: 16px;
+}
+
+.form-group.full-width {
+    grid-column: 1 / -1;
+}
+
+:where(#tab-content, .wl-modal) .form-group label {
+    display: block;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: #475569;
+    margin-bottom: 6px;
+}
+
+:where(#tab-content, .wl-modal) .form-group input,
+:where(#tab-content, .wl-modal) .form-group select,
+:where(#tab-content, .wl-modal) .form-group textarea {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    color: #1e293b;
+    background: white;
+    transition: all 0.15s;
+}
+
+:where(#tab-content, .wl-modal) .form-group input:focus,
+:where(#tab-content, .wl-modal) .form-group select:focus,
+:where(#tab-content, .wl-modal) .form-group textarea:focus {
+    outline: none;
+    border-color: var(--brand-gold);
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+:where(#tab-content, .wl-modal) .form-group textarea {
+    resize: vertical;
+    min-height: 100px;
+}
+
+/* Toast removed - using central notification system */
+
+/* ============================================
+   EMPTY STATE
+   ============================================ */
+.empty-state {
+    text-align: center;
+    padding: 60px 20px;
+    color: #64748b;
+}
+
+.empty-state svg {
+    width: 64px;
+    height: 64px;
+    color: #cbd5e1;
+    margin-bottom: 16px;
+}
+
+.empty-state h3 {
+    font-size: 1.1rem;
+    color: #475569;
+    margin: 0 0 8px 0;
+}
+
+.empty-state p {
+    margin: 0;
+    font-size: 0.9rem;
+}
+
+/* ============================================
+   RESPONSIVE
+   ============================================ */
+@media (max-width: 1024px) {
+    .detail-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .archive-row {
+        grid-template-columns: 32px minmax(0, 1fr) 100px;
+        /* Höhe NICHT auf auto setzen — Virtual Scrolling positioniert absolut mit fixer Zeilenhöhe */
+        padding: 0 16px;
+    }
+
+    .row-badges,
+    .row-hymnal {
+        display: none;
+    }
+}
+
+@media (max-width: 768px) {
+    
+    .archive-toolbar {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .archive-filters {
+        flex-wrap: wrap;
+    }
+
+    .search-container {
+        max-width: none;
+    }
+    
+    .filter-group {
+        flex-wrap: wrap;
+    }
+    
+    .toolbar-actions {
+        margin-left: 0;
+        justify-content: flex-end;
+    }
+    
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+/* ============================================================
+   Archive hub sub-navigation + Wishlist sub-view
+   ============================================================ */
+/* Unter-Navigation: Optik aus styles/module-layout.css (.subnav / .subtab).
+   Die Klassen .archive-subnav / .archive-subtab bleiben als JS-Haken stehen. */
+
+.wl-wrap { max-width: 960px; }
+.wl-loading, .wl-empty { padding: 40px; text-align: center; color: #94a3b8; }
+.wl-empty { font-style: italic; }
+
+.wl-addbar { background: #f8fafc; border: 1px solid #eef0f5; border-radius: 12px; padding: 14px 16px; margin-bottom: 16px; }
+.wl-addbar-main { display: flex; gap: 10px; }
+.wl-addbar-main .form-input { flex: 1; padding: 9px 12px; font-size: 0.92rem; border: 1.5px solid #e2e8f0; border-radius: 8px; }
+.wl-addbar-main .form-input:focus { outline: none; border-color: var(--brand-gold); }
+.wl-addbar-hint { margin: 8px 2px 0; font-size: 0.78rem; color: #94a3b8; }
+
+/* Choir | Organ wishlist toggle */
+.wl-kindbar { display: flex; gap: 8px; margin-bottom: 12px; }
+.wl-kind { padding: 7px 16px; border: 1px solid #e2e8f0; background: #fff; border-radius: 20px; font-size: 0.86rem; font-weight: 600; color: #475569; cursor: pointer; }
+.wl-kind:hover { background: #f1f5f9; }
+.wl-kind.is-active { background: #6d28d9; border-color: #6d28d9; color: #fff; }
+.wl-kind-count { opacity: .7; font-weight: 600; }
+/* Download / Print badge */
+.wl-fmt { display: inline-block; margin-left: 8px; font-size: 0.7rem; font-weight: 600; padding: 1px 7px; border-radius: 6px; vertical-align: middle; }
+.wl-fmt-dl { color: #0369a1; background: #e0f2fe; }
+.wl-fmt-pr { color: #92400e; background: #fef3c7; }
+
+.wl-filters { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 12px; }
+.wl-filter-tabs { display: flex; gap: 6px; flex-wrap: wrap; }
+.wl-filter { padding: 5px 12px; border: 1px solid #e2e8f0; background: #fff; border-radius: 20px; font-size: 0.8rem; color: #475569; cursor: pointer; }
+.wl-filter:hover { background: #f1f5f9; }
+.wl-filter.is-active { background: var(--color-primary, #1e3a5f); border-color: var(--color-primary, #1e3a5f); color: #fff; }
+.wl-filter-count { opacity: .7; font-variant-numeric: tabular-nums; }
+.wl-est { font-size: 0.85rem; color: #64748b; }
+.wl-est strong { color: var(--color-primary, #1e3a5f); }
+
+.wl-list { display: flex; flex-direction: column; gap: 10px; }
+.wl-card { display: flex; align-items: flex-start; gap: 12px; padding: 12px 14px; background: #fff; border: 1px solid #eef0f5; border-radius: 12px; box-shadow: 0 1px 2px rgba(15,23,42,.04); }
+.wl-card:hover { border-color: #dbe3ef; }
+
+.wl-audio { flex: 0 0 auto; width: 34px; height: 34px; border-radius: 50%; border: 1px solid #c7d2fe; background: #eef2ff; color: #4338ca; font-size: 0.85rem; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+.wl-audio:hover { background: #e0e7ff; }
+.wl-audio.is-playing { background: #4338ca; color: #fff; border-color: #4338ca; }
+.wl-audio.is-empty { color: #cbd5e1; background: #f8fafc; border-color: #eef0f5; cursor: default; }
+
+.wl-card-main { flex: 1; min-width: 0; }
+.wl-title { font-weight: 600; color: #1e293b; font-size: 0.98rem; }
+.wl-title a { color: inherit; text-decoration: none; }
+.wl-title a:hover { color: var(--color-primary, #1e3a5f); text-decoration: underline; }
+.wl-composer { font-size: 0.85rem; color: #64748b; margin-top: 1px; }
+.wl-meta { font-size: 0.8rem; color: #94a3b8; margin-top: 4px; font-variant-numeric: tabular-nums; }
+.wl-note { font-size: 0.8rem; color: #64748b; margin-top: 4px; font-style: italic; }
+
+.wl-card-side { flex: 0 0 auto; display: flex; flex-direction: column; align-items: flex-end; gap: 8px; }
+.wl-status { padding: 4px 8px; border: 1.5px solid #e2e8f0; border-radius: 7px; font-size: 0.78rem; font-weight: 600; cursor: pointer; background: #fff; }
+.wl-status-idea { color: #64748b; }
+.wl-status-ordered { color: #b45309; border-color: #fde68a; background: #fffbeb; }
+.wl-status-acquired { color: #15803d; border-color: #bbf7d0; background: #f0fdf4; }
+/* Nur-Lese-Archiv: Status als Etikett statt als Auswahlfeld. */
+.wl-status.is-static { display: inline-block; cursor: default; pointer-events: none; }
+.wl-linked { font-size: 0.72rem; color: #15803d; font-weight: 600; }
+.wl-actions { display: flex; align-items: center; gap: 6px; }
+.wl-btn { padding: 5px 10px; font-size: 0.78rem; }
+.wl-icon { width: 30px; height: 30px; font-size: 0.85rem; }
+.wl-del:hover { color: #dc2626; }
+
+/* Wishlist edit modal */
+.wl-modal { position: fixed; inset: 0; z-index: 9300; display: flex; align-items: center; justify-content: center; background: rgba(15,23,42,.45); padding: 20px; }
+.wl-modal-box { background: #fff; border-radius: 14px; width: 100%; max-width: 520px; box-shadow: 0 20px 50px rgba(15,23,42,.25); overflow: hidden; }
+.wl-modal-head { display: flex; align-items: center; justify-content: space-between; padding: 14px 18px; border-bottom: 1px solid #eef0f5; }
+.wl-modal-head h3 { margin: 0; font-size: 1.05rem; color: #1e293b; }
+.wl-modal-close { background: none; border: none; font-size: 1.5rem; line-height: 1; color: #94a3b8; cursor: pointer; }
+.wl-modal-body { padding: 18px; }
+.wl-form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.wl-form-grid label { display: flex; flex-direction: column; font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: .03em; color: #64748b; gap: 5px; }
+.wl-form-grid .wl-span2 { grid-column: 1 / -1; }
+.wl-form-grid .form-input { padding: 8px 11px; font-size: 0.9rem; border: 1.5px solid #e2e8f0; border-radius: 7px; font-weight: 400; text-transform: none; letter-spacing: 0; color: #1e293b; }
+.wl-form-grid .form-input:focus { outline: none; border-color: var(--brand-gold); }
+.wl-modal-foot { display: flex; justify-content: flex-end; gap: 10px; padding: 14px 18px; border-top: 1px solid #eef0f5; }
+
+/* Subnav in zwei Gruppen: Library/Wishlists links, Stammdaten rechts (umbricht auf schmalen Screens) */
+:where(#archive-module) .archive-subnav-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 1rem;
+}
+:where(#archive-module) .archive-subnav-row > .subnav { margin-bottom: 0; }
+
+/* „Ohne Noten"-Filter neben dem Favoriten-Stern: zeigt die Werke mit ⚠️ (keine Datei hinterlegt) */
+.btn-noscore-filter {
+    background: none; border: 1px solid var(--border-color, #ddd); border-radius: 6px;
+    padding: 4px 10px; font-size: 12px; cursor: pointer; color: var(--text-secondary, #666);
+    white-space: nowrap;
+}
+.btn-noscore-filter:hover { border-color: #f59e0b; color: #b45309; }
+.btn-noscore-filter.active { background: #fff4e0; border-color: #f59e0b; color: #b45309; font-weight: 600; }

@@ -1,0 +1,221 @@
+/* /modules/Settings/Auditions/Auditions.css — Seite unter :where(#auditions-module), Fenster unter .aud-modal (hängen am body). */
+:where(#auditions-module, .aud-modal) [hidden] { display: none !important; }
+:where(#auditions-module) .aud-search { min-width: 260px; }
+:where(#auditions-module) .filter-bar { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+:where(#auditions-module) .aud-drop { margin: 0 0 12px; padding: 14px; border: 2px dashed var(--color-border); border-radius: 10px; text-align: center; font-size: 0.85rem; color: var(--color-text-secondary); transition: background .15s, border-color .15s; }
+:where(#auditions-module) .aud-drop.is-over { background: #eff6ff; border-color: #3b82f6; color: #1d4ed8; }
+:where(#auditions-module, .aud-modal) .aud-empty { padding: 24px; text-align: center; color: var(--color-text-secondary); }
+:where(#auditions-module, .aud-modal) .aud-sub { font-size: 0.78rem; color: var(--color-text-secondary); }
+:where(#auditions-module) .aud-row { cursor: pointer; }
+:where(#auditions-module) .aud-row:hover td { background: var(--color-bg-hover, #f8fafc); }
+:where(#auditions-module) .aud-ai { font-size: 0.75rem; margin-top: 2px; }
+:where(#auditions-module) .aud-ai.is-busy { color: #7c3aed; }
+:where(#auditions-module) .aud-ai.is-err { color: #b91c1c; }
+:where(#auditions-module) .aud-stars { color: #f59e0b; white-space: nowrap; letter-spacing: 1px; }
+:where(#auditions-module) .aud-stars span { color: #e2e8f0; }
+:where(#auditions-module) .ip-pill.tint-purple { background: #f3e8ff; color: #6b21a8; }
+:where(#auditions-module) .ip-pill.tint-teal { background: #ccfbf1; color: #115e59; }
+:where(#auditions-module) .ip-pill.tint-gray { background: #f1f5f9; color: #475569; }
+
+/* Fenster */
+.aud-modal { padding: 20px; }
+.aud-modal.aud-detail { width: 1180px; height: 90vh; }
+.aud-modal.aud-compose { width: 640px; overflow-y: auto; }
+:where(.aud-modal) .aud-hd { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; margin-bottom: 12px; flex-wrap: wrap; }
+:where(.aud-modal) .aud-hd-actions { display: flex; gap: 8px; align-items: center; }
+:where(.aud-modal) .aud-title { font-size: 1.15rem; font-weight: 700; color: var(--color-primary); }
+:where(.aud-modal) .aud-body { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; min-height: 0; flex: 1; }
+:where(.aud-modal) .aud-col { display: flex; flex-direction: column; min-height: 0; overflow-y: auto; }
+:where(.aud-modal) .aud-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 12px; }
+:where(.aud-modal) .aud-field { display: flex; flex-direction: column; gap: 4px; font-size: 0.78rem; font-weight: 600; color: var(--color-text-secondary); margin-bottom: 8px; }
+:where(.aud-modal) .aud-field .field-input, :where(.aud-modal) .aud-field .field-select { font-weight: 400; width: 100%; box-sizing: border-box; }
+:where(.aud-modal) .aud-wide { grid-column: 1 / -1; }
+:where(.aud-modal) .aud-note { padding: 8px 12px; border-radius: 6px; background: #f5f3ff; color: #5b21b6; font-size: 0.82rem; margin-bottom: 10px; }
+:where(.aud-modal) .aud-note.is-err { background: #fef2f2; color: #b91c1c; }
+:where(.aud-modal) .aud-rate button { background: none; border: 0; font-size: 22px; line-height: 1; color: #e2e8f0; cursor: pointer; padding: 2px; }
+:where(.aud-modal) .aud-rate button.on { color: #f59e0b; }
+:where(.aud-modal) .aud-foot { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
+:where(.aud-modal) .aud-cv { display: flex; flex-direction: column; border: 1px solid var(--color-border); border-radius: 8px; overflow: hidden; flex: 1 1 60%; min-height: 320px; }
+:where(.aud-modal) .aud-cv-hd { padding: 8px 12px; font-size: 0.82rem; border-bottom: 1px solid var(--color-border); display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+:where(.aud-modal) .aud-cv iframe { flex: 1; width: 100%; border: 0; min-height: 300px; }
+:where(.aud-modal) .aud-cv img { max-width: 100%; display: block; }
+:where(.aud-modal) .aud-log { margin-top: 12px; }
+:where(.aud-modal) .aud-log-add { display: flex; gap: 8px; margin-bottom: 8px; }
+:where(.aud-modal) .aud-log-add .field-input { flex: 1; }
+:where(.aud-modal) .aud-log-item { padding: 6px 0; border-bottom: 1px solid var(--color-border); }
+:where(.aud-modal) .aud-log-meta { font-size: 0.75rem; color: var(--color-text-secondary); }
+:where(.aud-modal) .aud-log-body { font-size: 0.85rem; white-space: pre-wrap; margin-top: 2px; }
+:where(.aud-modal) .aud-purposes { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+@media (max-width: 900px) { :where(.aud-modal) .aud-body { grid-template-columns: 1fr; } .aud-modal.aud-detail { height: auto; } }
+
+/* Einheitliche Höhen (globale input[type=text]-Regeln sind höher als select/tel/datetime) */
+#auditions-module .toolbar-group { display: flex; flex-direction: row; align-items: center; gap: 8px; flex-wrap: wrap; }
+:where(#auditions-module) .toolbar-group .field-input, :where(#auditions-module) .toolbar-group .field-select { height: 36px; padding: 0 10px; font-size: 14px; box-sizing: border-box; }
+:where(.aud-modal) .aud-field input.field-input, :where(.aud-modal) .aud-field select.field-select { height: 36px; padding: 0 10px; font-size: 14px; }
+:where(.aud-modal) .aud-field textarea.field-input { font-family: inherit; font-size: 14px; line-height: 1.45; padding: 8px 10px; resize: vertical; }
+:where(.aud-modal) .aud-hd-actions .field-select { height: 36px; min-width: 130px; }
+#auditions-module #audSearch { width: 300px; flex: 0 0 auto; }
+#auditions-module #audVoice { width: 180px; flex: 0 0 auto; }
+
+/* Detail-Fenster groß (Nutzerwunsch 30.09.2026): ganze Inhaltsfläche, kurze Felder zu dritt, Textfelder wachsen mit — kein Scrollen */
+.aud-modal.aud-detail { width: calc(100vw - var(--sidebar-w, 0px) - 32px); max-width: 1700px; height: 92vh; }
+:where(.aud-modal.aud-detail) .aud-body { grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.45fr) minmax(0, 1fr); }
+:where(.aud-modal.aud-detail) .aud-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px 12px; }
+:where(.aud-modal.aud-detail) .aud-grid.aud-grid-1 { grid-template-columns: 1fr; }
+:where(.aud-modal.aud-detail) .aud-field { margin-bottom: 6px; }
+:where(.aud-modal.aud-detail) .aud-field textarea.field-input { resize: none; overflow: hidden; min-height: 38px; }
+:where(.aud-modal.aud-detail) .aud-cv { flex: 1 1 auto; }
+:where(.aud-modal.aud-detail) .aud-log { max-height: 30%; overflow-y: auto; flex: 0 0 auto; }
+@media (max-width: 1100px) { :where(.aud-modal.aud-detail) .aud-body { grid-template-columns: 1fr 1fr; } }
+
+:where(.aud-modal.aud-detail) .aud-field textarea.field-input { font-size: 13px; line-height: 1.4; }
+:where(.aud-modal.aud-detail) .aud-foot .btn { height: 32px; padding: 0 12px; font-size: 13px; }
+
+/* Erfahrung / Ausbildung als Einträge */
+:where(.aud-modal) .aud-list { display: flex; flex-direction: column; gap: 6px; font-weight: 400; }
+:where(.aud-modal) .aud-entry { position: relative; padding: 8px 56px 8px 12px; border: 1px solid var(--color-border); border-left: 3px solid var(--color-primary, #1e3a5f); border-radius: 6px; background: var(--color-bg-elevated, #fff); }
+:where(.aud-modal) .aud-entry.is-edit { padding: 10px 12px; border-left-color: #7c3aed; }
+:where(.aud-modal) .aud-entry-top { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; }
+:where(.aud-modal) .aud-entry-title { font-size: 0.9rem; font-weight: 600; color: var(--color-text); }
+:where(.aud-modal) .aud-entry-side { font-size: 0.78rem; color: var(--color-text-secondary); white-space: nowrap; font-variant-numeric: tabular-nums; }
+:where(.aud-modal) .aud-entry-sub { font-size: 0.84rem; color: var(--color-text); margin-top: 1px; }
+:where(.aud-modal) .aud-entry-note { font-size: 0.8rem; color: var(--color-text-secondary); margin-top: 3px; line-height: 1.4; }
+:where(.aud-modal) .aud-entry-tools { position: absolute; top: 6px; right: 6px; display: none; gap: 2px; }
+:where(.aud-modal) .aud-entry:hover .aud-entry-tools { display: flex; }
+:where(.aud-modal) .aud-entry-tools button { background: none; border: 0; cursor: pointer; font-size: 13px; padding: 2px 5px; color: var(--color-text-secondary); border-radius: 4px; }
+:where(.aud-modal) .aud-entry-tools button:hover { background: var(--color-bg-hover, #f1f5f9); color: var(--color-text); }
+:where(.aud-modal) .aud-entry-form { display: grid; grid-template-columns: 1fr 1fr 110px; gap: 6px; }
+:where(.aud-modal) .aud-entry-form .field-input { height: 32px; padding: 0 8px; font-size: 13px; font-weight: 400; }
+:where(.aud-modal) .aud-entry-form textarea.field-input { height: auto; padding: 6px 8px; grid-column: 1 / -1; font-family: inherit; }
+:where(.aud-modal) .aud-entry-btns { display: flex; gap: 6px; justify-content: flex-end; margin-top: 6px; }
+:where(.aud-modal) .aud-list-add { align-self: flex-start; background: none; border: 1px dashed var(--color-border); border-radius: 6px; padding: 4px 10px; font-size: 0.8rem; color: var(--color-text-secondary); cursor: pointer; }
+:where(.aud-modal) .aud-list-add:hover { border-color: var(--color-primary); color: var(--color-primary); }
+:where(.aud-modal) .aud-markup { margin-left: auto; height: 28px; padding: 0 10px; font-size: 12px; }
+/* kompakt: eine Zeile Titel · Organisation, Details einzeilig (Klick = ganz) */
+:where(.aud-modal) .aud-entry { padding: 5px 52px 5px 10px; }
+:where(.aud-modal) .aud-list { gap: 4px; }
+:where(.aud-modal) .aud-entry-title { font-size: 0.86rem; }
+:where(.aud-modal) .aud-entry-title .aud-entry-sub { font-weight: 400; color: var(--color-text); font-size: 0.84rem; }
+:where(.aud-modal) .aud-entry-note { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; cursor: pointer; margin-top: 1px; }
+:where(.aud-modal) .aud-entry-note.is-open { white-space: normal; }
+:where(.aud-modal) .aud-entry-tools { top: 3px; }
+/* Einzeilige Details dürfen die Spalte nicht verbreitern */
+:where(.aud-modal) .aud-col, :where(.aud-modal) .aud-grid > *, :where(.aud-modal) .aud-field, :where(.aud-modal) .aud-list, :where(.aud-modal) .aud-entry, :where(.aud-modal) .aud-entry-top { min-width: 0; }
+:where(.aud-modal) .aud-entry-title { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+:where(.aud-modal) [data-list="EducationList"] .aud-entry-title { white-space: normal; }
+
+/* Zwei Bereiche als Reiter */
+#auditions-module .aud-tracks { display: flex; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; }
+#auditions-module .aud-track { display: inline-flex; align-items: center; gap: 8px; padding: 10px 18px; border: 1px solid var(--color-border); border-radius: 10px; background: var(--color-bg-elevated, #fff); font-size: 0.95rem; font-weight: 600; color: var(--color-text-secondary); cursor: pointer; }
+#auditions-module .aud-track.active { border-color: var(--color-primary, #1e3a5f); color: var(--color-primary, #1e3a5f); box-shadow: inset 0 -3px 0 var(--color-primary, #1e3a5f); }
+#auditions-module .aud-track-n { min-width: 22px; padding: 1px 7px; border-radius: 999px; background: var(--color-bg-hover, #f1f5f9); font-size: 0.78rem; text-align: center; }
+/* Chor ohne Lebenslauf: schmales Fenster, Daten + Verlauf */
+.aud-modal.aud-detail.aud-lite { width: min(1000px, calc(100vw - var(--sidebar-w, 0px) - 32px)); height: auto; max-height: 92vh; }
+:where(.aud-modal.aud-detail.aud-lite) .aud-body { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+:where(.aud-modal.aud-detail.aud-lite) .aud-log { max-height: none; margin-top: 0; }
+/* Chor: nur noch die Daten (Private notes statt Notiz-Verlauf) */
+.aud-modal.aud-detail.aud-lite { width: min(620px, calc(100vw - var(--sidebar-w, 0px) - 32px)); }
+:where(.aud-modal.aud-detail.aud-lite) .aud-body { grid-template-columns: minmax(0, 1fr); }
+
+/* Kopfzeile: Status + Contact gleich hoch, Schließen als × wie in den anderen Fenstern */
+:where(.aud-modal) .aud-hd-actions { gap: 8px; align-items: center; }
+:where(.aud-modal) .aud-hd-actions .field-select { height: 34px; min-width: 120px; padding: 0 10px; font-size: 13px; }
+.aud-modal .aud-hd-btn { height: 34px; padding: 0 14px; font-size: 13px; border-radius: 8px; }
+.aud-modal .aud-x { width: 32px; height: 32px; margin-left: 4px; border: 0; border-radius: 50%; background: var(--color-bg-hover, #f1f5f9); color: var(--color-text-secondary); font-size: 20px; line-height: 1; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; }
+.aud-modal .aud-x:hover { background: #e2e8f0; color: var(--color-text); }
+
+/* Chor: Daten links, Bewertungsbogen rechts (02.10.2026) */
+.aud-modal.aud-detail.aud-lite { width: min(1120px, calc(100vw - var(--sidebar-w, 0px) - 32px)); }
+:where(.aud-modal.aud-detail.aud-lite) .aud-body { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+:where(.aud-modal) .aud-report-hd { display: flex; align-items: center; justify-content: space-between; margin: 2px 0 8px; font-size: 14px; }
+:where(.aud-modal) .aud-col:not(.aud-report) > .aud-report { margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--color-border); }
+@media (max-width: 900px) { :where(.aud-modal.aud-detail.aud-lite) .aud-body { grid-template-columns: 1fr; } }
+
+/* „Add to choir“: kleines Fenster */
+.aud-modal.aud-small { width: min(460px, calc(100vw - 32px)); height: auto; }
+:where(.aud-modal.aud-small) .aud-check { display: flex; gap: 8px; align-items: center; font-size: 13px; margin: 4px 0; }
+:where(.aud-modal.aud-small) .aud-note strong { font-weight: 600; }
+:where(.aud-modal.aud-small) .aud-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 12px; }
+:where(.aud-modal.aud-small) .aud-note, :where(.aud-modal.aud-small) .aud-check { grid-column: 1 / -1; }
+
+/* Audition-Termine mit Buchungslink (AuditionRounds.js, 08.10.2026) */
+:where(#auditions-module) .aud-rounds { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 0 0 12px; }
+:where(#auditions-module) .aud-round-chip { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border: 1px solid var(--color-border); border-radius: 999px; background: var(--color-bg, #fff); font-size: 0.85rem; cursor: pointer; color: var(--color-text); }
+:where(#auditions-module) .aud-round-chip:hover { border-color: #94a3b8; }
+:where(#auditions-module) .aud-round-chip.active { background: var(--color-primary); border-color: var(--color-primary); color: #fff; }
+:where(#auditions-module) .aud-round-chip.active .aud-sub, :where(#auditions-module) .aud-round-chip.active .aud-round-date { color: #fff; }
+:where(#auditions-module) .aud-round-date { font-weight: 700; color: var(--color-primary); }
+:where(#auditions-module) .aud-round-n { font-size: 0.72rem; padding: 1px 7px; border-radius: 999px; background: rgba(100, 116, 139, .15); }
+:where(#auditions-module) .aud-round-chip.active .aud-round-n { background: rgba(255, 255, 255, .25); }
+:where(#auditions-module) .aud-round-add { border: 1px dashed var(--color-border); background: none; border-radius: 999px; padding: 6px 12px; font-size: 0.85rem; cursor: pointer; color: var(--color-text-secondary); }
+:where(#auditions-module) .aud-round-add:hover { border-color: var(--color-primary); color: var(--color-primary); }
+:where(#auditions-module, .aud-modal) .aud-test-badge { display: inline-block; font-size: 0.65rem; font-weight: 800; letter-spacing: .04em; padding: 1px 6px; border-radius: 4px; background: #fde68a; color: #78350f; vertical-align: middle; }
+:where(#auditions-module) .aud-round-hd { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; align-items: flex-start; padding: 16px 18px; margin-bottom: 12px; }
+:where(#auditions-module) .aud-round-title { font-size: 1.2rem; font-weight: 700; color: var(--color-primary); }
+:where(#auditions-module) .aud-round-facts { margin-top: 4px; font-size: 0.9rem; }
+:where(#auditions-module) .aud-round-stats { margin-top: 6px; font-size: 0.85rem; color: var(--color-text-secondary); }
+:where(#auditions-module) .aud-warn { color: #b45309; font-weight: 600; }
+:where(#auditions-module) .aud-round-acts { display: flex; gap: 8px; flex-wrap: wrap; }
+:where(#auditions-module) .aud-round-grid { display: grid; grid-template-columns: 300px 1fr; gap: 12px; align-items: start; }
+:where(#auditions-module) .aud-round-col { display: flex; flex-direction: column; gap: 12px; }
+:where(#auditions-module) .aud-round-grid .card { padding: 14px 16px; margin: 0; }
+:where(#auditions-module, .aud-modal) .aud-col-title { font-weight: 700; font-size: 0.95rem; margin-bottom: 10px; }
+:where(#auditions-module) .aud-slots { display: flex; flex-direction: column; gap: 6px; }
+:where(#auditions-module) .aud-slot { display: grid; grid-template-columns: 74px 1fr auto; gap: 8px; align-items: center; padding: 8px 10px; border: 1px solid var(--color-border); border-radius: 8px; border-left: 4px solid #cbd5e1; }
+:where(#auditions-module) .aud-slot.is-booked { border-left-color: #16a34a; background: #f0fdf4; }
+:where(#auditions-module) .aud-slot-time { font-weight: 700; font-variant-numeric: tabular-nums; }
+:where(#auditions-module) .aud-people td { vertical-align: middle; }
+:where(#auditions-module) .aud-slot-pick { height: 32px; min-width: 120px; font-size: 13px; }
+:where(#auditions-module) .aud-row-acts { white-space: nowrap; text-align: right; }
+:where(#auditions-module) .aud-row-acts a.btn-icon { text-decoration: none; }
+:where(#auditions-module, .aud-modal) .aud-prog { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+:where(#auditions-module, .aud-modal) .aud-prog li { display: grid; grid-template-columns: 28px 1fr; gap: 10px; }
+:where(#auditions-module, .aud-modal) .aud-prog-n { width: 24px; height: 24px; border-radius: 50%; background: #f3ead6; color: #7c5d17; display: grid; place-items: center; font-weight: 700; font-size: 0.8rem; flex: 0 0 auto; }
+:where(#auditions-module, .aud-modal) .aud-prog-files { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; align-items: center; }
+:where(#auditions-module) .aud-file-chip { font-size: 0.75rem; padding: 2px 8px; border-radius: 6px; background: #eff6ff; color: #1d4ed8; }
+@media (max-width: 1000px) { :where(#auditions-module) .aud-round-grid { grid-template-columns: 1fr; } }
+
+.aud-modal.aud-round-editor { width: 760px; max-height: 92vh; }
+:where(.aud-modal) .aud-slot-preview { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; margin: -2px 0 8px; }
+:where(.aud-modal) .aud-time-chip { font-size: 0.75rem; padding: 1px 7px; border-radius: 999px; background: #f1f5f9; }
+:where(.aud-modal) .aud-prog-item { border: 1px solid var(--color-border); border-radius: 8px; padding: 10px; margin-bottom: 8px; display: flex; flex-direction: column; gap: 6px; }
+:where(.aud-modal) .aud-prog-row { display: flex; gap: 6px; align-items: center; }
+:where(.aud-modal) .aud-prog-row .field-input { flex: 1; height: 34px; }
+:where(.aud-modal) .aud-prog-row .aud-prog-comp { flex: 0 0 180px; }
+:where(.aud-modal) .aud-prog-note { height: 32px; font-size: 13px; }
+:where(.aud-modal) .aud-file-pick { display: inline-flex; gap: 4px; align-items: center; font-size: 0.8rem; padding: 2px 8px; border: 1px solid var(--color-border); border-radius: 6px; cursor: pointer; }
+:where(.aud-modal) .btn-link { background: none; border: 0; color: var(--color-text-secondary); text-decoration: underline; cursor: pointer; font-size: 0.78rem; }
+:where(.aud-modal) .aud-work-search { position: relative; width: 100%; }
+:where(.aud-modal) .aud-work-search .field-input { width: 100%; height: 32px; font-size: 13px; box-sizing: border-box; }
+:where(.aud-modal) .aud-work-results { display: flex; flex-direction: column; max-height: 220px; overflow-y: auto; }
+:where(.aud-modal) .aud-work-hit { text-align: left; background: none; border: 0; border-bottom: 1px solid var(--color-border); padding: 6px 8px; cursor: pointer; }
+:where(.aud-modal) .aud-work-hit:hover { background: #f8fafc; }
+:where(.aud-modal) .aud-checks { display: flex; flex-direction: column; gap: 6px; margin-top: 12px; font-size: 0.88rem; }
+:where(.aud-modal) .aud-pick-list { display: flex; flex-direction: column; gap: 4px; max-height: 320px; overflow-y: auto; border: 1px solid var(--color-border); border-radius: 8px; padding: 6px; }
+:where(.aud-modal) .aud-pick-compact { max-height: 170px; }
+:where(.aud-modal) .aud-pick { display: flex; gap: 10px; align-items: center; padding: 6px 8px; border-radius: 6px; cursor: pointer; }
+:where(.aud-modal) .aud-pick:hover { background: #f8fafc; }
+:where(.aud-modal) .aud-test-row { display: grid; grid-template-columns: 1fr 1fr 150px; gap: 6px; margin-bottom: 6px; }
+:where(.aud-modal) .aud-test-row .field-input, :where(.aud-modal) .aud-test-row .field-select { height: 34px; }
+:where(#auditions-module) .aud-col-title-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+:where(#auditions-module) .aud-prog-click { cursor: pointer; border-radius: 8px; padding: 4px; margin: -4px; }
+:where(#auditions-module) .aud-prog-click:hover { background: #f8fafc; }
+:where(#auditions-module) .aud-part-chip { font-size: 0.72rem; padding: 2px 8px; border-radius: 6px; background: #fdf4ff; color: #86198f; }
+:where(.aud-modal) .aud-part-pick { display: inline-flex; align-items: center; gap: 6px; font-size: 0.78rem; color: var(--color-text-secondary); white-space: nowrap; }
+:where(.aud-modal) .aud-part-pick .field-select { height: 32px; font-size: 13px; width: 130px; }
+:where(.aud-modal) .aud-secret-pick { display: inline-flex; align-items: center; gap: 6px; font-size: 0.8rem; color: var(--color-text-secondary); }
+
+/* ✉ in der Zeile: Link noch nicht verschickt → hervorgehoben */
+#auditions-module .aud-send-one { color: var(--brand-dark, #312e81); background: #eef2ff; border-radius: 6px; }
+
+/* Popup je Person im Audition-Tag: Entscheidung + Kommentar (20.10.2026) */
+:where(#auditions-module) .aud-name-btn { background: none; border: 0; padding: 0; font: inherit; color: inherit; cursor: pointer; text-align: left; }
+:where(#auditions-module) .aud-name-btn:hover strong { text-decoration: underline; color: var(--primary, #1e3a5f); }
+:where(#auditions-module) .aud-round-col { min-width: 0; }
+:where(#auditions-module) .aud-mail { word-break: break-all; }
+.aud-modal.aud-person { width: min(560px, calc(100vw - 32px)); }
+.aud-person-body { display: flex; flex-direction: column; gap: 12px; padding-top: 10px; }
+.aud-person-body .aud-cmt-ta { font: inherit; font-size: 14px; font-weight: 400; resize: vertical; min-height: 120px; }
+.aud-cmt-orig { font-size: 12px; color: var(--text-secondary, #64748b); }
+.aud-cmt-orig summary { cursor: pointer; }
+.aud-cmt-orig > div { padding: 4px 0 0 14px; }

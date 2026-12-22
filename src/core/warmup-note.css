@@ -1,0 +1,27 @@
+/**
+ * /src/core/warmup-note.css
+ * Read-only Dual-Warm-Up-Hinweis im Service-Modal (choir-multiselect behavior).
+ * Wird von ModalBehaviors.js (choir-multiselect) per <link> geladen,
+ * da das Modal aus mehreren Modulen (Services, Overview) geöffnet wird.
+ */
+
+.choir-warmup-dual-note {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    margin-left: 8px;
+    padding: 2px 10px;
+    border-radius: 12px;
+    background: rgba(99, 102, 241, 0.12);
+    border: 1px solid rgba(99, 102, 241, 0.25);
+    color: #4f46e5;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+    user-select: none;
+}
+
+.choir-warmup-dual-note::before {
+    content: '🎤';
+    font-size: 11px;
+}

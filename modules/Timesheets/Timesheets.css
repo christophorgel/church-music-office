@@ -1,0 +1,267 @@
+/**
+ * /modules/Timesheets/Timesheets.css
+ * Scoping: Seite unter :where(#timesheets-module), Dialoge unter .ts-modal (hängen am body).
+ * Farben/Abstände aus styles/theme.css.
+ */
+
+:where(#timesheets-module, .ts-modal) [hidden] { display: none !important; }
+
+/* ============================================
+   TOOLBAR / ZEITRAUM
+   ============================================ */
+#timesheets-module .toolbar-card .btn.ts-nav { width: 32px; padding: 0; font-size: 1.1rem; line-height: 1; flex-shrink: 0; }
+#timesheets-module .toolbar-card .btn svg { width: 16px; height: 16px; }
+:where(#timesheets-module) .ts-period { min-width: 190px; text-align: center; line-height: 1.2; }
+:where(#timesheets-module) .ts-period-dates { font-weight: 700; color: var(--color-primary); }
+:where(#timesheets-module) .ts-period-meta { font-size: 0.75rem; color: var(--color-text-secondary); }
+:where(#timesheets-module) .ts-period-meta.is-closed { color: var(--color-success); font-weight: 600; }
+
+/* ============================================
+   KARTEN, HINWEISE, LEERZUSTÄNDE
+   ============================================ */
+:where(#timesheets-module) .ts-card {
+    margin-bottom: 1rem;
+    padding: 14px 16px;
+    background: var(--color-bg-elevated);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-card, 12px);
+}
+:where(#timesheets-module) .ts-card-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; }
+:where(#timesheets-module) .ts-card-title { margin-bottom: 8px; font-size: 0.8rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: var(--color-text-secondary); }
+:where(#timesheets-module) .ts-empty { padding: 28px 16px; text-align: center; color: var(--color-text-secondary); line-height: 1.5; }
+:where(#timesheets-module) .ts-empty .btn { margin-top: 12px; }
+:where(#timesheets-module) .ts-empty-row { text-align: center; color: var(--color-text-muted); }
+:where(#timesheets-module, .ts-modal) .ts-hint { font-size: 0.78rem; color: var(--color-text-muted); }
+:where(#timesheets-module, .ts-modal) .ts-sub { font-size: 0.75rem; color: var(--color-text-secondary); }
+:where(#timesheets-module) .ts-warn { color: var(--color-warning); cursor: help; }
+
+:where(#timesheets-module, .ts-modal) .ts-notice {
+    margin-bottom: 10px;
+    padding: 9px 12px;
+    border-radius: var(--radius-nested, 10px);
+    font-size: 0.85rem;
+    line-height: 1.45;
+}
+:where(#timesheets-module, .ts-modal) .ts-notice--info    { color: var(--color-info);    background: var(--color-info-bg); }
+:where(#timesheets-module, .ts-modal) .ts-notice--warning { color: #92400e;              background: var(--color-warning-bg); }
+:where(#timesheets-module, .ts-modal) .ts-notice--error   { color: var(--color-error);   background: var(--color-error-bg); }
+
+/* ============================================
+   ÜBERSICHT
+   ============================================ */
+:where(#timesheets-module) .ts-stats { display: flex; flex-wrap: wrap; gap: 6px; }
+:where(#timesheets-module) .ts-stat { padding: 3px 10px; font-size: 0.8rem; color: var(--color-text-secondary); background: var(--color-bg-subtle); border-radius: var(--radius-pill, 999px); }
+:where(#timesheets-module) .ts-stat b { color: var(--color-text); }
+:where(#timesheets-module) .ts-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+:where(#timesheets-module) .ts-actions .btn,
+:where(#timesheets-module) .ts-actionbar .btn { height: 34px; padding: 0 0.9rem; font-size: 0.85rem; }
+
+:where(#timesheets-module) .ts-table-wrap { overflow-x: auto; }
+:where(#timesheets-module) .ts-table th.num,
+:where(#timesheets-module) .ts-table td.num { text-align: right; white-space: nowrap; }
+:where(#timesheets-module) .ts-row-link { cursor: pointer; }
+:where(#timesheets-module) .ts-row-go { width: 24px; text-align: center; color: var(--color-text-muted); font-size: 1.1rem; }
+:where(#timesheets-module) .ts-without { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 12px; padding-top: 12px; border-top: 1px dashed var(--color-border); font-size: 0.85rem; color: var(--color-text-secondary); }
+:where(#timesheets-module) .ts-without .field-select { max-width: 360px; }
+
+/* Status */
+:where(#timesheets-module, .ts-modal) .ts-status { display: inline-block; padding: 2px 10px; border-radius: var(--radius-pill, 999px); font-size: 0.72rem; font-weight: 600; white-space: nowrap; }
+:where(#timesheets-module, .ts-modal) .ts-status--draft     { color: var(--color-text-secondary); background: var(--color-bg-subtle); }
+:where(#timesheets-module, .ts-modal) .ts-status--submitted { color: var(--color-info);    background: var(--color-info-bg); }
+:where(#timesheets-module, .ts-modal) .ts-status--returned  { color: var(--color-warning); background: var(--color-warning-bg); }
+:where(#timesheets-module, .ts-modal) .ts-status--approved  { color: var(--color-success); background: var(--color-success-bg); }
+:where(#timesheets-module, .ts-modal) .ts-status--waiting   { color: var(--color-warning); background: var(--color-warning-bg); border: 1px dashed var(--color-warning); }
+
+/* Abweichungen */
+:where(#timesheets-module) .ts-chip { display: inline-block; margin-right: 4px; padding: 1px 7px; border-radius: var(--radius-pill, 999px); font-size: 0.72rem; font-weight: 700; }
+:where(#timesheets-module) .ts-chip--added   { color: #047857; background: rgba(16, 185, 129, .15); }
+:where(#timesheets-module) .ts-chip--deleted { color: #b91c1c; background: rgba(220, 38, 38, .12); }
+:where(#timesheets-module) .ts-chip--changed { color: #92400e; background: rgba(245, 158, 11, .2); }
+:where(#timesheets-module) .ts-chip--sick    { color: #6d28d9; background: rgba(139, 92, 246, .15); margin-left: 4px; }
+:where(#timesheets-module) .ts-chip--sick-new { outline: 2px solid rgba(245, 158, 11, .6); }
+:where(#timesheets-module) .ts-sick-toggle { display: flex; align-items: center; gap: 5px; margin-top: 4px; font-size: 0.8rem; color: var(--text-secondary, #555); cursor: pointer; white-space: nowrap; }
+:where(#timesheets-module) .ts-sick-count { margin-top: 2px; }
+:where(#timesheets-module) .ts-legend { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; margin-bottom: 8px; }
+
+/* ============================================
+   ZETTEL
+   ============================================ */
+:where(#timesheets-module) .ts-back { margin-bottom: 8px; }
+:where(#timesheets-module) .ts-sheetnav { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+:where(#timesheets-module) .ts-sheetnav .ts-back { margin-bottom: 0; }
+:where(#timesheets-module) .ts-sheetnav-step { display: inline-flex; align-items: center; gap: 8px; }
+:where(#timesheets-module) .ts-sheet-head { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 10px; margin-bottom: 12px; }
+:where(#timesheets-module) .ts-sheet-name { font-size: 1.1rem; font-weight: 700; color: var(--color-primary); }
+
+:where(#timesheets-module) .ts-lines td { vertical-align: top; }
+:where(#timesheets-module) .ts-line--added   td { background: rgba(16, 185, 129, .08); }
+:where(#timesheets-module) .ts-line--added   td:first-child { box-shadow: inset 3px 0 0 #10b981; }
+:where(#timesheets-module) .ts-line--deleted td { background: rgba(220, 38, 38, .06); color: var(--color-text-muted); text-decoration: line-through; }
+:where(#timesheets-module) .ts-line--deleted td:first-child { box-shadow: inset 3px 0 0 #dc2626; }
+:where(#timesheets-module) .ts-line--deleted td.ts-line-actions { text-decoration: none; }
+:where(#timesheets-module) .ts-line--changed td:first-child { box-shadow: inset 3px 0 0 #f59e0b; }
+:where(#timesheets-module) .ts-cell-changed { background: rgba(245, 158, 11, .14); }
+:where(#timesheets-module) .ts-was { margin-top: 2px; font-size: 0.7rem; color: #92400e; text-decoration: line-through; text-decoration-color: rgba(146, 64, 14, .5); }
+:where(#timesheets-module) .ts-note { max-width: 220px; font-size: 0.8rem; color: var(--color-text-secondary); }
+:where(#timesheets-module) .ts-line-actions { white-space: nowrap; text-align: right; }
+:where(#timesheets-module) .ts-icon-btn { width: 28px; height: 28px; padding: 0; border: 1px solid transparent; border-radius: var(--radius-chip, 8px); background: none; color: var(--color-text-secondary); cursor: pointer; }
+:where(#timesheets-module) .ts-icon-btn:hover { background: var(--color-bg-hover); color: var(--color-primary); border-color: var(--color-border); }
+:where(#timesheets-module) .ts-lines tfoot td { border-top: 2px solid var(--color-border); border-bottom: none; }
+
+/* Bearbeiten-Zeile */
+:where(#timesheets-module) .ts-edit-row td { background: var(--color-bg-subtle); padding: 6px 4px; }
+:where(#timesheets-module) .ts-edit-row .field-input,
+:where(#timesheets-module) .ts-edit-row .field-select { width: 100%; min-width: 0; height: 32px; padding: 0 6px; font-size: 0.82rem; box-sizing: border-box; }
+/* Feste Spaltenbreiten: beim Bearbeiten verrutscht die Tabelle nicht (04.11.2026) */
+:where(#timesheets-module) .ts-lines { table-layout: fixed; width: 100%; min-width: 1040px; }
+:where(#timesheets-module) .ts-lines .c-date { width: 128px; }
+:where(#timesheets-module) .ts-lines .c-code { width: 170px; }
+:where(#timesheets-module) .ts-lines .c-time { width: 120px; }
+:where(#timesheets-module) .ts-lines .c-hours { width: 62px; }
+:where(#timesheets-module) .ts-lines .c-amount { width: 84px; }
+:where(#timesheets-module) .ts-lines .c-acct { width: 90px; }
+:where(#timesheets-module) .ts-lines .c-class { width: 110px; }
+:where(#timesheets-module) .ts-lines .c-note { width: 100px; }
+:where(#timesheets-module) .ts-lines .c-act { width: 140px; }
+:where(#timesheets-module) .ts-edit-row [data-f="StartTime"],
+:where(#timesheets-module) .ts-edit-row [data-f="EndTime"] { padding: 0 2px; }
+:where(#timesheets-module) .ts-lines td { overflow-wrap: anywhere; }
+:where(#timesheets-module) .ts-edit-row .ts-line-actions .btn { padding-left: 8px; padding-right: 8px; }
+:where(#timesheets-module) .ts-edit-row .ts-calc-hours { padding-top: 12px; }
+:where(#timesheets-module) .ts-add { margin-top: 10px; }
+
+:where(#timesheets-module) .ts-grid { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 1rem; }
+:where(#timesheets-module) .ts-grid > .ts-card { margin-bottom: 0; }
+:where(#timesheets-module) .ts-summary td, :where(#timesheets-module) .ts-summary th { padding: 0.45rem 0.6rem; }
+
+:where(#timesheets-module) .ts-sigs { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px; }
+:where(#timesheets-module) .ts-sig { padding: 8px 10px; border: 1px solid var(--color-border); border-radius: var(--radius-nested, 10px); }
+:where(#timesheets-module) .ts-sig-label { font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--color-text-secondary); }
+:where(#timesheets-module) .ts-sig-img { display: flex; align-items: center; min-height: 56px; border-bottom: 1px solid var(--color-text-muted); }
+:where(#timesheets-module) .ts-sig-img img { max-width: 100%; max-height: 52px; }
+:where(#timesheets-module) .ts-sig-date { min-height: 1em; margin-top: 4px; font-size: 0.75rem; color: var(--color-text-secondary); }
+
+:where(#timesheets-module) .ts-actionbar {
+    position: sticky;
+    bottom: 0;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 8px;
+    margin: 1rem 0;
+    padding: 10px 96px 10px 12px;   /* rechts Platz für die runden App-Knöpfe (KI, Mail) */
+    background: var(--color-bg-elevated);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-card, 12px);
+    box-shadow: 0 -4px 12px rgba(0, 0, 0, .04);
+}
+
+/* Listen (Verlauf, mehrere Zettel) */
+:where(#timesheets-module) .ts-list-item {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    width: 100%; padding: 10px 12px; margin-bottom: 6px;
+    font: inherit; font-size: 0.88rem; text-align: left; color: var(--color-text);
+    background: var(--color-bg-subtle); border: 1px solid var(--color-border-light); border-radius: var(--radius-nested, 10px); cursor: pointer;
+}
+:where(#timesheets-module) .ts-list-item:hover { background: var(--color-bg-hover); }
+
+/* Personen */
+:where(#timesheets-module) .ts-people-filter { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+:where(#timesheets-module) .ts-people-filter .field-input { width: 240px; }
+
+/* ============================================
+   DIALOGE
+   ============================================ */
+.ts-modal { width: 520px; padding: 20px; }
+.ts-modal.ts-sign-modal { width: 560px; }
+/* Benutzerformular mit Reitern: nie höher als das Fenster — Formular scrollt, Speichern bleibt unten sichtbar (23.10.2026) */
+.ts-modal.ts-person-modal { width: min(760px, calc(100vw - 32px)); max-height: calc(100vh - 48px); display: flex; flex-direction: column; overflow: hidden; }
+.ts-modal.ts-person-modal .ts-modal-title { flex: 0 0 auto; }
+.ts-modal.ts-person-modal [data-user-form] { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding-right: 4px; }
+.ts-modal.ts-person-modal .ts-modal-actions { flex: 0 0 auto; margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--color-border); }
+.ts-modal .ts-modal-title { margin-bottom: 6px; font-size: 1.05rem; font-weight: 700; color: var(--color-primary); }
+.ts-modal .ts-modal-sub { margin: 0 0 12px; font-size: 0.85rem; line-height: 1.5; color: var(--color-text-secondary); }
+.ts-modal .ts-modal-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 8px; margin-top: 16px; }
+.ts-modal .ts-modal-actions .btn { height: 36px; padding: 0 1rem; font-size: 0.88rem; }
+.ts-modal .ts-spacer { flex: 1; }
+.ts-modal .ts-field { display: flex; flex-direction: column; gap: 4px; margin-bottom: 10px; font-size: 0.8rem; font-weight: 600; color: var(--color-text-secondary); }
+.ts-modal .ts-field .field-input,
+.ts-modal .ts-field .field-select { width: 100%; box-sizing: border-box; font-weight: 400; }
+.ts-modal .ts-field--inline { display: grid; grid-template-columns: 170px 1fr; align-items: center; margin-bottom: 6px; }
+.ts-modal .ts-form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.ts-modal textarea.field-input { min-height: 64px; resize: vertical; font-family: inherit; }
+.ts-modal .ts-form { max-height: 62vh; overflow-y: auto; padding-right: 4px; }
+
+.ts-modal .ts-sign-tabs { margin-bottom: 10px; }
+.ts-modal .ts-sign-stored { display: flex; align-items: center; justify-content: center; min-height: 90px; margin-bottom: 12px; padding: 8px;
+    background: var(--color-bg-subtle); border: 1px solid var(--color-border); border-radius: var(--radius-nested, 10px); }
+.ts-modal .ts-sign-stored img { max-width: 100%; max-height: 110px; }
+.ts-modal .ts-sign-canvas { display: block; width: 100%; height: 170px; background: #fff; border: 1px dashed var(--color-text-muted); border-radius: var(--radius-nested, 10px); cursor: crosshair;
+    background-image: linear-gradient(to right, transparent 5%, rgba(0,0,0,.18) 5%, rgba(0,0,0,.18) 95%, transparent 95%);
+    background-size: 100% 1px; background-repeat: no-repeat; background-position: 0 75%; }
+.ts-modal .ts-sign-row { display: flex; align-items: center; justify-content: space-between; margin: 6px 0 8px; }
+.ts-modal .ts-files { display: flex; flex-direction: column; gap: 6px; }
+.ts-modal .ts-file { padding: 8px 10px; font: inherit; font-size: 0.85rem; text-align: left; color: var(--color-primary);
+    background: var(--color-bg-subtle); border: 1px solid var(--color-border-light); border-radius: var(--radius-chip, 8px); cursor: pointer; }
+.ts-modal .ts-file:hover { background: var(--color-bg-hover); }
+
+/* Chorleitung im Personen-Dialog (nur Anzeige) */
+.ts-modal .ts-staff-list { margin-bottom: 12px; font-size: 0.85rem; }
+
+/* ============================================
+   SCHMAL (iPad hochkant / Telefon)
+   ============================================ */
+@media (max-width: 800px) {
+    :where(#timesheets-module) .ts-grid { grid-template-columns: 1fr; }
+    :where(#timesheets-module) .ts-period { min-width: 0; }
+}
+@media (max-width: 600px) {
+    .ts-modal .ts-form-row { grid-template-columns: 1fr; }
+    .ts-modal .ts-field--inline { grid-template-columns: 1fr; }
+    :where(#timesheets-module) .ts-people-filter .field-input { width: 100%; }
+}
+
+.ts-modal .ts-check { display: flex; align-items: center; gap: 8px; margin: -4px 0 12px; font-size: 0.85rem; }
+
+/* Rundmail an die Leute der Übersicht (✉ Email people) */
+.ts-modal.ts-mail-dlg { width: 600px; }
+.ts-modal .ts-mail-cats { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+.ts-modal .ts-mail-cat { display: inline-flex; align-items: center; gap: 6px; padding: 6px 10px; border: 1px solid var(--color-border); border-radius: 999px; font-size: 0.85rem; cursor: pointer; }
+.ts-modal .ts-mail-people { display: flex; flex-direction: column; gap: 2px; max-height: 340px; overflow-y: auto; border: 1px solid var(--color-border); border-radius: 8px; padding: 6px; }
+.ts-modal .ts-mail-person { display: flex; gap: 10px; align-items: center; padding: 5px 8px; border-radius: 6px; cursor: pointer; font-size: 0.88rem; }
+.ts-modal .ts-mail-person:hover { background: var(--color-bg-subtle, #f8fafc); }
+
+/* „Send to accounting“ (09.10.2026): fester Kopf, scrollbarer Inhalt in zwei Spalten, feste Fußzeile mit dem Senden-Knopf */
+.ts-modal.ts-send-modal { width: min(1040px, calc(100vw - 32px)); max-height: calc(100vh - 48px); padding: 0; display: flex; flex-direction: column; overflow: hidden; }
+.ts-modal.ts-send-modal .ts-send-hd { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; padding: 18px 22px 12px; border-bottom: 1px solid var(--color-border); flex: 0 0 auto; }
+.ts-modal.ts-send-modal .ts-send-hd .ts-modal-title { margin-bottom: 2px; }
+.ts-modal.ts-send-modal .ts-send-hd .ts-modal-sub { margin: 0; }
+.ts-modal.ts-send-modal .ts-send-close { flex: 0 0 auto; width: 32px; height: 32px; border: 0; border-radius: 8px; background: transparent; font-size: 1.4rem; line-height: 1; color: var(--color-text-secondary); cursor: pointer; }
+.ts-modal.ts-send-modal .ts-send-close:hover { background: var(--color-bg-hover); color: var(--color-text); }
+.ts-modal.ts-send-modal .ts-send-bd { flex: 1 1 auto; min-height: 0; overflow-y: auto; display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(280px, 1fr); gap: 22px; padding: 16px 22px 18px; }
+.ts-modal.ts-send-modal .ts-send-mail { min-width: 0; }
+.ts-modal.ts-send-modal .ts-send-msg small { font-weight: 400; color: var(--color-text-muted); }
+.ts-modal.ts-send-modal .ts-send-msg textarea { min-height: 260px; line-height: 1.45; }
+.ts-modal.ts-send-modal .ts-send-sig { margin-top: 4px; font-size: 0.82rem; }
+.ts-modal.ts-send-modal .ts-send-sig summary { cursor: pointer; color: var(--color-text-secondary); }
+.ts-modal.ts-send-modal .ts-send-side { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.ts-modal.ts-send-modal .ts-send-side .ts-notice { margin: 0; }
+.ts-modal.ts-send-modal .ts-send-block { padding: 12px 14px; border: 1px solid var(--color-border); border-radius: var(--radius-nested, 10px); background: var(--color-bg-subtle); }
+.ts-modal.ts-send-modal .ts-send-block-title { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; font-size: 0.78rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--color-text-secondary); }
+.ts-modal.ts-send-modal .ts-send-count { display: inline-block; min-width: 20px; padding: 0 6px; border-radius: 999px; background: var(--color-primary); color: #fff; font-size: 0.72rem; line-height: 20px; text-align: center; letter-spacing: 0; }
+.ts-modal.ts-send-modal .ts-send-count--warn { background: #b45309; }
+.ts-modal.ts-send-modal .ts-files { list-style: none; margin: 0 0 6px; padding: 0; gap: 4px; }
+.ts-modal.ts-send-modal .ts-file { display: flex; align-items: center; gap: 8px; width: 100%; padding: 6px 8px; background: #fff; }
+.ts-modal.ts-send-modal .ts-file-ic { flex: 0 0 auto; }
+.ts-modal.ts-send-modal .ts-file-name { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ts-modal.ts-send-modal .ts-file-meta { flex: 0 0 auto; font-size: 0.72rem; color: var(--color-text-muted); }
+.ts-modal.ts-send-modal .ts-send-pending { list-style: none; margin: 0 0 6px; padding: 0; font-size: 0.85rem; line-height: 1.6; }
+.ts-modal.ts-send-modal .ts-send-ft { flex: 0 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 22px; border-top: 1px solid var(--color-border); background: var(--color-bg); }
+.ts-modal.ts-send-modal .ts-send-ft-actions { display: flex; gap: 8px; }
+.ts-modal.ts-send-modal .ts-send-ft .btn { height: 36px; padding: 0 1rem; font-size: 0.88rem; }
+@media (max-width: 860px) {
+    .ts-modal.ts-send-modal .ts-send-bd { grid-template-columns: 1fr; }
+}
+
+/* Raten der Person ohne Einträge in diesem Zeitraum (04.11.2026) */
+.ts-summary-unused td { color: var(--text-muted, #888); }

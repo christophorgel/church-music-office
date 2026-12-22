@@ -1,0 +1,40 @@
+/**
+ * /modules/Settings/css/mail.css
+ * Settings → Email Sending (SettingsMail.js). Karten, Felder, Status und Knöpfe kommen aus
+ * general.css (.gen-page); hier nur, was die Seite zusätzlich braucht.
+ */
+
+:where(#settings-module) .mail-page .gen-ai-row + .mail-setup,
+:where(#settings-module) .mail-page .gen-ai-row + .gen-hint { margin-top: 0.75rem; }
+
+:where(#settings-module) .mail-page .mail-setup {
+    font-size: 0.8rem;
+    line-height: 1.45;
+    color: var(--color-text-secondary);
+}
+:where(#settings-module) .mail-page .mail-setup summary {
+    font-weight: 600;
+    color: var(--color-primary);
+    cursor: pointer;
+}
+:where(#settings-module) .mail-page .mail-setup ol {
+    margin: 0.5rem 0 0;
+    padding-left: 1.25rem;
+    max-width: 80ch;
+}
+:where(#settings-module) .mail-page .mail-setup li + li { margin-top: 0.35rem; }
+
+:where(#settings-module) .mail-page .mail-code {
+    display: inline-block;
+    margin-top: 0.2rem;
+    padding: 0.15rem 0.4rem;
+    font-size: 0.78rem;
+    word-break: break-all;
+    user-select: all;
+    background: var(--color-bg-secondary, var(--color-border-light));
+    border-radius: var(--radius-sm);
+}
+
+:where(#settings-module) .mail-page .mail-gmail-hint { margin: 0.75rem 0; max-width: 80ch; }
+:where(#settings-module) .mail-page .mail-actions .gen-status { margin-left: 0.25rem; }
+:where(#settings-module) .mail-page .field-group label.mail-reply-all { margin-top: 0.6rem; }

@@ -1,0 +1,40 @@
+{
+  "_comment": "Adressen fuer Email-Dialog (modale/email-recipients.js isEmailLike) und Server (api/mail-send-policy.php mailSendIsPlainAddress). Regel: was der Dialog annimmt, nimmt auch der Server an (sonst 400 beim Senden). Tests: test-email-recipients.mjs, test-mail-send-policy.php",
+  "valid": [
+    "a@parish.org",
+    "first.last+tag@sub.parish.org",
+    "o'brien@parish.org",
+    "A_B-C@x-y.de",
+    "a@example.xn--p1ai",
+    "a@xn--bcher-kva.example",
+    "x@b.co",
+    "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa@parish.org",
+    "a@bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb.org"
+  ],
+  "invalid": [
+    "",
+    "nope",
+    "a@b",
+    "a@b.",
+    "@parish.org",
+    "a@@parish.org",
+    "a..b@parish.org",
+    ".a@parish.org",
+    "a.@parish.org",
+    "a@-x.org",
+    "a@x-.org",
+    "\"q\"@parish.org",
+    "a b@parish.org",
+    "ä@parish.org",
+    "a@pärish.org",
+    "a@parish.org, b@parish.org",
+    "Anna <a@parish.org>",
+    "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa@parish.org",
+    "a@bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb.org",
+    "a@bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb.bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb.bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb.bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb.bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb.org"
+  ],
+  "server_only": [
+    "a@b.c",
+    "a@[1.2.3.4]"
+  ]
+}

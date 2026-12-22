@@ -1,0 +1,185 @@
+{
+  "version": 1,
+  "name": "schoolservice",
+  "modalTitle": "School Mass",
+  "prefix": "school",
+  "serviceTypeCode": 10,
+  "options": [],
+  "sections": [
+    {
+      "id": "sec_music",
+      "title": "Music Selection",
+      "columns": 2,
+      "collapsible": false,
+      "fields": [
+        {
+          "id": "HymnOpen",
+          "type": "music-select",
+          "registryKey": "HymnOpen",
+          "label": "Opening Hymn",
+          "dbKey": "Opening Hymn",
+          "column": 0,
+          "overrides": {
+            "hymnalSetting": "school_hymnal"
+          }
+        },
+        {
+          "id": "Gloria",
+          "type": "music-select",
+          "registryKey": "Gloria",
+          "label": "Gloria",
+          "dbKey": "Gloria",
+          "column": 0,
+          "overrides": {
+            "acclamation": true
+          }
+        },
+        {
+          "id": "Alleluia",
+          "type": "music-select",
+          "registryKey": "Alleluia",
+          "label": "Gospel Acclamation",
+          "dbKey": "Gospel",
+          "column": 0
+        },
+        {
+          "id": "Kyrie",
+          "type": "music-select",
+          "registryKey": "Kyrie",
+          "label": "Kyrie",
+          "dbKey": "Kyrie",
+          "column": 1,
+          "overrides": {
+            "acclamation": true
+          }
+        },
+        {
+          "id": "Psalm",
+          "type": "music-select",
+          "registryKey": "Psalm",
+          "label": "Psalm",
+          "dbKey": "PsalmNumber",
+          "column": 1,
+          "overrides": {
+            "collectionSetting": "school_psalm_collection"
+          }
+        },
+        {
+          "id": "HymnOffertory",
+          "type": "music-select",
+          "registryKey": "HymnOffertory",
+          "label": "Offertory Hymn",
+          "dbKey": "Offertory",
+          "column": 1,
+          "overrides": {
+            "hymnalSetting": "school_hymnal"
+          }
+        },
+        {
+          "id": "MysteryOfFaith",
+          "type": "music-select",
+          "registryKey": "MysteryOfFaith",
+          "label": "Mystery of Faith",
+          "dbKey": "Mystery",
+          "column": 1,
+          "overrides": {
+            "acclamation": true
+          }
+        },
+        {
+          "id": "Agnus",
+          "type": "music-select",
+          "registryKey": "Agnus",
+          "label": "Lamb of God",
+          "dbKey": "Agnus",
+          "column": 1,
+          "overrides": {
+            "acclamation": true
+          }
+        },
+        {
+          "id": "HymnClose",
+          "type": "music-select",
+          "registryKey": "HymnClose",
+          "label": "Closing Hymn",
+          "dbKey": "Closing",
+          "column": 1,
+          "overrides": {
+            "hymnalSetting": "school_hymnal"
+          }
+        },
+        {
+          "id": "Holy",
+          "type": "music-select",
+          "registryKey": "Holy",
+          "label": "Holy",
+          "dbKey": "Holy",
+          "column": 0,
+          "overrides": {
+            "acclamation": true
+          }
+        },
+        {
+          "id": "Amen",
+          "type": "music-select",
+          "registryKey": "Amen",
+          "label": "Amen",
+          "dbKey": "Amen",
+          "column": 0,
+          "overrides": {
+            "acclamation": true
+          }
+        },
+        {
+          "id": "HymnCommunion",
+          "type": "music-select",
+          "registryKey": "HymnCommunion",
+          "label": "Communion Hymn",
+          "dbKey": "Communion",
+          "column": 0,
+          "overrides": {
+            "hymnalSetting": "school_hymnal"
+          }
+        }
+      ]
+    },
+    {
+      "id": "sec_notes",
+      "title": "Notes",
+      "columns": 1,
+      "collapsible": false,
+      "fields": [
+        {
+          "id": "Bemerkung",
+          "type": "textarea",
+          "label": "Notes",
+          "dbKey": "Bemerkung",
+          "column": 0
+        }
+      ]
+    },
+    {
+      "id": "sec_readings",
+      "title": "Readings Extra",
+      "columns": 1,
+      "collapsible": false,
+      "isReadingsSidebar": true,
+      "hideSecondReading": true,
+      "hideReadingNumber": true,
+      "fields": []
+    }
+  ],
+  "behaviors": [
+    "mass-setting-loader",
+    {
+      "name": "download-all",
+      "position": "footer"
+    },
+    "organist-email",
+    {
+      "name": "readings-section",
+      "position": "header"
+    }
+  ],
+  "defaults": []
+}

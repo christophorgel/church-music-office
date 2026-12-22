@@ -1,0 +1,125 @@
+/**
+ * /modules/Settings/css/users.css
+ * Settings → Users (SettingsUsers.js): Benutzerliste + Rechte-Matrix.
+ * Basis (toolbar-card, filter-bar, data-table, ip-pill, settings-icon-btn) kommt aus
+ * module-layout.css / components.css / _base.css. Nur Tokens, gescoped auf #settings-module.
+ * Das Benutzer-Formular selbst (uef-*) stylt modale/UserEditForm.js, weil es auch im Chor-Bereich läuft.
+ */
+
+/* Ansicht Users | Permissions: Text-Knöpfe im view-toggle (Basis ist für Icons gedacht) */
+:where(#settings-module) .su-page .su-view-btn {
+    width: auto;
+    padding: 0 0.75rem;
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+:where(#settings-module) .su-page .su-search { width: 260px; max-width: 100%; }
+
+:where(#settings-module) .su-page .su-draft-note {
+    align-self: center;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--color-warning);
+}
+
+:where(#settings-module) .su-page .su-filter-count {
+    margin-left: 2px;
+    font-size: 0.72rem;
+    font-weight: 600;
+    opacity: 0.7;
+    font-variant-numeric: tabular-nums;
+}
+:where(#settings-module) .su-page .su-count {
+    font-size: 0.8rem;
+    color: var(--color-text-muted);
+    font-variant-numeric: tabular-nums;
+}
+
+:where(#settings-module) .su-page .su-matrix-help {
+    margin: -0.5rem 0 0.75rem;
+    max-width: 90ch;
+    font-size: 0.8rem;
+    color: var(--color-text-secondary);
+}
+
+/* ---------------- Liste ---------------- */
+:where(#settings-module) .su-page .su-name { font-weight: 600; color: var(--color-text); }
+:where(#settings-module) .su-page .su-sub { font-size: 0.75rem; color: var(--color-text-muted); }
+:where(#settings-module) .su-page .su-muted { color: var(--color-text-muted); }
+:where(#settings-module) .su-page .su-nowrap { white-space: nowrap; font-variant-numeric: tabular-nums; }
+:where(#settings-module) .su-page .su-pills { display: flex; flex-wrap: wrap; gap: 4px; }
+:where(#settings-module) .su-page .su-empty {
+    padding: 2rem 1rem;
+    text-align: center;
+    color: var(--color-text-muted);
+}
+:where(#settings-module) .su-page .su-row-inactive td,
+:where(#settings-module) .su-page .su-row-inactive th { color: var(--color-text-secondary); }
+:where(#settings-module) .su-page .su-row-inactive .su-name { color: var(--color-text-secondary); font-weight: 500; }
+
+:where(#settings-module) .su-page .su-col-actions { width: 1%; white-space: nowrap; text-align: right; }
+:where(#settings-module) .su-page .su-actions { display: inline-flex; align-items: center; gap: 2px; }
+/* Hülle trägt den Tooltip — deaktivierte Knöpfe zeigen selbst keinen */
+:where(#settings-module) .su-page .su-tip { display: inline-flex; }
+
+:where(#settings-module) .su-page .su-sr {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+}
+
+/* ---------------- Rechte-Matrix ---------------- */
+:where(#settings-module) .su-page .su-matrix { width: max-content; min-width: 100%; }
+:where(#settings-module) .su-page .su-matrix th,
+:where(#settings-module) .su-page .su-matrix td { padding: 0.4rem 0.5rem; }
+:where(#settings-module) .su-page .su-matrix thead th { white-space: normal; vertical-align: bottom; line-height: 1.2; }
+:where(#settings-module) .su-page .su-matrix .su-group-head {
+    text-align: center;
+    border-bottom: 1px solid var(--color-border);
+    border-left: 1px solid var(--color-border-light);
+}
+:where(#settings-module) .su-page .su-matrix .su-col-cell {
+    min-width: 64px;
+    text-align: center;
+}
+:where(#settings-module) .su-page .su-matrix thead .su-col-cell { max-width: 104px; }
+:where(#settings-module) .su-page .su-matrix tbody th {
+    text-align: left;
+    font-weight: 400;
+    font-size: 0.85rem;
+    color: var(--color-text);
+    text-transform: none;
+    letter-spacing: normal;
+    white-space: nowrap;
+    border-bottom: 1px solid var(--color-border-light);
+}
+:where(#settings-module) .su-page .su-matrix .su-sticky {
+    position: sticky;
+    left: 0;
+    z-index: 1;
+    min-width: 180px;
+    background: var(--color-bg-elevated);
+    box-shadow: 1px 0 0 var(--color-border-light);
+}
+:where(#settings-module) .su-page .su-matrix thead .su-sticky { background: var(--color-bg-subtle); z-index: 2; }
+:where(#settings-module) .su-page .su-matrix input[type="checkbox"] {
+    width: 16px;
+    height: 16px;
+    margin: 0;
+    accent-color: var(--color-primary);
+    cursor: pointer;
+}
+:where(#settings-module) .su-page .su-matrix input[type="checkbox"]:disabled { cursor: not-allowed; }
+:where(#settings-module) .su-page .su-matrix .su-cell-changed {
+    background: var(--color-warning-bg);
+    box-shadow: inset 0 0 0 1px var(--color-warning);
+}
+:where(#settings-module) .su-page .su-matrix .su-preset {
+    height: 28px;
+    min-width: 120px;
+    padding: 0 1.4rem 0 0.5rem;
+    font-size: 0.8rem;
+}

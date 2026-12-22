@@ -1,0 +1,152 @@
+{
+    "version": 4,
+    "name": "vesper",
+    "modalTitle": "Vespers",
+    "prefix": "vesper",
+    "serviceTypeCode": 16,
+    "options": [],
+    "sections": [
+        {
+            "id": "sec_music",
+            "title": "Music Selection",
+            "columns": 2,
+            "flow": "row",
+            "collapsible": false,
+            "fields": [
+                {
+                    "id": "Prelude",
+                    "type": "music-select",
+                    "registryKey": "Prelude",
+                    "label": "Prelude",
+                    "dbKey": "Prelude",
+                    "freeTextDbKey": "PreludeText",
+                    "column": 0
+                },
+                {
+                    "id": "HymnOpen",
+                    "type": "music-select",
+                    "registryKey": "HymnOpen",
+                    "label": "Opening Hymn",
+                    "dbKey": "Opening Hymn",
+                    "column": 0
+                },
+                {
+                    "id": "VesperPsalm1",
+                    "type": "music-select",
+                    "registryKey": "VesperPsalm1",
+                    "label": "1st Psalm",
+                    "dbKey": "VesperPsalm1",
+                    "column": 0
+                },
+                {
+                    "id": "VesperPsalm2",
+                    "type": "music-select",
+                    "registryKey": "VesperPsalm2",
+                    "label": "2nd Psalm",
+                    "dbKey": "VesperPsalm2",
+                    "column": 0
+                },
+                {
+                    "id": "VesperCanticle",
+                    "type": "music-select",
+                    "registryKey": "VesperCanticle",
+                    "label": "3rd Psalm (Canticle)",
+                    "dbKey": "VesperCanticle",
+                    "column": 0
+                },
+                {
+                    "id": "Magnificat",
+                    "type": "music-select",
+                    "registryKey": "Magnificat",
+                    "label": "Magnificat",
+                    "dbKey": "Magnificat",
+                    "column": 0
+                },
+                {
+                    "id": "HymnClose",
+                    "type": "music-select",
+                    "registryKey": "HymnClose",
+                    "label": "Closing Hymn",
+                    "dbKey": "Closing",
+                    "column": 0
+                },
+                {
+                    "id": "Postlude",
+                    "type": "music-select",
+                    "registryKey": "Postlude",
+                    "label": "Postlude",
+                    "dbKey": "Postlude",
+                    "freeTextDbKey": "PostludeText",
+                    "column": 0
+                }
+            ]
+        },
+        {
+            "id": "sec_readings",
+            "title": "Readings",
+            "columns": 1,
+            "collapsible": false,
+            "isReadingsSidebar": true,
+            "hideLectionary": true,
+            "fields": [
+                {
+                    "id": "VesperPsalm1Ref",
+                    "type": "text",
+                    "label": "1st Psalm",
+                    "dbKey": "VesperPsalm1Ref",
+                    "column": 0
+                },
+                {
+                    "id": "VesperPsalm2Ref",
+                    "type": "text",
+                    "label": "2nd Psalm",
+                    "dbKey": "VesperPsalm2Ref",
+                    "column": 0
+                },
+                {
+                    "id": "VesperCanticleRef",
+                    "type": "text",
+                    "label": "3rd Psalm (Canticle)",
+                    "dbKey": "VesperCanticleRef",
+                    "column": 0
+                },
+                {
+                    "id": "VesperReading",
+                    "type": "text",
+                    "label": "Reading",
+                    "dbKey": "VesperReading",
+                    "column": 0
+                }
+            ]
+        },
+        {
+            "id": "sec_notes",
+            "title": "Notes",
+            "columns": 1,
+            "collapsible": false,
+            "fields": [
+                {
+                    "id": "Bemerkung",
+                    "type": "textarea",
+                    "label": "Notes",
+                    "dbKey": "Bemerkung",
+                    "column": 0
+                }
+            ]
+        }
+    ],
+    "behaviors": [
+        {
+            "name": "download-all",
+            "position": "footer"
+        },
+        {
+            "name": "cantor-email",
+            "position": "footer"
+        },
+        {
+            "name": "readings-section"
+        }
+    ],
+    "defaults": []
+}

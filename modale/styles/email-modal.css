@@ -1,0 +1,636 @@
+/* /src/modale/styles/email-modal.css
+   Hell + Gold — an das aktuelle App-Design (theme.css) angepasst.
+   Layout unverändert; nur Farben/Oberflächen auf das Gold-Theme umgestellt. */
+
+/* Check-Variable für JS */
+#email-modal {
+    --styles-loaded: 1;
+}
+
+/* --- MODAL BASE --- */
+#email-modal.email-modal-dialog {
+    display: none;
+    flex-direction: column;
+    border: none;
+    border-radius: var(--radius-card, 12px);
+    box-shadow: 0 24px 60px -12px rgba(0, 0, 0, 0.35);
+    padding: 0;
+    background: transparent;
+    width: 800px;
+    max-width: 95vw;
+    height: 85vh;
+    color: var(--color-text, #1E293B);
+    font-family: system-ui, -apple-system, sans-serif;
+    /* Standard-Geometrie (styles/components.css .mm-modal): 4vh von oben,
+       über der Inhaltsfläche zentriert, kein transform. */
+    position: fixed;
+    top: 4vh;
+    left: var(--sidebar-w, 0px);
+    right: 0;
+    bottom: auto;
+    margin-inline: auto;
+    margin-block: 0;
+    transform: none;
+    max-width: calc(100vw - var(--sidebar-w, 0px) - 32px);
+    z-index: 1002;
+}
+
+#email-modal.email-modal-dialog.modal-active {
+    display: flex !important;
+    animation: emlFadeIn 0.2s ease-out forwards;
+}
+
+@keyframes emlFadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+#email-modal .email-content {
+    background: var(--color-bg-elevated, #FFFFFF);
+    border: 1px solid var(--color-border, rgba(0,0,0,.08));
+    border-radius: var(--radius-card, 12px);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    height: 100%;
+}
+
+/* --- HEADER (Gold) --- */
+#email-modal .email-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 24px;
+    background: linear-gradient(135deg, var(--brand-gold), var(--brand-mid));
+    border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+    flex-shrink: 0;
+}
+
+#email-modal .email-header h2 {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 600;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+#email-modal .close-btn {
+    background: rgba(255, 255, 255, 0.18);
+    border: none;
+    color: #fff;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-size: 20px;
+}
+
+#email-modal .close-btn:hover {
+    background: rgba(255, 255, 255, 0.32);
+    color: #fff;
+}
+
+/* --- BODY & FORMS --- */
+#email-modal .email-body {
+    padding: 24px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    flex-grow: 1;
+    background: var(--color-bg-elevated, #FFFFFF);
+}
+
+#email-modal .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+#email-modal .form-group.editor-wrapper {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+#email-modal .form-group label {
+    font-size: 13px;
+    font-weight: 600;
+    color: #64748B;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+#email-modal .form-control {
+    background: var(--color-bg-subtle, #F7F7FA);
+    border: 1px solid var(--color-border, rgba(0,0,0,.12));
+    color: var(--color-text, #1E293B);
+    padding: 10px 14px;
+    border-radius: var(--radius-chip, 8px);
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+#email-modal .form-control:focus {
+    border-color: var(--brand-gold);
+    box-shadow: 0 0 0 3px rgb(var(--brand-rgb) / 0.15);
+}
+
+/* --- RECIPIENTS (INLINE DESIGN) --- */
+#email-modal .recipients-form-group {
+    position: relative;
+}
+
+/* Cc/Bcc sind eingeklappt, bis „Cc"/„Bcc" neben To geklickt wird
+   (.form-group setzt display:flex und schlüge sonst das hidden-Attribut) */
+#email-modal .recipients-form-group[hidden],
+#email-modal .recipient-field-toggle[hidden],
+#email-modal .recipient-field-toggles[hidden] {
+    display: none;
+}
+
+#email-modal .recipients-label-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+}
+
+#email-modal .recipient-field-toggles {
+    display: flex;
+    gap: 4px;
+}
+
+#email-modal .recipient-field-toggle {
+    background: none;
+    border: none;
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #64748B;
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s;
+}
+
+#email-modal .recipient-field-toggle:hover,
+#email-modal .recipient-field-toggle:focus-visible {
+    background: rgb(var(--brand-rgb) / 0.12);
+    color: var(--brand-gold);
+}
+
+#email-modal .recipients-hint {
+    font-size: 12px;
+    color: #94a3b8;
+}
+
+#email-modal .recipients-container {
+    min-height: 42px;
+    max-height: 120px;
+    overflow-y: auto;
+    background: var(--color-bg-subtle, #F7F7FA);
+    border: 1px solid var(--color-border, rgba(0,0,0,.12));
+    border-radius: var(--radius-chip, 8px);
+    padding: 6px 10px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    align-items: center;
+    cursor: text;
+    transition: all 0.2s;
+}
+
+#email-modal .recipients-container:focus-within {
+    border-color: var(--brand-gold);
+    box-shadow: 0 0 0 3px rgb(var(--brand-rgb) / 0.15);
+    background: #fff;
+}
+
+#email-modal .recipient-input {
+    border: none !important;
+    background: transparent !important;
+    color: var(--color-text, #1E293B) !important;
+    font-size: 14px;
+    outline: none !important;
+    box-shadow: none !important;
+    padding: 4px 0;
+    flex: 1;
+    min-width: 5px;
+    appearance: none;
+}
+
+#email-modal .recipient-input::placeholder {
+    color: transparent !important;
+}
+
+#email-modal .recipient-input:-webkit-autofill {
+    -webkit-text-fill-color: var(--color-text, #1E293B) !important;
+    transition: background-color 5000s ease-in-out 0s;
+    box-shadow: inset 0 0 20px 20px var(--color-bg-subtle, #F7F7FA) !important;
+}
+
+#email-modal .recipient-pill ~ .recipient-input::placeholder {
+    color: transparent;
+}
+
+#email-modal .recipient-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgb(var(--brand-rgb) / 0.14);
+    border: 1px solid rgb(var(--brand-rgb) / 0.35);
+    border-radius: 20px;
+    padding: 2px 8px 2px 12px;
+    font-size: 13px;
+    color: #8a6d00;
+    height: 26px;
+}
+
+#email-modal .recipient-pill.invalid {
+    background: rgba(239, 68, 68, 0.1);
+    border-color: rgba(239, 68, 68, 0.45);
+    color: #b91c1c;
+    text-decoration: line-through;
+}
+
+#email-modal .recipient-pill .remove-pill {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 14px;
+    color: var(--brand-dark);
+    transition: all 0.2s;
+}
+
+#email-modal .recipient-pill .remove-pill:hover {
+    background: rgba(239, 68, 68, 0.15);
+    color: #dc2626;
+}
+
+/* --- EDITOR & TOOLBAR --- */
+#email-modal .simple-toolbar {
+    background: var(--color-bg-subtle, #F7F7FA);
+    border: 1px solid var(--color-border, rgba(0,0,0,.12));
+    border-bottom: none;
+    border-radius: var(--radius-chip, 8px) var(--radius-chip, 8px) 0 0;
+    padding: 8px;
+    display: flex;
+    gap: 6px;
+    align-items: center;
+}
+
+#email-modal .simple-toolbar button {
+    background: transparent;
+    border: none;
+    color: #64748B;
+    cursor: pointer;
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-size: 14px;
+    transition: background 0.2s, color 0.2s;
+}
+
+#email-modal .simple-toolbar button:hover {
+    background: rgb(var(--brand-rgb) / 0.12);
+    color: var(--brand-gold);
+}
+
+#email-modal .simple-toolbar .separator {
+    color: #cbd5e1;
+    margin: 0 4px;
+}
+
+#email-modal .simple-editor {
+    background: #fff;
+    border: 1px solid var(--color-border, rgba(0,0,0,.12));
+    border-radius: 0 0 var(--radius-chip, 8px) var(--radius-chip, 8px);
+    color: var(--color-text, #1E293B);
+    padding: 16px;
+    font-size: 14px;
+    font-family: Arial, Helvetica, sans-serif;
+    line-height: 1.4;
+    overflow-y: auto;
+    flex-grow: 1;
+    min-height: 300px;
+    outline: none;
+}
+
+#email-modal .simple-editor:focus {
+    border-color: var(--brand-gold);
+    box-shadow: 0 0 0 3px rgb(var(--brand-rgb) / 0.15);
+}
+
+/* Text im Editor dunkel erzwingen (überschreibt eingefügte Inline-Farben) */
+#email-modal .simple-editor * {
+    color: var(--color-text, #1E293B) !important;
+}
+
+/* --- FOOTER --- */
+#email-modal .email-footer {
+    padding: 16px 24px;
+    background: var(--color-bg-subtle, #F7F7FA);
+    border-top: 1px solid var(--color-border, rgba(0,0,0,.08));
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-shrink: 0;
+}
+
+#email-modal .attachment-info {
+    font-size: 13px;
+    color: #64748B;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+#email-modal .attachment-zone {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    flex: 1;
+    min-width: 0;
+    margin-right: 16px;
+}
+
+#email-modal .attachment-zone .btn.ghost {
+    padding: 7px 12px;
+    font-size: 13px;
+}
+
+#email-modal .upload-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    width: 100%;
+}
+
+#email-modal .upload-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    color: var(--color-text, #1E293B);
+    background: #fff;
+    border: 1px solid var(--color-border, rgba(0,0,0,.12));
+    border-radius: 6px;
+    padding: 3px 4px 3px 8px;
+}
+
+#email-modal .upload-chip .remove-upload {
+    background: none;
+    border: none;
+    color: #94a3b8;
+    cursor: pointer;
+    font-size: 16px;
+    line-height: 1;
+    padding: 0 4px;
+}
+
+#email-modal .upload-chip .remove-upload:hover {
+    color: #dc2626;
+}
+
+/* Anhänge aus dem Archiv: Auswahl öffnet sich nach oben über dem Fuß */
+#email-modal .attachment-zone { position: relative; }
+#email-modal .upload-chip.archive { max-width: 100%; }
+#email-modal .archive-picker {
+    position: absolute;
+    left: 0;
+    bottom: calc(100% + 8px);
+    z-index: 30;
+    width: min(480px, calc(100vw - 48px));
+    background: var(--color-surface, #fff);
+    border: 1px solid var(--color-border, rgba(0,0,0,.12));
+    border-radius: 12px;
+    box-shadow: 0 12px 32px rgba(15, 23, 42, .18);
+    padding: 10px;
+}
+#email-modal .archive-picker[hidden] { display: none; }
+#email-modal .archive-picker input[type="search"] {
+    width: 100%;
+    padding: 9px 12px;
+    font-size: 14px;
+    border: 1px solid var(--color-border, rgba(0,0,0,.15));
+    border-radius: 8px;
+    background: var(--color-surface, #fff);
+    color: var(--color-text, #1E293B);
+}
+#email-modal .archive-results { max-height: 320px; overflow-y: auto; margin-top: 8px; }
+#email-modal .archive-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    text-align: left;
+    padding: 8px 10px;
+    border: 0;
+    border-radius: 8px;
+    background: none;
+    color: var(--color-text, #1E293B);
+    font-size: 14px;
+    cursor: pointer;
+}
+#email-modal .archive-row:hover:not(:disabled) { background: var(--color-surface-hover, #F1F5F9); }
+#email-modal .archive-row:disabled { opacity: .5; cursor: default; }
+#email-modal .archive-main { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+#email-modal .archive-main small { font-size: 12px; color: #64748B; }
+#email-modal .archive-count, #email-modal .archive-add { flex-shrink: 0; font-size: 12px; color: #64748B; white-space: nowrap; }
+#email-modal .archive-file .archive-add { font-weight: 600; color: var(--brand-gold); }
+#email-modal .archive-file.on { background: rgb(var(--brand-rgb) / 0.10); }
+#email-modal .archive-file.on .archive-add { color: #047857; }
+#email-modal .archive-ic { font-size: 18px; }
+#email-modal .archive-back {
+    border: 0;
+    background: none;
+    color: var(--brand-gold);
+    font-weight: 600;
+    font-size: 13px;
+    cursor: pointer;
+    padding: 2px 4px;
+}
+#email-modal .archive-work-head { padding: 4px 10px 8px; font-size: 14px; color: var(--color-text, #1E293B); }
+#email-modal .archive-work-head span { color: #64748B; font-size: 13px; }
+#email-modal .archive-empty { padding: 14px 10px; font-size: 13px; color: #64748B; }
+
+#email-modal .btn {
+    padding: 10px 20px;
+    border-radius: var(--radius-chip, 8px);
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    border: none;
+    transition: all 0.2s;
+}
+
+#email-modal .btn.primary {
+    background: var(--brand-gold);
+    color: #fff;
+}
+
+#email-modal .btn.primary:hover {
+    background: var(--color-accent-dark, var(--brand-dark));
+    box-shadow: 0 4px 12px rgb(var(--brand-rgb) / 0.3);
+}
+
+#email-modal .btn.primary:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+    background: #cbd5e1;
+}
+
+#email-modal .btn.ghost {
+    background: transparent;
+    color: #475569;
+    border: 1px solid var(--color-border, rgba(0,0,0,.15));
+}
+
+#email-modal .btn.ghost:hover {
+    border-color: var(--brand-gold);
+    color: var(--brand-gold);
+}
+
+/* --- AUTOCOMPLETE DROPDOWN --- */
+#email-modal .email-autocomplete-dropdown {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 100%;
+    margin-top: 4px;
+    background: #fff;
+    border: 1px solid var(--color-border, rgba(0,0,0,.12));
+    border-radius: var(--radius-chip, 8px);
+    max-height: 260px;
+    overflow-y: auto;
+    z-index: 100;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+    display: none;
+}
+
+#email-modal .email-autocomplete-dropdown.visible {
+    display: block;
+}
+
+#email-modal .eac-section-label {
+    font-size: 11px;
+    color: #94a3b8;
+    padding: 8px 12px 4px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+#email-modal .eac-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 12px;
+    cursor: pointer;
+    transition: background 0.15s;
+}
+
+#email-modal .eac-item:hover,
+#email-modal .eac-item.active {
+    background: rgb(var(--brand-rgb) / 0.12);
+}
+
+#email-modal .eac-name {
+    color: var(--color-text, #1E293B);
+    font-size: 13px;
+}
+
+#email-modal .eac-meta {
+    color: #94a3b8;
+    font-size: 12px;
+    margin-left: auto;
+    white-space: nowrap;
+}
+
+/* ============================================================
+   ZWEITE MAIL (Vorschau) — z. B. das Organisten-Paket, das mit
+   „PDF for Musicians" zusammen rausgeht. Abwählbar per Häkchen.
+   ============================================================ */
+.email-secondary {
+    margin: 14px 0 0;
+    border: 1px solid var(--hairline, rgba(0,0,0,.08));
+    border-radius: var(--radius-nested, 10px);
+    background: var(--nested-bg, #F7F7FA);
+    /* .email-body ist ein Flex-Container (Spalte): ohne flex:0 0 auto schrumpft dieser
+       Block, und ein overflow:hidden schnitte den aufgeklappten Text ab — „Show text"
+       wuerde dann wirkungslos aussehen. */
+    flex: 0 0 auto;
+    overflow: visible;
+}
+.email-secondary-head {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 12px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--navy, #1E3A5F);
+    cursor: pointer;
+}
+.email-secondary-head input[type="checkbox"] {
+    width: 16px;
+    height: 16px;
+    accent-color: var(--brand-gold);
+    cursor: pointer;
+}
+.email-secondary-body {
+    padding: 0 12px 12px 34px;
+    font-size: 12.5px;
+    color: var(--slate, #475569);
+}
+.email-secondary-row {
+    display: flex;
+    gap: 8px;
+    padding: 2px 0;
+    min-width: 0;
+}
+.email-secondary-row > span {
+    flex: 0 0 58px;
+    color: #94a3b8;
+    text-transform: uppercase;
+    font-size: 10.5px;
+    letter-spacing: .5px;
+    padding-top: 2px;
+}
+.email-secondary-hint {
+    margin-top: 6px;
+    font-size: 11.5px;
+    color: #94a3b8;
+    font-style: italic;
+}
+.email-secondary-details { margin-top: 8px; }
+.email-secondary-details summary {
+    cursor: pointer;
+    font-size: 12px;
+    color: var(--brand-gold);
+}
+.email-secondary-preview {
+    margin-top: 8px;
+    padding: 10px 12px;
+    background: var(--card-bg, #fff);
+    border: 1px solid var(--hairline, rgba(0,0,0,.08));
+    border-radius: var(--radius-chip, 8px);
+    font-size: 12.5px;
+    line-height: 1.45;
+    color: var(--color-text, #1e293b);
+    max-height: 240px;
+    overflow-y: auto;
+}
+/* Häkchen aus → Vorschau sichtbar ausgrauen */
+.email-secondary:has(#emailSecondaryOn:not(:checked)) .email-secondary-body {
+    opacity: .45;
+}

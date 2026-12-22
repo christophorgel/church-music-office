@@ -1,0 +1,760 @@
+/**
+ * /modules/Choir/SeatingChart.css
+ * Seating Chart Editor Styles
+ */
+
+/* ============================================
+   LAYOUT
+   ============================================ */
+.sc-container {
+    display: flex;
+    flex-direction: column;
+    height: calc(100vh - 168px);
+    overflow: hidden;
+}
+
+/* ============================================
+   HEADER
+   ============================================ */
+.sc-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 16px;
+    background: #f8fafc;
+    border-bottom: 1px solid #e2e8f0;
+    flex-shrink: 0;
+}
+
+.sc-header h2 {
+    margin: 0;
+    font-size: 1.15rem;
+    font-weight: 600;
+    color: #1e3a5f;
+    flex: 1;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.sc-header-actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+}
+
+.sc-layout-select {
+    padding: 6px 28px 6px 10px;
+    border: 2px solid #e2e8f0;
+    border-radius: 8px;
+    font-size: 0.85rem;
+    background: white;
+    color: #334155;
+    cursor: pointer;
+    appearance: none;
+    -webkit-appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%2364748b' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 8px center;
+}
+
+.sc-layout-select:focus {
+    border-color: var(--brand-gold);
+    outline: none;
+}
+
+.sc-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    padding: 6px 12px;
+    border: 2px solid #e2e8f0;
+    border-radius: 8px;
+    background: white;
+    color: #64748b;
+    font-size: 0.82rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.15s;
+    white-space: nowrap;
+}
+
+.sc-btn:hover {
+    border-color: var(--brand-gold);
+    color: var(--brand-gold);
+}
+
+.sc-btn-icon {
+    padding: 6px 8px;
+}
+
+.sc-btn-close {
+    border-color: #fecaca;
+    color: #dc2626;
+}
+
+.sc-btn-close:hover {
+    background: #fee2e2;
+    border-color: #dc2626;
+}
+
+/* ============================================
+   BODY (Canvas + Sidebar)
+   ============================================ */
+.sc-body {
+    display: flex;
+    flex: 1;
+    overflow: hidden;
+}
+
+/* ============================================
+   TOOLBAR
+   ============================================ */
+.sc-toolbar {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 12px;
+    background: #f1f5f9;
+    border-bottom: 1px solid #e2e8f0;
+    flex-shrink: 0;
+}
+
+.sc-toolbar .sc-btn.active {
+    background: var(--brand-gold);
+    border-color: var(--brand-gold);
+    color: white;
+}
+
+.sc-edit-tools {
+    display: contents;
+}
+
+.sc-toolbar-sep {
+    width: 1px;
+    height: 24px;
+    background: #cbd5e1;
+    margin: 0 4px;
+}
+
+.sc-selection-info {
+    font-size: 0.8rem;
+    color: #64748b;
+    margin-left: auto;
+}
+
+/* ============================================
+   CANVAS
+   ============================================ */
+.sc-canvas-wrap {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.sc-canvas {
+    flex: 1;
+    position: relative;
+    overflow: auto;
+    background-color: #fafbfc;
+    background-image: radial-gradient(circle, #d1d5db 1px, transparent 1px);
+    background-size: 20px 20px;
+    cursor: default;
+    user-select: none;
+}
+
+.sc-canvas.adding-seat {
+    cursor: crosshair;
+}
+
+/* ============================================
+   SEATS
+   ============================================ */
+.sc-seat {
+    position: absolute;
+    width: 76px;
+    height: 58px;
+    border-radius: 6px;
+    background: white;
+    border: 2px solid #e2e8f0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    cursor: grab;
+    transition: box-shadow 0.15s;
+    user-select: none;
+    z-index: 1;
+}
+
+.sc-seat:not(.edit-mode) {
+    cursor: default;
+}
+
+.sc-seat:not(.edit-mode):not(.empty) {
+    /* Besetzte Plätze: Ziehen zum Umsetzen, Doppelklick öffnet das Mitglied */
+    cursor: grab;
+}
+
+.sc-seat:hover {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+    z-index: 2;
+}
+
+.sc-seat.dragging {
+    cursor: grabbing;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+    z-index: 100;
+    opacity: 0.9;
+}
+
+.sc-seat.selected {
+    outline: 3px solid var(--brand-gold);
+    outline-offset: 2px;
+    z-index: 3;
+}
+
+.sc-seat.drag-over {
+    outline: 3px dashed var(--brand-gold);
+    outline-offset: 2px;
+    background: #f0f0ff;
+}
+
+.sc-seat.empty {
+    border-style: dashed;
+    border-color: #cbd5e1;
+    background: #f8fafc;
+}
+
+.sc-seat-first,
+.sc-seat-last {
+    font-size: 0.65rem;
+    font-weight: 600;
+    color: #1e293b;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 64px;
+    text-align: center;
+    line-height: 1.15;
+}
+
+.sc-seat-last {
+    font-weight: 500;
+    color: #475569;
+}
+
+.sc-seat-voice {
+    font-size: 0.55rem;
+    font-weight: 500;
+    color: white;
+    background: #94a3b8;
+    padding: 0 4px;
+    border-radius: 3px;
+    margin-top: 1px;
+}
+
+.sc-seat-sl {
+    position: absolute;
+    top: 1px;
+    right: 3px;
+    font-size: 0.6rem;
+    color: #d97706;
+}
+
+.sc-seat-remove {
+    position: absolute;
+    top: -8px;
+    right: -8px;
+    width: 18px;
+    height: 18px;
+    background: #dc2626;
+    color: white;
+    border: 2px solid white;
+    border-radius: 50%;
+    font-size: 10px;
+    line-height: 1;
+    cursor: pointer;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 10;
+}
+
+.sc-seat:hover .sc-seat-remove,
+.sc-seat.selected .sc-seat-remove {
+    display: flex;
+}
+
+.sc-seat-empty-label {
+    font-size: 0.62rem;
+    color: #94a3b8;
+    font-style: italic;
+}
+
+/* ============================================
+   SELECTION RECTANGLE
+   ============================================ */
+.sc-selection-rect {
+    position: absolute;
+    border: 2px solid var(--brand-gold);
+    background: rgba(99, 102, 241, 0.08);
+    z-index: 200;
+    pointer-events: none;
+}
+
+/* ============================================
+   CONTEXT MENU
+   ============================================ */
+.sc-context-menu {
+    position: fixed;
+    background: #1e293b;
+    border: 1px solid #334155;
+    border-radius: 8px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+    min-width: 160px;
+    z-index: 10000;
+    overflow: hidden;
+}
+
+.sc-context-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 14px;
+    color: #e2e8f0;
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: background 0.1s;
+}
+
+.sc-context-item:hover {
+    background: #334155;
+}
+
+.sc-context-item.danger {
+    color: #fca5a5;
+}
+
+.sc-context-item.danger:hover {
+    background: #7f1d1d;
+}
+
+.sc-context-sep {
+    height: 1px;
+    background: #334155;
+    margin: 4px 0;
+}
+
+/* ============================================
+   SIDEBAR
+   ============================================ */
+.sc-sidebar {
+    width: 180px;
+    min-width: 180px;
+    background: #f8fafc;
+    border-left: 1px solid #e2e8f0;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.sc-sidebar-header {
+    padding: 12px 14px;
+    border-bottom: 1px solid #e2e8f0;
+    background: white;
+}
+
+.sc-sidebar-header h3 {
+    margin: 0;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #1e3a5f;
+}
+
+.sc-sidebar-header span {
+    font-size: 0.8rem;
+    color: #64748b;
+}
+
+.sc-sidebar-body {
+    flex: 1;
+    overflow-y: auto;
+    padding: 8px;
+}
+
+/* Voice groups in sidebar */
+.sc-voice-group {
+    margin-bottom: 8px;
+}
+
+.sc-voice-group-header {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 8px;
+    cursor: pointer;
+    border-radius: 6px;
+    transition: background 0.1s;
+    user-select: none;
+}
+
+.sc-voice-group-header:hover {
+    background: #e2e8f0;
+}
+
+.sc-voice-group-toggle {
+    font-size: 0.6rem;
+    color: #64748b;
+    transition: transform 0.2s;
+}
+
+.sc-voice-group-toggle.collapsed {
+    transform: rotate(-90deg);
+}
+
+.sc-voice-group-name {
+    font-size: 0.8rem;
+    font-weight: 600;
+    flex: 1;
+}
+
+.sc-voice-group-count {
+    font-size: 0.7rem;
+    background: rgba(0, 0, 0, 0.08);
+    padding: 1px 6px;
+    border-radius: 8px;
+    color: #64748b;
+}
+
+.sc-voice-group-members {
+    padding-left: 4px;
+    overflow: hidden;
+    transition: max-height 0.25s ease, opacity 0.2s ease;
+    max-height: 500px;
+    opacity: 1;
+}
+
+.sc-voice-group-members.collapsed {
+    max-height: 0;
+    opacity: 0;
+}
+
+/* Sidebar member items */
+.sc-member-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 8px;
+    border-radius: 6px;
+    cursor: grab;
+    transition: background 0.1s;
+    font-size: 0.8rem;
+    color: #334155;
+}
+
+.sc-member-item:hover {
+    background: #e2e8f0;
+}
+
+.sc-member-item.assigned {
+    display: none;
+}
+
+.sc-member-item .sc-member-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+.sc-member-item .sc-member-voice {
+    font-size: 0.68rem;
+    color: #94a3b8;
+    flex-shrink: 0;
+}
+
+.sc-member-item .sc-member-sl {
+    color: #d97706;
+    font-size: 0.7rem;
+    flex-shrink: 0;
+}
+
+/* ============================================
+   LAYOUT NAME INPUT (inline editing)
+   ============================================ */
+.sc-layout-name-input {
+    padding: 4px 8px;
+    border: 2px solid var(--brand-gold);
+    border-radius: 6px;
+    font-size: 0.85rem;
+    outline: none;
+    width: 180px;
+}
+
+/* ============================================
+   RESPONSIVE
+   ============================================ */
+@media (max-width: 768px) {
+    .sc-body {
+        flex-direction: column;
+    }
+
+    .sc-sidebar {
+        width: 100%;
+        min-width: 100%;
+        max-height: 200px;
+        border-left: none;
+        border-top: 1px solid #e2e8f0;
+    }
+
+    .sc-header {
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    .sc-header h2 {
+        width: 100%;
+    }
+
+    .sc-header-actions {
+        flex-wrap: wrap;
+    }
+}
+
+/* ============================================
+   HINWEIS BEI LEEREM PLAN
+   Ohne Platz kann man keinen Namen ablegen — deshalb hier sagen, wie Plaetze
+   entstehen. Der Hinweis faengt keine Maus ab, damit Klick und Drop durchgehen.
+   ============================================ */
+.sc-empty-hint {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    max-width: 420px;
+    padding: 18px 22px;
+    border: 1px dashed var(--hairline, rgba(0, 0, 0, .18));
+    border-radius: 12px;
+    background: rgba(255, 255, 255, .75);
+    text-align: center;
+    pointer-events: none;
+    color: var(--slate, #64748b);
+    font-size: 13px;
+    line-height: 1.45;
+}
+
+.sc-empty-hint strong {
+    font-size: 15px;
+    color: var(--navy, #1e3a5f);
+}
+
+.sc-empty-hint em {
+    font-style: normal;
+    font-weight: 700;
+    color: var(--brand-gold);
+}
+
+
+/* ============================================
+   FIXTURES (grand piano, upright piano)
+   ============================================ */
+.sc-fixture {
+    /* Draufsicht als SVG (fixtureSvg in SeatingChart.js); das Element ist nur die Zieh-Fläche.
+       Drehung per transform um die Mitte (fixture.rotation), Griff und Bank drehen mit. */
+    position: absolute;
+    user-select: none;
+    z-index: 0;
+    transform-origin: 50% 50%;
+}
+
+.sc-fixture.selected {
+    /* Markiertes Instrument samt Dreh-Griff über den Plätzen (z-index 1–3) */
+    z-index: 4;
+}
+
+.sc-fixture-rotate {
+    position: absolute;
+    left: 50%;
+    top: -44px;
+    width: 22px;
+    height: 22px;
+    margin-left: -11px;
+    border-radius: 50%;
+    background: #2563eb;
+    color: #fff;
+    border: 2px solid #fff;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+    font-size: 14px;
+    line-height: 18px;
+    text-align: center;
+    cursor: grab;
+    display: none;
+    z-index: 5;
+    user-select: none;
+}
+
+.sc-fixture-rotate::after {
+    /* Verbindung vom Griff zum Instrument */
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 100%;
+    height: 12px;
+    border-left: 2px dashed #2563eb;
+    margin-left: -1px;
+}
+
+.sc-fixture.selected .sc-fixture-rotate {
+    display: block;
+}
+
+.sc-fixture.rotating,
+.sc-fixture.rotating .sc-fixture-rotate {
+    cursor: grabbing;
+}
+
+.sc-fixture-svg {
+    display: block;
+    overflow: visible;
+    filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.3));
+    pointer-events: none;
+}
+
+.sc-fixture::after {
+    /* Klavierbank vor der Klaviatur */
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: -14px;
+    width: 40px;
+    height: 9px;
+    margin-left: -20px;
+    background: #777;
+    border: 1px solid #333;
+    border-radius: 2px;
+}
+
+.sc-fixture {
+    cursor: grab;
+}
+
+.sc-fixture.selected {
+    outline: 2px dashed #2563eb;
+    outline-offset: 6px;
+    border-radius: 4px;
+}
+
+.sc-fixture.dragging {
+    opacity: 0.85;
+    cursor: grabbing;
+}
+
+.sc-fixture-remove {
+    position: absolute;
+    top: -8px;
+    right: -8px;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    border: 1px solid #cbd5e1;
+    background: #fff;
+    color: #64748b;
+    font-size: 13px;
+    line-height: 1;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.sc-fixture-remove:hover {
+    background: #fee2e2;
+    color: #b91c1c;
+}
+
+/* ============================================
+   WOCHENPLÄNE (Plan für eine Messe/Probe)
+   ============================================ */
+.sc-btn-plan { border-color: var(--brand-gold); color: var(--brand-gold); font-weight: 600; }
+.sc-btn-primary { background: var(--brand-gold); border-color: var(--brand-gold); color: #fff; font-weight: 600; }
+.sc-btn-primary:hover { color: #fff; filter: brightness(1.1); }
+
+.sc-plan-bar {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px;
+    padding: 8px 14px; margin: 0 0 8px;
+    background: rgb(var(--brand-rgb) / 0.07);
+    border: 1px solid rgb(var(--brand-rgb) / 0.25);
+    border-radius: 10px; font-size: 0.85rem;
+}
+.sc-plan-title { font-weight: 700; color: var(--brand-gold); }
+.sc-plan-info { font-weight: 600; color: #334155; }
+.sc-plan-hint { color: #64748b; flex: 1; min-width: 200px; }
+
+.sc-seat.absent { background: #f1f5f9; border-color: #cbd5e1 !important; border-style: dashed; opacity: .75; cursor: default; }
+.sc-seat.absent .sc-seat-first, .sc-seat.absent .sc-seat-last { text-decoration: line-through; color: #94a3b8; }
+.sc-seat.absent .sc-seat-voice { background: #cbd5e1 !important; }
+.sc-seat-absent {
+    position: absolute; top: -8px; right: -8px; width: 20px; height: 20px;
+    background: #64748b; color: #fff; border: 2px solid #fff; border-radius: 50%;
+    font-size: 11px; line-height: 1; cursor: pointer; display: none;
+    align-items: center; justify-content: center; z-index: 10; padding: 0;
+}
+.sc-seat:hover .sc-seat-absent, .sc-seat.absent .sc-seat-absent { display: flex; }
+.sc-seat:not(.absent) .sc-seat-absent:hover { background: #dc2626; }
+.sc-seat.absent .sc-seat-absent { background: #16a34a; }
+
+.sc-absent-group { margin-top: 10px; border-top: 1px dashed #cbd5e1; padding-top: 8px; }
+.sc-absent-group .sc-voice-group-name { color: #64748b; }
+.sc-absent-item { cursor: grab; }
+.sc-absent-item span:nth-child(2) { text-decoration: line-through; color: #94a3b8; }
+.sc-absent-restore { margin-left: auto; border: 1px solid #cbd5e1; background: #fff; border-radius: 6px; cursor: pointer; font-size: 0.85rem; padding: 0 6px; color: #16a34a; }
+.sc-absent-restore:hover { border-color: #16a34a; }
+.sc-absent-none { font-size: 0.8rem; color: #94a3b8; padding: 4px 8px; }
+
+.sc-plan-dialog { position: fixed; inset: 0; z-index: 2000; background: rgba(15, 23, 42, .45); display: flex; align-items: center; justify-content: center; padding: 16px; }
+.sc-plan-dialog-box { background: #fff; border-radius: 14px; padding: 20px 22px; width: min(460px, 100%); box-shadow: 0 20px 50px rgba(0,0,0,.25); }
+.sc-plan-dialog-box h3 { margin: 0 0 6px; font-size: 1.1rem; }
+.sc-plan-dialog-box p { margin: 0 0 14px; color: #64748b; font-size: 0.85rem; }
+.sc-plan-dialog-box label { display: block; font-size: 0.8rem; font-weight: 600; color: #334155; margin-bottom: 12px; }
+.sc-plan-dialog-box select { display: block; width: 100%; margin-top: 4px; padding: 8px 10px; border: 2px solid #e2e8f0; border-radius: 8px; font-size: 0.9rem; background: #fff; }
+.sc-plan-dialog-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 6px; }
+
+/* Substitutes im Wochenplan (ServiceMusicians des Termins) */
+.sc-guest-group { margin-bottom: 10px; border-bottom: 1px dashed #cbd5e1; padding-bottom: 8px; }
+.sc-guest-group .sc-voice-group-name { color: #0f766e; }
+.sc-guest-remove { margin-left: auto; border: 0; background: none; color: #94a3b8; cursor: pointer; font-size: 1rem; padding: 0 4px; }
+.sc-guest-remove:hover { color: #dc2626; }
+.sc-guest-add { position: relative; padding: 6px 8px 2px; }
+.sc-guest-add input { width: 100%; padding: 6px 8px; border: 1px dashed #94a3b8; border-radius: 8px; font-size: 0.8rem; background: #fff; }
+.sc-guest-add input:focus { border-style: solid; border-color: var(--brand-gold); outline: none; }
+.sc-guest-group .sc-voice-group-members { overflow: visible; max-height: none; }
+.sc-guest-results { margin-top: 4px; background: #fff; border: 1px solid #e2e8f0; border-radius: 8px; box-shadow: 0 8px 20px rgba(0,0,0,.12); max-height: 260px; overflow-y: auto; }
+.sc-guest-hit { display: flex; flex-direction: column; align-items: flex-start; width: 100%; text-align: left; border: 0; background: none; padding: 6px 10px; cursor: pointer; font-size: 0.8rem; }
+.sc-guest-hit:hover { background: #f1f5f9; }
+.sc-guest-hit small { color: #64748b; font-size: 0.7rem; }
+.sc-guest-none { padding: 8px 10px; font-size: 0.8rem; color: #94a3b8; }
+.sc-seat.guest { background: #f0fdfa; }
+.sc-seat-sub { position: absolute; top: 1px; left: 3px; font-size: 0.5rem; font-weight: 800; letter-spacing: .05em; color: #0f766e; }
+
+/* Archiv vergangener Pläne (15.10.2026) */
+.sc-plan-bar-archived { background: #f1f5f9; border-color: #cbd5e1; }
+.sc-plan-archived-tag { display: inline-block; margin-left: 6px; padding: 1px 8px; border-radius: 999px; background: #64748b; color: #fff; font-size: 0.7rem; font-weight: 600; vertical-align: middle; }
+.sc-archive-list { list-style: none; margin: 0 0 8px; padding: 0; max-height: 50vh; overflow-y: auto; }
+.sc-archive-item { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; width: 100%; padding: 9px 10px; border: 0; border-bottom: 1px solid #e2e8f0; background: none; text-align: left; cursor: pointer; font: inherit; border-radius: 6px; }
+.sc-archive-item:hover, .sc-archive-item:focus-visible { background: #f8fafc; }
+.sc-archive-name { font-weight: 600; color: #1e293b; font-size: 0.9rem; }
+.sc-archive-meta { color: #64748b; font-size: 0.8rem; white-space: nowrap; }
+
+/* Instrumentalisten im Wochenplan (19.12.2026) */
+.sc-instr-group { margin-top: 10px; border-top: 1px dashed #cbd5e1; padding-top: 8px; }
+.sc-instr-group .sc-voice-group-name { color: #475569; }
+.sc-instr-group .sc-voice-group-members { overflow: visible; max-height: none; }
+.sc-seat.instr { background: #f1f5f9; }
+.sc-seat-instr { color: #475569; }

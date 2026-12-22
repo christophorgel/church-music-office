@@ -1,0 +1,1636 @@
+/**
+ * /src/core/ModalLayoutRenderer.css
+ * Styles for dynamically rendered modals
+ * Matches existing ServiceModal/WeddingModal dark theme
+ */
+
+
+.dynamic-layout-dialog {
+    border: none;
+    padding: 0;
+    background: var(--page-bg, #F2F2F7);
+    color: var(--color-text, #1E293B);
+    /* Rechner: zentriertes Fenster-Modal über der Content-Fläche (Sidebar ausgeklammert).
+       Zentriert via left/right + margin:auto OHNE transform, damit Datums-Popups im
+       Modal nicht abgeschnitten werden. Vollbild nur auf Touch (siehe @media unten). */
+    position: fixed;
+    top: 4vh;
+    left: var(--sidebar-w, 0px);
+    right: 0;
+    margin-inline: auto;
+    transform: none;
+    width: min(1100px, calc(100vw - var(--sidebar-w, 0px) - 48px));
+    height: auto;
+    max-width: none;
+    max-height: 92vh;
+    border-radius: var(--radius-card, 12px);
+    box-shadow: var(--shadow-xl, 0 24px 60px rgba(0,0,0,.18));
+    overflow: hidden;
+    display: none;
+    flex-direction: column;
+}
+
+/* Schmale Viewports: Modal füllt die Content-Fläche fast ganz (kein Vollbild). */
+@media (max-width: 640px) {
+    .dynamic-layout-dialog {
+        top: 2vh;
+        width: calc(100vw - var(--sidebar-w, 0px) - 16px);
+        max-height: 96vh;
+    }
+}
+
+.dynamic-layout-dialog.modal-active {
+    display: flex !important;
+    animation: dynamicModalFadeIn 0.2s ease-out forwards;
+}
+
+@keyframes dynamicModalFadeIn {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+}
+
+.dynamic-layout-dialog::backdrop {
+    background: rgba(0, 0, 0, 0.4);
+    backdrop-filter: blur(2px);
+}
+
+/* ============================================================
+   HEADER
+   ============================================================ */
+
+.dynamic-layout-dialog .modal-hd {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-shrink: 0;
+    flex-wrap: nowrap;
+    padding: 6px 24px;
+    background: #ffffff;
+    border-bottom: 1px solid rgba(0,0,0,0.10);
+    gap: 8px;
+}
+
+/* EINE Kopfzeile: Datum • Uhrzeit • Warm-Up • Chöre. Die Action-Buttons bleiben rechts und
+   brechen nicht um; wird es eng, schrumpft zuerst das Chor-Dropdown, dann die Warm-Up-Felder. */
+.dynamic-layout-dialog .header-info {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    flex: 1 1 auto;
+    min-width: 0;
+    white-space: nowrap;
+}
+
+.dynamic-layout-dialog .header-date {
+    font-weight: 600;
+    color: #1e293b;
+    white-space: nowrap;
+}
+
+.dynamic-layout-dialog .header-time {
+    color: #64748b;
+    white-space: nowrap;
+}
+
+.dynamic-layout-dialog .header-separator {
+    color: #475569;
+    flex-shrink: 0;
+}
+
+.dynamic-layout-dialog .header-actions-right {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    flex-wrap: nowrap;        /* eine Kopfzeile: Buttons bleiben rechts statt umzubrechen */
+    flex-shrink: 0;
+    justify-content: flex-end;
+    min-width: 0;
+}
+
+.dynamic-layout-dialog .behavior-btn {
+    font-size: 12px;
+    padding: 6px 12px;
+}
+
+.dynamic-layout-dialog .close-btn {
+    background: rgba(0,0,0,0.06);
+    border: none;
+    color: #64748b;
+    font-size: 20px;
+    cursor: pointer;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    line-height: 1;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+}
+
+.dynamic-layout-dialog .close-btn:hover {
+    color: #dc2626;
+    background: rgba(239, 68, 68, 0.12);
+}
+
+/* ============================================================
+   BODY
+   ============================================================ */
+
+.dynamic-layout-dialog .modal-bd {
+    padding: 20px 24px;
+    overflow-y: auto;
+    flex: 0 1 auto;
+    min-height: 0;
+    background: #ffffff;
+}
+
+/* ============================================================
+   SECTIONS
+   ============================================================ */
+
+.dynamic-layout-dialog .music-section {
+    margin-bottom: 16px;
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    padding: 14px 16px;
+}
+
+.dynamic-layout-dialog .music-section:last-child {
+    margin-bottom: 0;
+}
+
+.dynamic-layout-dialog .section-title {
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: #6b7280;
+    margin-bottom: 10px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.dynamic-layout-dialog .section-title.collapsible-title {
+    cursor: pointer;
+    user-select: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.dynamic-layout-dialog .collapse-icon {
+    font-size: 10px;
+    transition: transform 0.2s;
+}
+
+.dynamic-layout-dialog .music-section.collapsed .collapse-icon {
+    transform: rotate(-90deg);
+}
+
+.dynamic-layout-dialog .music-section.collapsed .music-grid {
+    display: none;
+}
+
+/* ============================================================
+   GRID
+   ============================================================ */
+
+.dynamic-layout-dialog .music-grid {
+    display: grid;
+    gap: 16px;
+}
+
+.dynamic-layout-dialog .music-grid.cols-1 {
+    grid-template-columns: 1fr;
+}
+
+.dynamic-layout-dialog .music-grid.cols-2 {
+    grid-template-columns: 1fr 1fr;
+}
+
+.dynamic-layout-dialog .music-grid.cols-3 {
+    grid-template-columns: 1fr 1fr 1fr;
+}
+
+/* Proben-Fenster (layouts/choir.json, 28.11.2026): Piece 1–6 | Zeit | Piece 7–9 | Zeit —
+   waechst in die Breite statt nach unten. */
+.dynamic-layout-dialog .music-grid.cols-4 {
+    grid-template-columns: 2fr 1fr 2fr 1fr;
+}
+
+.dynamic-layout-dialog:has(.music-grid.cols-4) {
+    width: min(1500px, calc(100vw - var(--sidebar-w, 0px) - 48px));
+}
+
+@media (max-width: 768px) {
+    .dynamic-layout-dialog .music-grid.cols-2,
+    .dynamic-layout-dialog .music-grid.cols-3,
+    .dynamic-layout-dialog .music-grid.cols-4 {
+        grid-template-columns: 1fr;
+    }
+}
+
+.dynamic-layout-dialog .music-column {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+/* Feld mit ownRow:true — eigene Zeile über den Spalten, Abstand wie zwischen zwei Feldern */
+.dynamic-layout-dialog .music-grid-ownrow { margin-bottom: 10px; }
+.dynamic-layout-dialog .music-section.collapsed .music-grid-ownrow { display: none; }
+
+/* Row-flow: Felder als direkte Grid-Kinder, zeilenweise links→rechts (Service-Ablauf).
+   Jede Grid-Zeile ist so hoch wie ihr höchstes Feld → linke/rechte Spalte bleiben pro
+   Zeile auf gleicher Höhe. */
+.dynamic-layout-dialog .music-grid-flow {
+    grid-auto-flow: row;
+    align-items: start;
+    column-gap: 16px;
+    row-gap: 10px;
+}
+
+/* ============================================================
+   FIELDS
+   ============================================================ */
+
+.dynamic-layout-dialog .form-field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.dynamic-layout-dialog .field-label {
+    font-size: 11px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: #6b7280;
+}
+
+.dynamic-layout-dialog .form-control {
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    color: #1e293b;
+    padding: 8px 12px;
+    font-size: 13px;
+    width: 100%;
+    transition: border-color 0.2s;
+    box-sizing: border-box;
+}
+
+.dynamic-layout-dialog .form-control:focus {
+    outline: none;
+    border-color: var(--brand-gold);
+    box-shadow: 0 0 0 3px rgb(var(--brand-rgb) / 0.15);
+}
+
+.dynamic-layout-dialog .form-control::placeholder {
+    color: #4b5563;
+}
+
+.dynamic-layout-dialog .form-control:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+}
+
+.dynamic-layout-dialog select.form-control {
+    appearance: none;
+    padding-right: 32px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%2394a3b8' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 10px center;
+}
+
+.dynamic-layout-dialog textarea.form-control {
+    min-height: 50px;
+    resize: vertical;
+}
+
+/* Field with Preview Button */
+.dynamic-layout-dialog .field-with-preview {
+    display: flex;
+    gap: 8px;
+    align-items: stretch;
+}
+
+.dynamic-layout-dialog .field-with-preview .form-control,
+.dynamic-layout-dialog .field-with-preview .searchable-select-wrapper {
+    flex: 1;
+    min-width: 0;
+}
+
+.dynamic-layout-dialog .preview-btn {
+    background: transparent;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    cursor: pointer;
+    width: 40px;
+    min-width: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+    font-size: 20px;
+    flex-shrink: 0;
+    padding: 0;
+}
+
+.dynamic-layout-dialog .preview-btn:hover {
+    background: rgb(var(--brand-rgb) / 0.1);
+    border-color: var(--brand-gold);
+    transform: scale(1.05);
+}
+
+/* Behavior Button (inline in section) */
+.dynamic-layout-dialog .behavior-button-field {
+    display: flex;
+    align-items: center;
+}
+
+.dynamic-layout-dialog .behavior-button-field .btn {
+    width: 100%;
+}
+
+/* SearchableSelect override */
+.dynamic-layout-dialog .searchable-select-input {
+    padding: 8px 12px !important;
+    padding-right: 60px !important;
+    font-size: 13px !important;
+}
+
+.dynamic-layout-dialog .searchable-select-wrapper {
+    width: 100%;
+}
+
+/* Checkbox Field */
+.dynamic-layout-dialog .checkbox-field {
+    flex-direction: row;
+    align-items: center;
+}
+
+.dynamic-layout-dialog .checkbox-label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    color: #1e293b;
+    cursor: pointer;
+}
+
+.dynamic-layout-dialog .checkbox-label input[type="checkbox"] {
+    width: 16px;
+    height: 16px;
+    accent-color: var(--brand-gold);
+}
+
+/* Heading & Divider */
+.dynamic-layout-dialog .field-heading {
+    font-size: 14px;
+    font-weight: 600;
+    color: #475569;
+    margin: 8px 0 4px 0;
+}
+
+.dynamic-layout-dialog .field-divider {
+    border: none;
+    border-top: 1px solid rgba(0,0,0,0.10);
+    margin: 12px 0;
+}
+
+/* Überschrift mittig auf dem grauen Strich: ——— SECTION LEADER REHEARSAL ———
+   (leeres Label = nur der Strich, gleiche Höhe → die Zeitspalte bleibt bündig) */
+.dynamic-layout-dialog .field-divider {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 8px 0 2px;
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: #6b7280;
+    line-height: 16px;
+    white-space: nowrap;
+}
+
+.dynamic-layout-dialog .field-divider::before,
+.dynamic-layout-dialog .field-divider::after {
+    content: "";
+    flex: 1 1 0;
+    border-top: 2px solid #cbd5e1;
+}
+
+/* Ohne Label (Zeitspalte): gleiche Zeilenhöhe, Strich ohne Lücke — und über den Spaltenabstand
+   (16px Grid-Gap) nach links verlängert, damit er vom Label-Strich durchgehend weiterläuft. */
+.dynamic-layout-dialog .field-divider.no-label {
+    gap: 0;
+    margin-left: -16px;
+}
+
+.dynamic-layout-dialog .field-divider.no-label span {
+    width: 0;
+    overflow: hidden;
+    visibility: hidden;
+}
+
+.dynamic-layout-dialog .section-title.has-action {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.dynamic-layout-dialog .section-title .move-pieces-up-btn {
+    text-transform: none;
+    letter-spacing: 0;
+    font-size: 12px;
+    padding: 3px 10px;
+    min-height: 0;
+}
+
+.dynamic-layout-dialog .field-spacer {
+    flex-shrink: 0;
+}
+
+/* Time Pair */
+.dynamic-layout-dialog .time-pair-inputs {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.dynamic-layout-dialog .time-pair-inputs .time-input {
+    width: 100px;
+    text-align: center;
+}
+
+.dynamic-layout-dialog .time-separator {
+    color: #6b7280;
+    font-size: 14px;
+}
+
+.dynamic-layout-dialog .form-control.error {
+    border-color: #ef4444 !important;
+    background: rgba(239, 68, 68, 0.1) !important;
+}
+
+.dynamic-layout-dialog .form-control.warning,
+.dynamic-layout-dialog .searchable-select-input.warning {
+    border-color: #eab308 !important;
+    background: rgba(234, 179, 8, 0.08) !important;
+}
+
+.dynamic-layout-dialog .music-field-row {
+    position: relative;
+}
+
+.dynamic-layout-dialog .placeholder-field {
+    min-height: 53px;
+    visibility: hidden;
+}
+
+/* Feld mit Hinweiszeile darunter (z. B. „No melody linked & no psalm text"): Platz schaffen, damit der Hinweis
+   nicht über der Beschriftung des nächsten Feldes liegt (13.12.2026) */
+.dynamic-layout-dialog .music-field-row:has(> .field-warning-hint) {
+    margin-bottom: 12px;
+}
+.dynamic-layout-dialog .field-warning-hint {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    transform: translateY(100%);
+    font-size: 10px;
+    line-height: 1;
+    color: #eab308;
+    padding-top: 2px;
+    z-index: 1;
+    white-space: nowrap;
+}
+
+.dynamic-layout-dialog .edit-verses-btn {
+    background: rgba(234, 179, 8, 0.15);
+    border: 1px solid rgba(234, 179, 8, 0.3);
+    border-radius: 8px;
+    cursor: pointer;
+    width: 40px;
+    min-width: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    padding: 0;
+    flex-shrink: 0;
+    transition: all 0.2s;
+}
+
+.dynamic-layout-dialog .edit-verses-btn:hover {
+    background: rgba(234, 179, 8, 0.3);
+    border-color: #eab308;
+    transform: scale(1.05);
+}
+
+/* ============================================================
+   MAIN CONTENT GRID (Readings Sidebar)
+   ============================================================ */
+
+.dynamic-layout-dialog .main-content-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 20px;
+    min-height: 0;
+}
+
+.dynamic-layout-dialog .main-content-grid.cols-2 {
+    grid-template-columns: 2.5fr 1.25fr 1.8fr;
+}
+
+/* Mess-Modal (Music + Readings + Chorvorschlaege): ueber das GANZE Browserfenster, so breit
+   wie moeglich (bis 2400px) — Music/Readings behalten ihre Breite, der Rest geht an die
+   Chorvorschlaege. */
+.dynamic-layout-dialog:has(.main-content-grid.cols-2) {
+    left: 0;
+    right: 0;
+    margin-inline: auto;
+    width: min(2400px, calc(100vw - 24px));
+    max-width: calc(100vw - 24px);
+}
+
+/* Passt das (breite) Modal nicht komplett neben die Sidebar auf den Bildschirm,
+   wird per JS `.fit-window` gesetzt: Sidebar-Versatz ignorieren und über das
+   GANZE Browserfenster zentrieren, damit alles sichtbar ist.
+   Höhere Spezifität als die :has()-Breitenregel oben, damit sie gewinnt. */
+.dynamic-layout-dialog.fit-window,
+.dynamic-layout-dialog.fit-window:has(.main-content-grid.cols-2) {
+    left: 0;
+    right: 0;
+    margin-inline: auto;
+    width: min(2400px, calc(100vw - 24px));
+    max-width: calc(100vw - 24px);
+}
+
+/* Leiste „Services" (Weihnachten: Konzert + Messen, 13.11.2026): feste Größe wie das breite Mess-Fenster, damit
+   beim Umschalten nur der Inhalt wechselt und das Fenster nicht springt. */
+.dynamic-layout-dialog.lk-fixed,
+.dynamic-layout-dialog.lk-fixed:has(.main-content-grid.cols-2) {
+    left: 0;
+    right: 0;
+    margin-inline: auto;
+    width: min(2400px, calc(100vw - 24px));
+    max-width: calc(100vw - 24px);
+    height: 92vh;
+}
+.dynamic-layout-dialog.lk-fixed .modal-bd { flex: 1 1 auto; }
+/* Beim Umschalten: Inhalt erst zeigen, wenn er befüllt ist (sonst blitzt das leere, ungestylte Fenster auf) */
+.dynamic-layout-dialog.lk-loading .wk-main,
+.dynamic-layout-dialog.lk-loading .modal-hd > *,
+.dynamic-layout-dialog.lk-loading .modal-ft > * { visibility: hidden; }
+.dynamic-layout-dialog.lk-loading .modal-bd { position: relative; }
+.dynamic-layout-dialog.lk-loading .modal-bd::after { content: 'Loading…'; position: absolute; top: 35%; left: 50%;
+    transform: translateX(-50%); color: #64748b; font-size: 15px; }
+
+@media (max-width: 768px) {
+    .dynamic-layout-dialog .main-content-grid,
+    .dynamic-layout-dialog .main-content-grid.cols-2 {
+        grid-template-columns: 1fr;
+    }
+}
+
+.dynamic-layout-dialog .choir-sugg-sidebar {
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    padding: 14px 16px;
+    align-self: start;
+}
+
+.dynamic-layout-dialog .main-content-music {
+    min-width: 0;
+    align-self: start;
+}
+
+/* Abschnitte unter Music Selection + Readings über die ganze Breite (sec_readings.sidebarBesideFirst) */
+.dynamic-layout-dialog .main-content-below {
+    margin-top: 16px;
+}
+
+/* Music Selection „einhaken": scrollt mit, bis ihre Unterkante den sichtbaren Body-Boden
+   erreicht, dann bleibt sie stehen; nur die (höhere) Sidebar-Spalte scrollt weiter.
+   CSS-sticky kann das auf einer oben-ausgerichteten Grid-Spalte NICHT (bottom:0 rollt raus,
+   top:0 macht die Unterkante unerreichbar) → per JS via relative top-Offset gelöst
+   (pinMainContentMusic in ModalBehaviors.js; relative statt transform, damit die
+   position:fixed-Dropdowns korrekt bleiben). */
+.dynamic-layout-dialog .main-content-grid .main-content-music {
+    position: relative;
+}
+
+.dynamic-layout-dialog .readings-sidebar {
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    padding: 14px 16px;
+    align-self: stretch;        /* auf Höhe der Hauptspalte (endet bündig mit Notizen) */
+    display: flex;
+    flex-direction: column;
+}
+
+/* Ist die (oft sehr hohe) Chorvorschläge-Sidebar offen, soll der Readings-Block
+   NICHT auf deren Höhe mitwachsen/mitrollen → nur auf Inhaltshöhe + oben gepinnt. */
+.dynamic-layout-dialog:has(.main-content-grid.cols-2) .readings-sidebar {
+    align-self: start;
+    position: sticky;
+    top: 0;
+}
+
+.dynamic-layout-dialog .readings-column {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    flex: 1;
+    min-height: 0;
+}
+
+.dynamic-layout-dialog .readings-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+.dynamic-layout-dialog .readings-grid .form-field {
+    min-width: 0;
+}
+
+/* AI Overview wächst und füllt die Restspalte → Sidebar endet bündig mit Notizen */
+.dynamic-layout-dialog .readings-ai-summary {
+    flex: 1 1 auto;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+}
+
+/* 🧠 Klickbares Gehirn-Icon — generiert die AI-Besprechung (v.a. wenn leer). */
+.dynamic-layout-dialog .ai-overview-brain {
+    background: none;
+    border: none;
+    padding: 0 2px 0 0;
+    margin: 0;
+    font-size: 14px;
+    line-height: 1;
+    cursor: pointer;
+    border-radius: 4px;
+    transition: transform 0.15s, filter 0.15s;
+    filter: grayscale(0.35);
+}
+.dynamic-layout-dialog .ai-overview-brain:hover {
+    transform: scale(1.18);
+    filter: grayscale(0);
+}
+.dynamic-layout-dialog .ai-overview-brain.loading {
+    cursor: default;
+    pointer-events: none;
+    animation: aiBrainPulse 0.9s ease-in-out infinite;
+}
+@keyframes aiBrainPulse {
+    0%, 100% { opacity: 0.4; transform: scale(0.92); }
+    50%      { opacity: 1;   transform: scale(1.12); }
+}
+.dynamic-layout-dialog .readings-ai-summary textarea.reading-field {
+    flex: 1;
+    min-height: 120px;
+    resize: vertical;
+    line-height: 1.4;
+}
+
+.dynamic-layout-dialog .reading-field {
+    font-size: 12px !important;
+}
+
+/* What cannot be edited here (the AI overview, everything in a view-only dialog) is grayed */
+.dynamic-layout-dialog .reading-field[readonly],
+.dynamic-layout-dialog .reading-field:disabled {
+    color: #64748b !important;
+    background: rgba(0,0,0,0.04) !important;
+}
+
+/* A reading (or Gospel verse) the service has differently than the liturgical calendar */
+.dynamic-layout-dialog .reading-field.reading-changed {
+    border-color: var(--brand-gold) !important;
+    box-shadow: inset 3px 0 0 var(--brand-gold);
+}
+
+.dynamic-layout-dialog .readings-changed-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 12px;
+    color: #64748b;
+}
+.dynamic-layout-dialog .readings-changed-row[hidden] {
+    display: none;
+}
+.dynamic-layout-dialog .readings-reset-btn {
+    background: none;
+    border: none;
+    padding: 0;
+    font-size: 12px;
+    color: var(--brand-gold);
+    text-decoration: underline;
+    cursor: pointer;
+}
+
+.dynamic-layout-dialog .readings-action-row {
+    margin-top: 4px;
+}
+
+/* ============================================================
+   SERVICE OPTIONS BAR (Choir Multiselect)
+   ============================================================ */
+
+.dynamic-layout-dialog .service-options-bar {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 8px 24px;
+    background: #ffffff;
+    border-bottom: 1px solid rgba(0,0,0,0.10);
+    flex-shrink: 0;
+}
+
+.dynamic-layout-dialog .choir-ms-inline {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    white-space: nowrap;
+    flex-shrink: 1;
+    min-width: 0;
+}
+
+.dynamic-layout-dialog .choir-ms-label {
+    font-size: 12px;
+    font-weight: 500;
+    color: #6b7280;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    white-space: nowrap;
+}
+
+.dynamic-layout-dialog .choir-ms-wrapper {
+    position: relative;
+    width: 200px;
+    flex: 0 1 200px;
+    min-width: 120px;
+}
+
+.dynamic-layout-dialog .choir-ms-trigger {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 6px 12px;
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    cursor: pointer;
+    min-height: 34px;
+    transition: border-color 0.2s;
+    font-size: 13px;
+    color: #1e293b;
+}
+
+.dynamic-layout-dialog .choir-ms-trigger:hover {
+    border-color: var(--brand-gold);
+}
+
+.dynamic-layout-dialog .choir-ms-text {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.dynamic-layout-dialog .choir-ms-arrow {
+    color: #64748b;
+    font-size: 10px;
+    flex-shrink: 0;
+}
+
+.dynamic-layout-dialog .choir-ms-dropdown {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    margin-top: 4px;
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    max-height: 70vh;        /* komplett ausklappen, kaum Scrollen nötig */
+    overflow-y: auto;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
+    z-index: 100;
+}
+
+.dynamic-layout-dialog .choir-ms-dropdown.open {
+    display: block;
+}
+
+.dynamic-layout-dialog .choir-ms-item {
+    display: flex;
+    gap: 8px;
+    padding: 8px 12px;
+    align-items: center;
+    cursor: pointer;
+    font-size: 13px;
+    color: #1e293b;
+    transition: background 0.15s;
+}
+
+.dynamic-layout-dialog .choir-ms-item:hover {
+    background: rgb(var(--brand-rgb) / 0.1);
+}
+
+.dynamic-layout-dialog .choir-ms-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+/* Warm-Up input (inline with choir multiselect) */
+.dynamic-layout-dialog .choir-warmup-input {
+    width: 100px !important;
+    min-width: 100px;
+    flex-shrink: 0;
+    padding: 6px 8px !important;
+    font-size: 13px !important;
+}
+
+/* Per-choir Warm-Up fields (one label + input per selected choir) */
+.dynamic-layout-dialog .choir-warmup-container {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex-shrink: 0;
+}
+
+.dynamic-layout-dialog .choir-warmup-container.is-hidden {
+    display: none;
+}
+
+.dynamic-layout-dialog .choir-warmup-field {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    white-space: nowrap;
+}
+
+.dynamic-layout-dialog .choir-warmup-field.is-hidden {
+    display: none;
+}
+
+.dynamic-layout-dialog .choir-warmup-label-inline {
+    font-size: 12px;
+    font-weight: 600;
+    color: #6b7280;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    white-space: nowrap;
+}
+
+.dynamic-layout-dialog .choir-warmup-per-choir {
+    width: 120px !important;
+    min-width: 90px;
+    flex-shrink: 1;
+    padding: 6px 8px !important;
+    font-size: 13px !important;
+}
+
+/* Hinweis: Die Alleluia-Refrain-Combobox wird mit dem Archiv-Prefix (z. B. `adm-`)
+   gerendert und in injectArchiveCSS() gestylt — NICHT hier. */
+
+/* Notes Section — kompakt */
+.dynamic-layout-dialog .notes-field {
+    min-height: 20px;
+    height: 20px;
+}
+
+.dynamic-layout-dialog .occasion-note-hint {
+    margin-top: 4px;
+    font-size: 11px;
+    color: var(--brand-gold);
+    font-style: italic;
+}
+
+/* ============================================================
+   FOOTER
+   ============================================================ */
+
+.dynamic-layout-dialog .modal-ft {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 7px 24px;
+    background: #ffffff;
+    flex-shrink: 0;
+    border-top: 1px solid rgba(0,0,0,0.10);
+}
+
+.dynamic-layout-dialog .footer-actions-left,
+.dynamic-layout-dialog .footer-actions-right {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+
+/* Cancel/Save nie aus dem Fenster schieben: links darf schrumpfen (die „Last changed"-Zeile kürzt sich mit …),
+   rechts nie (25.10.2026) */
+.dynamic-layout-dialog .footer-actions-left { flex: 1 1 auto; min-width: 0; }
+.dynamic-layout-dialog .footer-actions-left > .btn { flex-shrink: 0; }
+.dynamic-layout-dialog .footer-actions-right { flex-shrink: 0; margin-left: 12px; }
+
+/* Footer-Buttons kompakter, damit sie zum flachen Footer passen */
+.dynamic-layout-dialog .modal-ft .btn {
+    padding: 6px 14px;
+    font-size: 13px;
+    border-radius: 7px;
+}
+
+.dynamic-layout-dialog .btn {
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    border: none;
+    transition: all 0.2s;
+}
+
+.dynamic-layout-dialog .btn.primary {
+    background: var(--brand-gold);
+    color: white;
+}
+
+.dynamic-layout-dialog .btn.primary:hover {
+    background: var(--brand-mid);
+    box-shadow: 0 0 20px rgb(var(--brand-rgb) / 0.3);
+}
+
+.dynamic-layout-dialog .btn.ghost {
+    background: transparent;
+    color: #64748b;
+    border: 1px solid #4b5563;
+}
+
+.dynamic-layout-dialog .btn.ghost:hover {
+    background: rgba(0,0,0,0.10);
+    color: #e5e7eb;
+    border-color: #e5e7eb;
+}
+
+.dynamic-layout-dialog .btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+
+@media (max-width: 600px) {
+    .dynamic-layout-dialog {
+        width: 98%;
+        max-width: none;
+        border-radius: 8px;
+    }
+
+    .dynamic-layout-dialog .modal-hd {
+        padding: 12px 16px;
+        flex-wrap: wrap;      /* Handy: dort darf die Kopfzeile umbrechen */
+    }
+
+    .dynamic-layout-dialog .modal-bd {
+        padding: 16px;
+    }
+
+    .dynamic-layout-dialog .modal-ft {
+        flex-direction: column;
+        gap: 8px;
+        padding: 12px 16px;
+    }
+
+    .dynamic-layout-dialog .footer-actions-left,
+    .dynamic-layout-dialog .footer-actions-right {
+        width: 100%;
+        justify-content: center;
+    }
+}
+
+/* ══ „Anhänge"-Modal (eigenes Modal über dem Dienst-Modal) ══ */
+.occ-files-modal {
+    position: fixed; inset: 0; display: none; align-items: center; justify-content: center; padding: 20px;
+}
+.occ-files-modal.modal-active { display: flex; }
+.occ-files-modal .occ-modal-box {
+    width: 460px; max-width: 100%; max-height: 80vh; display: flex; flex-direction: column;
+    background: #fff; border-radius: 14px; overflow: hidden; box-shadow: 0 24px 60px rgba(0,0,0,.4);
+}
+.occ-files-modal .occ-modal-hd {
+    display: flex; align-items: center; justify-content: space-between; flex-shrink: 0;
+    padding: 16px 20px; border-bottom: 1px solid #ececf2; font-size: 16px; font-weight: 700; color: #1f2233;
+}
+.occ-files-modal .occ-modal-x { background: none; border: none; font-size: 24px; line-height: 1; cursor: pointer; color: #9ca3af; padding: 0 2px; }
+.occ-files-modal .occ-modal-x:hover { color: #111827; }
+.occ-files-modal .occ-modal-bd { padding: 18px 20px; overflow-y: auto; }
+
+.occ-files-modal .occasion-files { display: flex; flex-direction: column; gap: 12px; }
+.occ-files-modal .occasion-files.occf-busy { opacity: .5; pointer-events: none; }
+.occ-files-modal .occf-hint { font-size: 12px; color: #8b8fa3; }
+.occ-files-modal .occf-empty { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 22px 8px; font-size: 13px; color: #9aa0b4; text-align: center; }
+.occ-files-modal .occf-empty-ic { font-size: 30px; opacity: .65; }
+.occ-files-modal .occf-list { display: flex; flex-direction: column; gap: 7px; }
+.occ-files-modal .occf-item {
+    display: flex; align-items: center; gap: 10px; padding: 10px 12px;
+    background: #f7f7fb; border: 1px solid #ececf2; border-radius: 9px;
+}
+.occ-files-modal .occf-item:hover { border-color: var(--brand-line); background: var(--brand-softer); }
+.occ-files-modal .occf-ic { font-size: 16px; flex-shrink: 0; }
+.occ-files-modal .occf-name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: #1f2233; text-decoration: none; font-size: 13.5px; font-weight: 500; }
+.occ-files-modal .occf-name:hover { color: var(--brand-dark); text-decoration: underline; }
+.occ-files-modal .occf-size { font-size: 11px; color: #aab; white-space: nowrap; }
+.occ-files-modal .occf-del { background: none; border: none; color: #c3c6d4; cursor: pointer; font-size: 14px; line-height: 1; padding: 4px 6px; border-radius: 6px; flex-shrink: 0; }
+.occ-files-modal .occf-del:hover { color: #fff; background: #dc2626; }
+
+.occ-files-modal .occf-drop {
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 7px;
+    padding: 22px 14px; margin-top: 2px; cursor: pointer; text-align: center;
+    border: 2px dashed #d7d9e3; border-radius: 11px; color: #8b8fa3; font-size: 12.5px; transition: all .15s ease;
+}
+.occ-files-modal .occf-drop:hover, .occ-files-modal .occf-drop:focus-visible { border-color: var(--brand-gold); color: var(--brand-dark); background: rgb(var(--brand-rgb) / .05); outline: none; }
+.occ-files-modal .occf-drop.drag { border-color: var(--brand-gold); background: rgb(var(--brand-rgb) / .12); color: var(--brand-dark); }
+.occ-files-modal .occf-drop-ic { font-size: 24px; line-height: 1; color: var(--brand-gold); }
+.occ-files-modal .occf-drop-txt { line-height: 1.45; }
+
+/* Repertoire-Rotation: Tooltip-Styles werden in ModalLayoutRenderer.js injiziert
+   (ensureRotationHintStyle) — hier bewusst nichts, um Cache-Drift zu vermeiden. */
+
+/* ── „Nicht zuständig" (NotResponsible): Music-Selection sperren + Banner ── */
+.dynamic-layout-dialog .nr-banner { display: none; }
+.dynamic-layout-dialog.nr-active .nr-banner {
+    display: flex; align-items: center; gap: 8px; margin: 0 0 14px;
+    padding: 10px 14px; border-radius: 8px; font-size: 14px;
+    background: rgba(239, 68, 68, 0.14); border: 1px solid rgba(239, 68, 68, 0.4); color: #fca5a5;
+}
+.dynamic-layout-dialog.nr-active .modal-bd > :not(.nr-banner) { opacity: .4; pointer-events: none; filter: grayscale(0.4); }
+.dynamic-layout-dialog .btn.nr-locked { opacity: .4; pointer-events: none; }
+.dynamic-layout-dialog .btn.ghost.active { background: var(--brand-gold); color: #fff; }
+
+/* ── Abgesagte Probe (NoRehearsal): Music-Selection komplett ausblenden ── */
+.dynamic-layout-dialog.cancelled-active [data-section-id="sec_music"] { display: none; }
+
+/* ── ✨ KI Hymn-Tune-Vorschläge (schwebendes Panel, ausgelöst über den AI-Toggle) ── */
+.ai-tunes-panel {
+    position: fixed;
+    top: 84px;
+    right: 32px;
+    width: 430px;
+    max-height: 74vh;
+    display: flex;
+    flex-direction: column;
+    background: #fff;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.25);
+    z-index: 2147483000;
+    overflow: hidden;
+}
+/* Resize-Griff unten rechts */
+.ai-tunes-resize {
+    position: absolute;
+    right: 0; bottom: 0;
+    width: 16px; height: 16px;
+    cursor: nwse-resize;
+    z-index: 5;
+    background:
+        linear-gradient(135deg, transparent 0 50%, #cbd5e1 50% 60%, transparent 60% 70%, #cbd5e1 70% 80%, transparent 80%);
+}
+.ai-tunes-resize:hover { background:
+        linear-gradient(135deg, transparent 0 50%, #94a3b8 50% 60%, transparent 60% 70%, #94a3b8 70% 80%, transparent 80%); }
+/* „Zuletzt genutzt"-Zeile je Vorschlag */
+.ai-tune-lastused { font-size: 0.72rem; color: #64748b; margin-top: 2px; }
+.ai-tune-lastused.ai-tune-never { color: #16a34a; }
+.ai-tune-lastused.ai-tune-sched { color: var(--brand-gold); }
+/* Melodie-Hinweis (anderes Werk, gleicher Tune) — Warnfarbe gegen Melodie-Wiederholung */
+.ai-tune-tuneused { font-size: 0.72rem; color: #d97706; margin-top: 1px; }
+.ai-tune-tuneused.ai-tune-sched { color: var(--brand-gold); }
+.ai-tunes-hd {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 14px;
+    font-weight: 700;
+    font-size: 0.9rem;
+    color: #fff;
+    background: linear-gradient(135deg, var(--brand-gold), var(--brand-gold));
+    cursor: move;            /* verschiebbar per Header */
+    user-select: none;
+    touch-action: none;      /* Pointer-Drag auf Touch nicht scrollen */
+}
+.ai-tunes-close {
+    background: none;
+    border: none;
+    color: #fff;
+    font-size: 1.3rem;
+    line-height: 1;
+    cursor: pointer;
+    opacity: 0.85;
+}
+.ai-tunes-close:hover { opacity: 1; }
+.ai-tunes-bd { padding: 8px 0; overflow-y: auto; flex: 1; min-height: 0; }
+
+/* Footer mit KI-Prüfung-Button */
+.ai-tunes-ft {
+    flex-shrink: 0;
+    padding: 8px 12px;
+    border-top: 1px solid var(--brand-soft);
+    background: var(--brand-softer);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+.ai-tunes-refresh-btn,
+.ai-tunes-organ-btn {
+    flex: 1;
+    padding: 7px 10px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--brand-dark);
+    background: #fff;
+    border: 1px solid var(--brand-mid3);
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background 0.12s, border-color 0.12s;
+}
+.ai-tunes-refresh-btn:hover:not(:disabled),
+.ai-tunes-organ-btn:hover:not(:disabled) { background: var(--brand-softer); border-color: var(--brand-mid); }
+.ai-tunes-refresh-btn:disabled,
+.ai-tunes-organ-btn:disabled { opacity: 0.6; cursor: default; }
+/* „Recently used" — Akkordeon dezent in Warnfarbe, damit man die Wiederholungs-Kandidaten erkennt */
+.ai-tunes-group[data-key="recent"] .ai-tunes-group-label { color: #d97706; }
+.ai-tunes-group[data-key="recent"] .ai-tunes-count { background: #fef3c7; color: #b45309; }
+
+.ai-tunes-loading, .ai-tunes-empty, .ai-tunes-error {
+    padding: 16px;
+    font-size: 0.85rem;
+    color: #64748b;
+    text-align: center;
+}
+.ai-tunes-error { color: #dc2626; }
+
+/* Gruppen-Überschriften (Archiv / AI Suggestions / Orgel / Recently used) */
+.ai-tunes-group + .ai-tunes-group { margin-top: 4px; }
+.ai-tunes-group-hd {
+    position: sticky;
+    top: 0;
+    padding: 7px 14px;
+    font-size: 0.68rem;
+    font-weight: 800;
+    letter-spacing: 0.6px;
+    text-transform: uppercase;
+    color: var(--brand-gold);
+    background: var(--brand-softer);
+    border-top: 1px solid var(--brand-soft);
+    border-bottom: 1px solid var(--brand-soft);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;     /* klickbar = ein-/ausklappen */
+}
+.ai-tunes-group-hd:hover { background: var(--brand-soft); }
+.ai-tunes-chev { font-size: 0.7rem; transition: transform 0.15s; }
+.ai-tunes-group.collapsed .ai-tunes-chev { transform: rotate(-90deg); }
+.ai-tunes-group.collapsed .ai-tunes-list { display: none; }
+.ai-tunes-group-label { flex: 1; }
+.ai-tunes-count {
+    font-size: 0.62rem;
+    color: var(--brand-gold);
+    background: var(--brand-soft);
+    border-radius: 9px;
+    padding: 1px 7px;
+}
+/* Header-Button: Alle ein-/ausklappen */
+.ai-tunes-collapse-all {
+    background: none;
+    border: none;
+    color: #fff;
+    font-size: 1rem;
+    line-height: 1;
+    cursor: pointer;
+    opacity: 0.85;
+    margin-left: auto;
+    margin-right: 4px;
+}
+.ai-tunes-collapse-all:hover { opacity: 1; }
+.ai-tunes-list { list-style: none; margin: 0; padding: 0; }
+.ai-tune-item {
+    padding: 9px 14px;
+    border-bottom: 1px solid #f1f5f9;
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+}
+/* [hidden] muss `display:flex` der Items schlagen (sonst greift die Filter-Ausblendung nicht) */
+.ai-tune-item[hidden],
+.ai-tunes-group[hidden] { display: none !important; }
+.ai-tune-main { flex: 1; min-width: 0; }
+.ai-tune-item:last-child { border-bottom: none; }
+
+/* Aktionen: ▶ YouTube, 👎, 🔗, 🚫 */
+.ai-tune-actions { display: flex; align-items: center; gap: 2px; flex-shrink: 0; }
+.ai-tune-actions .ai-tune-yt,
+.ai-tune-actions button {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 0.95rem;
+    line-height: 1;
+    padding: 3px 4px;
+    border-radius: 6px;
+    text-decoration: none;
+    opacity: 0.7;
+    transition: opacity 0.12s, background 0.12s, transform 0.12s;
+}
+.ai-tune-actions .ai-tune-yt { color: #dc2626; font-size: 0.8rem; }
+.ai-tune-actions .ai-tune-yt:hover,
+.ai-tune-actions button:hover { opacity: 1; background: #f1f5f9; transform: scale(1.1); }
+/* 👁 Noten-Vorschau */
+.ai-tune-actions .ai-tune-eye { color: var(--brand-dark); }
+/* 🚫 „Passt nicht zu diesem Anlass" — KI-Vorschläge (anlass-spezifisches Lernen) bzw.
+   Archiv-Zuordnungen (löst den WorkLiturgicalOccasion-Link dieses Anlasses) */
+.ai-tune-actions .ai-tune-notfit,
+.ai-tune-actions .ai-tune-unlink { color: #dc2626; }
+/* Drag & Drop: ziehbare Vorschläge (mit Werk) → Musik-Slot */
+.ai-tune-item[draggable="true"] { cursor: grab; }
+.ai-tune-item[draggable="true"]:active { cursor: grabbing; }
+/* Während des Ziehens: Musik-Slots im Modal als Drop-Zonen markieren */
+body.ai-tunes-dragging .music-field-row[data-field-type="music-select"] {
+    outline: 2px dashed var(--brand-mid);
+    outline-offset: -2px;
+    border-radius: 6px;
+}
+.music-field-row.ai-slot-drop-active {
+    outline: 2px solid var(--brand-gold) !important;
+    background: var(--brand-soft) !important;
+    border-radius: 6px;
+}
+/* Feld-Titel eines Musik-Slots: Doppelklick öffnet das Detail-Modal des gewählten Werks */
+.music-field-row[data-field-type="music-select"] .field-label { cursor: pointer; user-select: none; }
+/* versteckte Aktionen (kein Werk) müssen sicher verschwinden */
+.ai-tune-actions .ai-tune-eye[hidden],
+.ai-tune-actions .ai-tune-yt[hidden] { display: none !important; }
+.ai-tune-item.rated-bad .ai-tune-down { opacity: 1; filter: drop-shadow(0 0 1px #dc2626); }
+/* 👎 markiert: bleibt sichtbar, aber durchgestrichen/abgedämpft (beim nächsten Öffnen weg) */
+.ai-tune-item.rated-bad { background: #fef2f2; }
+.ai-tune-item.rated-bad .ai-tune-name { text-decoration: line-through; color: #b91c1c; }
+.ai-tune-item.rated-bad .ai-tune-hymn,
+.ai-tune-item.rated-bad .ai-tune-reason { opacity: 0.6; }
+.ai-tune-slot {
+    font-size: 0.68rem;
+    color: var(--brand-gold);
+    font-weight: 600;
+    margin-top: 2px;
+    text-transform: capitalize;
+}
+.ai-tune-name {
+    font-weight: 700;
+    font-size: 0.84rem;
+    letter-spacing: 0.3px;
+    color: #1e293b;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+.ai-tune-lib {
+    font-size: 0.62rem;
+    font-weight: 700;
+    color: #15803d;
+    background: #dcfce7;
+    border: 1px solid #86efac;
+    border-radius: 999px;
+    padding: 1px 7px;
+    text-transform: none;
+    letter-spacing: 0;
+}
+.ai-tune-hymn { font-size: 0.78rem; color: #475569; font-style: italic; margin-top: 2px; }
+.ai-tune-reason { font-size: 0.76rem; color: #64748b; margin-top: 3px; }
+
+/* 🔗 „Link to archive" — Vorschlag existiert schon im Archiv unter anderem Namen */
+.ai-tune-actions .ai-tune-link { color: #0891b2; }
+
+/* Picker-Overlay (über dem Tunes-Panel) */
+.ai-link-overlay {
+    position: fixed; inset: 0; z-index: 2147483600;
+    display: none; align-items: center; justify-content: center; padding: 24px;
+    background: rgba(15, 23, 42, .45);
+}
+/* Alles in der Box mit border-box, sonst sprengen Padding/Border der Felder die Modal-Breite. */
+.ai-link-overlay, .ai-link-overlay * { box-sizing: border-box; }
+.ai-link-overlay.modal-active { display: flex; }
+.ai-link-box {
+    display: flex; flex-direction: column;
+    width: 520px; max-width: 94vw; max-height: 80vh;
+    background: var(--card-bg, #fff); border-radius: 14px; overflow: hidden;
+    box-shadow: 0 24px 60px rgba(0,0,0,.28);
+}
+.ai-link-hd {
+    display: flex; align-items: center; gap: 10px;
+    padding: 13px 16px; background: var(--card-bg, #fff);
+    border-bottom: 1px solid var(--hairline, #e5e7eb); color: var(--color-text, #1e293b);
+}
+.ai-link-title { flex: 1; min-width: 0; font-weight: 700; font-size: 0.95rem; }
+.ai-link-close {
+    flex: 0 0 auto; width: 28px; height: 28px; border: none; border-radius: 7px;
+    background: rgba(0,0,0,.05); color: var(--color-text, #1e293b); cursor: pointer; font-size: 1.1rem; line-height: 1;
+}
+.ai-link-close:hover { background: rgba(0,0,0,.1); }
+.ai-link-sub { padding: 10px 16px 0; font-size: 0.8rem; color: #64748b; }
+.ai-link-search {
+    margin: 10px 16px; padding: 9px 12px; font-size: 0.9rem;
+    border: 1px solid var(--hairline, #cbd5e1); border-radius: 8px; outline: none;
+}
+/* Globale input[type=text]{width:100%}-Regel (aus dem Main-CSS) gezielt aushebeln —
+   sonst sprengt 100% + die 16px-Seitenränder die Box. Flex-Stretch füllt korrekt. */
+.ai-link-overlay input.ai-link-search { width: auto; }
+.ai-link-search:focus { border-color: var(--brand-gold); box-shadow: 0 0 0 3px rgb(var(--brand-rgb) / .15); }
+.ai-link-results { flex: 1; overflow-y: auto; padding: 0 10px 12px; }
+.ai-link-hint { padding: 14px 8px; color: #94a3b8; font-size: 0.85rem; text-align: center; }
+.ai-link-row {
+    display: flex; flex-direction: column; align-items: flex-start; gap: 1px;
+    width: 100%; text-align: left; padding: 8px 10px; margin: 2px 0;
+    border: 1px solid transparent; border-radius: 8px; background: none; cursor: pointer;
+}
+.ai-link-row:hover { background: rgb(var(--brand-rgb) / .08); border-color: rgb(var(--brand-rgb) / .35); }
+.ai-link-row.selected { background: rgb(var(--brand-rgb) / .14); border-color: var(--brand-gold); }
+.ai-link-row:disabled { opacity: 0.5; cursor: default; }
+.ai-link-row-title { font-weight: 600; font-size: 0.88rem; color: var(--color-text, #0f172a); }
+.ai-link-row-meta { font-size: 0.76rem; color: #64748b; }
+/* Inline-Bestätigung (ersetzt den separaten confirm-Dialog) */
+.ai-link-ft {
+    border-top: 1px solid var(--hairline, #e5e7eb); padding: 12px 16px;
+    display: flex; flex-direction: column; gap: 10px; background: var(--nested-bg, #f8fafc);
+}
+.ai-link-confirm-msg { font-size: 0.85rem; color: var(--color-text, #1e293b); }
+.ai-link-confirm-actions { display: flex; justify-content: flex-end; gap: 8px; }
+.ai-link-cancel, .ai-link-save {
+    padding: 8px 16px; font-size: 0.85rem; font-weight: 600;
+    border-radius: 8px; cursor: pointer; border: 1px solid var(--hairline, #cbd5e1);
+}
+.ai-link-cancel { background: var(--card-bg, #fff); color: var(--color-text, #475569); }
+.ai-link-cancel:hover { background: rgba(0,0,0,.04); }
+.ai-link-save { background: var(--brand-gold); border-color: var(--brand-gold); color: #fff; }
+.ai-link-save:hover { background: var(--brand-darker); }
+.ai-link-save:disabled, .ai-link-cancel:disabled { opacity: .5; cursor: default; }
+
+/* ============================================================
+   iPad-APP-RESTYLE — Hell + Vollbild (Phase 5).
+   Flippt die Kern-Flächen des dunklen Modal-Systems auf das helle
+   Token-Design. Detailwidgets (ai-tunes/ai-link/wa-upload) werden im
+   Seiten-Walkthrough (Services/Archive) feinjustiert. Nur Optik.
+   ============================================================ */
+
+/* Header — weiß, Hairline, Navy-Titel */
+.dynamic-layout-dialog .modal-hd {
+  background: var(--card-bg) !important;
+  border-bottom: 1px solid var(--hairline) !important;
+  color: var(--navy) !important;
+  padding: 14px 20px !important;
+}
+.dynamic-layout-dialog .modal-hd,
+.dynamic-layout-dialog .modal-hd * { color: var(--navy); }
+.dynamic-layout-dialog .modal-hd .section-title,
+.dynamic-layout-dialog .modal-hd h1,
+.dynamic-layout-dialog .modal-hd h2 { color: var(--navy) !important; font-weight: 700; }
+
+/* Body — heller Seitenhintergrund, scrollt */
+.dynamic-layout-dialog .modal-bd {
+  background: var(--page-bg) !important;
+  color: var(--color-text) !important;
+  flex: 1; min-height: 0; overflow-y: auto;
+}
+
+/* Footer — weiß, Hairline */
+.dynamic-layout-dialog .modal-ft {
+  background: var(--card-bg) !important;
+  border-top: 1px solid var(--hairline) !important;
+}
+
+/* Sektions-/Feld-Labels */
+.dynamic-layout-dialog .section-title {
+  color: var(--color-text-muted) !important;
+  text-transform: uppercase; letter-spacing: .03em; font-weight: 600;
+}
+.dynamic-layout-dialog .field-label { color: var(--slate) !important; }
+.dynamic-layout-dialog .field-heading { color: var(--navy) !important; font-weight: 600; }
+.dynamic-layout-dialog .field-divider { border-color: var(--hairline) !important; background: var(--hairline) !important; }
+
+/* Karten/Sektionen im Body, die vorher dunkel waren */
+.dynamic-layout-dialog .modal-bd > section,
+.dynamic-layout-dialog .music-field-row {
+  background: var(--card-bg);
+  border-radius: var(--radius-card);
+}
+
+/* Inputs — weiß, Hairline, dunkler Text */
+.dynamic-layout-dialog input,
+.dynamic-layout-dialog select,
+.dynamic-layout-dialog textarea {
+  background: var(--card-bg) !important;
+  color: var(--color-text) !important;
+  border: 1px solid var(--hairline) !important;
+  border-radius: var(--radius-nested) !important;
+}
+.dynamic-layout-dialog input::placeholder,
+.dynamic-layout-dialog textarea::placeholder { color: var(--color-text-muted) !important; }
+.dynamic-layout-dialog input:focus,
+.dynamic-layout-dialog select:focus,
+.dynamic-layout-dialog textarea:focus {
+  border-color: var(--brand-gold) !important;
+  box-shadow: 0 0 0 3px var(--brand-gold-18) !important;
+  outline: none;
+}
+
+/* Tabellen */
+.dynamic-layout-dialog table th {
+  background: var(--nested-bg) !important;
+  color: var(--color-text-muted) !important;
+  text-transform: uppercase; font-size: var(--fs-caption2); font-weight: 600;
+}
+.dynamic-layout-dialog table td { border-color: var(--hairline) !important; color: var(--color-text); }
+
+/* Buttons — Primär Gold, Sekundär weiß; Indigo-Akzent → Gold */
+.dynamic-layout-dialog .btn-primary,
+.dynamic-layout-dialog button.primary,
+.dynamic-layout-dialog .btn-save {
+  background: var(--brand-gold) !important; color: #fff !important;
+  border: none !important; border-radius: var(--radius-nested) !important;
+}
+.dynamic-layout-dialog .btn-secondary,
+.dynamic-layout-dialog button.secondary,
+.dynamic-layout-dialog .btn-cancel {
+  background: var(--card-bg) !important; color: var(--navy) !important;
+  border: 1px solid var(--hairline) !important; border-radius: var(--radius-nested) !important;
+}
+
+/* --- Korrektur: echte Klassen des Renderers (form-control/music-section/close-btn) --- */
+.dynamic-layout-dialog .music-section {
+  background: var(--card-bg) !important;
+  border: 1px solid var(--hairline) !important;
+  border-radius: var(--radius-card) !important;
+}
+.dynamic-layout-dialog .section-title { border-bottom-color: var(--hairline) !important; }
+.dynamic-layout-dialog .form-control {
+  background-color: var(--nested-bg) !important;   /* Langform! sonst resettet background-repeat → Pfeil-SVG kachelt */
+  border: 1px solid var(--hairline) !important;
+  color: var(--color-text) !important;
+  border-radius: var(--radius-nested) !important;
+}
+.dynamic-layout-dialog .form-control:focus { background-color: var(--card-bg) !important; }
+/* Dismissal-Selects sauber halten (kein gestrichelter Rahmen-Rest) */
+.dynamic-layout-dialog .music-field-row[data-field-type="dismissal"] .form-control {
+  border-style: solid !important;
+}
+.dynamic-layout-dialog .form-control:focus {
+  border-color: var(--brand-gold) !important;
+  box-shadow: 0 0 0 3px var(--brand-gold-18) !important;
+}
+.dynamic-layout-dialog .form-control::placeholder { color: var(--color-text-muted) !important; }
+.dynamic-layout-dialog .searchable-select-input { padding-right: 35px !important; }
+.dynamic-layout-dialog select.form-control {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%2364748b' d='M6 8L1 3h10z'/%3E%3C/svg%3E") !important;
+  background-repeat: no-repeat !important;     /* sonst kachelt der Pfeil übers ganze Feld */
+  background-position: right 10px center !important;
+}
+.dynamic-layout-dialog .header-date { color: var(--navy) !important; }
+.dynamic-layout-dialog .header-time,
+.dynamic-layout-dialog .header-separator { color: var(--slate) !important; }
+.dynamic-layout-dialog .close-btn {
+  background: var(--nested-bg) !important;
+  color: var(--slate) !important;
+}
+.dynamic-layout-dialog .close-btn:hover {
+  background: var(--color-error-bg) !important;
+  color: var(--red) !important;
+}
+.dynamic-layout-dialog .preview-btn {
+  border: 1px solid var(--hairline) !important;
+  background: var(--card-bg) !important;
+}
+.dynamic-layout-dialog .preview-btn:hover { background: var(--brand-gold-12) !important; }
+
+/* ── „Wie viele Proben?"-Popup (Probenplaner: Anthem ohne hinterlegte RehearsalsNeeded) ── */
+.anthem-reh-prompt {
+  width: 380px;
+  max-width: 92vw;
+  background: var(--card-bg, #fff);
+  border-radius: 14px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.28);
+  padding: 22px 22px 18px;
+  font-family: inherit;
+}
+.anthem-reh-prompt .arp-title {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--navy, #1e293b);
+  margin-bottom: 6px;
+}
+.anthem-reh-prompt .arp-sub {
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--slate, #475569);
+  margin-bottom: 16px;
+}
+.anthem-reh-prompt .arp-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+.anthem-reh-prompt .arp-step {
+  width: 38px;
+  height: 38px;
+  border: 1px solid var(--hairline, #e2e8f0);
+  background: var(--nested-bg, #f8fafc);
+  border-radius: 9px;
+  font-size: 20px;
+  line-height: 1;
+  color: var(--slate, #475569);
+  cursor: pointer;
+}
+.anthem-reh-prompt .arp-step:hover { background: var(--brand-gold-12, rgb(var(--brand-rgb) / 0.12)); }
+.anthem-reh-prompt .arp-input {
+  width: 78px;
+  height: 38px;
+  text-align: center;
+  font-size: 18px;
+  font-weight: 600;
+  border: 1px solid var(--hairline, #e2e8f0);
+  border-radius: 9px;
+  color: var(--navy, #1e293b);
+}
+.anthem-reh-prompt .arp-input:focus {
+  outline: none;
+  border-color: var(--brand-gold);
+  box-shadow: 0 0 0 3px var(--brand-gold-18, rgb(var(--brand-rgb) / 0.18));
+}
+.anthem-reh-prompt .arp-avail {
+  text-align: center;
+  font-size: 12px;
+  color: var(--color-text-muted, #94a3b8);
+  margin-bottom: 18px;
+}
+.anthem-reh-prompt .arp-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+.anthem-reh-prompt .arp-actions button {
+  padding: 9px 18px;
+  border-radius: 9px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  border: 1px solid transparent;
+}
+.anthem-reh-prompt .arp-cancel {
+  background: var(--nested-bg, #f1f5f9);
+  color: var(--slate, #475569);
+  border-color: var(--hairline, #e2e8f0);
+}
+.anthem-reh-prompt .arp-cancel:hover { background: var(--color-error-bg, #fee2e2); color: var(--red, #dc2626); }
+.anthem-reh-prompt .arp-ok {
+  background: var(--brand-gold);
+  color: #fff;
+}
+.anthem-reh-prompt .arp-ok:hover { background: var(--brand-darker); }
+
+/* Probenfenster (layouts/choir.json, sec_status): „Start [ ] End [ ] ☐ Cancelled ☐ Dress Rehearsal" in EINER Zeile */
+.dynamic-layout-dialog [data-section-id="sec_status"] .music-grid-flow {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 22px;
+}
+.dynamic-layout-dialog [data-section-id="sec_status"] .form-field[data-field-type="time"] {
+    flex-direction: row;
+    align-items: center;
+    gap: 8px;
+}
+.dynamic-layout-dialog [data-section-id="sec_status"] .form-field[data-field-type="time"] .field-label { margin: 0; white-space: nowrap; }
+.dynamic-layout-dialog [data-section-id="sec_status"] .form-field[data-field-type="time"] input { width: 110px; }
+.dynamic-layout-dialog [data-section-id="sec_status"] .checkbox-field { white-space: nowrap; }
+.dynamic-layout-dialog [data-section-id="sec_status"] .checkbox-label { margin: 0; }
+.dynamic-layout-dialog [data-section-id="sec_status"] .us-input-preview { display: none; }

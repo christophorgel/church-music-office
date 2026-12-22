@@ -1,0 +1,425 @@
+/* /modules/Settings/Concerts/Concerts.css — Seite unter :where(#concerts-module), Fenster unter .con-modal (hängen am body).
+ * Neugestaltung 09.10.2026. Basis kommt zentral (module-layout.css: .toolbar-card/.filter-btn/.data-table; components.css: .ip-pill,
+ * .ip-summary-*; main.css: .btn). Farben über Tokens (theme.css), Ampelfarben über --green/--amber/--red. */
+:where(#concerts-module, .con-modal) [hidden] { display: none !important; }
+
+/* ---- Allgemeine Bausteine ---- */
+:where(#concerts-module, .con-modal) .con-empty { padding: 32px; text-align: center; color: var(--color-text-secondary); }
+:where(#concerts-module, .con-modal) .con-sub { font-size: 0.78rem; font-weight: 400; color: var(--color-text-secondary); }
+:where(#concerts-module, .con-modal) .con-muted { font-size: 0.82rem; color: var(--color-text-muted); }
+:where(#concerts-module, .con-modal) .con-ok { color: var(--green); font-weight: 600; }
+:where(#concerts-module, .con-modal) .con-money { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+:where(#concerts-module, .con-modal) .con-name { font-weight: 600; color: var(--color-text); }
+:where(#concerts-module, .con-modal) .ip-pill.tint-gray { background: rgba(71,85,105,.12); color: var(--slate); }
+/* Ampel-Chips (Vertrag / Versicherung) */
+:where(#concerts-module, .con-modal) .con-chip { display: inline-flex; align-items: center; gap: 4px; padding: 1px 8px; border-radius: var(--radius-pill); font-size: 0.72rem; font-weight: 600; white-space: nowrap; line-height: 1.6; }
+:where(#concerts-module, .con-modal) .con-chip.is-ok { color: var(--green); background: var(--green-bg); }
+:where(#concerts-module, .con-modal) .con-chip.is-warn { color: var(--amber-text); background: var(--amber-bg); }
+:where(#concerts-module, .con-modal) .con-chip.is-muted { color: var(--color-text-secondary); background: rgba(71,85,105,.1); }
+:where(#concerts-module, .con-modal) .con-chips { display: flex; flex-direction: column; gap: 4px; align-items: flex-start; }
+/* Fortschrittsbalken (Checkliste) */
+:where(#concerts-module, .con-modal) .con-progress { display: flex; align-items: center; gap: 8px; min-width: 110px; }
+:where(#concerts-module, .con-modal) .con-progress-bar { flex: 1; height: 6px; border-radius: 3px; background: rgba(71,85,105,.14); overflow: hidden; }
+:where(#concerts-module, .con-modal) .con-progress-bar span { display: block; height: 100%; border-radius: 3px; background: var(--green); transition: width .2s; }
+/* Knöpfe ohne Rahmen (✕ ⬇ ↺) */
+:where(#concerts-module, .con-modal) .con-icon-btn { display: inline-flex; align-items: center; justify-content: center; width: 26px; height: 26px; border: 0; border-radius: 6px; background: none; color: var(--color-text-muted); font-size: 13px; cursor: pointer; text-decoration: none; }
+:where(#concerts-module, .con-modal) .con-icon-btn:hover { background: rgba(71,85,105,.1); color: var(--color-text); }
+:where(#concerts-module, .con-modal) .con-add { background: none; border: 1px dashed var(--color-border); border-radius: 6px; padding: 4px 10px; font-size: 0.78rem; color: var(--color-text-secondary); cursor: pointer; }
+:where(#concerts-module, .con-modal) .con-add:hover { border-color: var(--color-primary); color: var(--color-primary); }
+:where(#concerts-module, .con-modal) .con-auto { font-size: 0.62rem; font-weight: 800; letter-spacing: .04em; padding: 1px 6px; border-radius: 4px; background: var(--blue-bg); color: var(--blue); }
+
+/* ============================================================
+   SEITE
+   ============================================================ */
+/* Reiter als Unterstrich-Leiste */
+#concerts-module .con-tabs { display: flex; gap: 2px; margin-bottom: 14px; border-bottom: 1px solid var(--color-border); }
+#concerts-module .con-tab { display: inline-flex; align-items: center; gap: 7px; padding: 9px 14px 8px; margin-bottom: -1px; border: 0; border-bottom: 2px solid transparent; background: none; font: inherit; font-size: 0.9rem; font-weight: 600; color: var(--color-text-secondary); cursor: pointer; }
+#concerts-module .con-tab:hover { color: var(--color-primary); }
+#concerts-module .con-tab.active { color: var(--color-primary); border-bottom-color: var(--brand-gold); }
+#concerts-module .con-tab-ic { font-size: 1rem; }
+/* Kennzahlen-Kacheln (klickbar) */
+#concerts-module .con-summary { margin-bottom: 14px; }
+#concerts-module .con-tile { text-align: left; font: inherit; cursor: pointer; transition: border-color .15s, box-shadow .15s; }
+#concerts-module .con-tile:hover { border-color: var(--brand-mid2); }
+#concerts-module .con-tile.active { border-color: var(--brand-gold); box-shadow: 0 0 0 2px var(--brand-gold-18); }
+#concerts-module .con-tile.is-zero .ip-summary-value { color: var(--color-text-muted); }
+#concerts-module .con-tile-sub { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 260px; }
+/* Werkzeugzeile */
+#concerts-module .toolbar-group { display: flex; flex-direction: row; align-items: center; gap: 8px; flex-wrap: wrap; }
+#concerts-module .filter-group { margin-right: 6px; }
+:where(#concerts-module) .toolbar-group .field-input, :where(#concerts-module) .toolbar-group .field-select { height: 34px; padding: 0 10px; font-size: 13px; box-sizing: border-box; }
+#concerts-module #conSearch { width: 280px; flex: 0 0 auto; }
+#concerts-module #conStatus, #concerts-module #conSeason { width: 170px; flex: 0 0 auto; }
+#concerts-module .con-flag-btn span { opacity: .7; margin-left: 2px; }
+#concerts-module #conArchiveToggle.active { background: var(--color-primary); border-color: var(--color-primary); color: #fff; }
+/* Tabelle */
+:where(#concerts-module) .con-row { cursor: pointer; }
+:where(#concerts-module) .con-row.is-past td { opacity: .65; }
+:where(#concerts-module) .con-table td { vertical-align: middle; }
+:where(#concerts-module) .con-dates { white-space: nowrap; font-variant-numeric: tabular-nums; }
+:where(#concerts-module) .con-day { font-weight: 600; color: var(--color-text); }
+:where(#concerts-module) .con-fee-amt { font-weight: 600; }
+:where(#concerts-module) .con-table tfoot th { text-align: left; border-top: 2px solid var(--color-border); font-size: 0.875rem; text-transform: none; letter-spacing: 0; color: var(--color-primary); font-weight: 700; }
+
+/* ============================================================
+   FENSTER (allgemein)
+   ============================================================ */
+.con-modal { padding: 20px; }
+.con-modal.con-org { width: min(720px, calc(100vw - 32px)); max-height: 92vh; overflow-y: auto; }
+.con-modal.con-small { width: min(440px, calc(100vw - 32px)); }
+.con-modal.con-compose { width: min(680px, calc(100vw - 32px)); max-height: 92vh; overflow-y: auto; }
+.con-modal.con-pdfview { width: calc(100vw - var(--sidebar-w, 0px) - 32px); max-width: 1200px; height: 92vh; display: flex; flex-direction: column; }
+:where(.con-modal) .con-hd { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 12px; flex-wrap: wrap; }
+:where(.con-modal) .con-hd-main { min-width: 0; }
+:where(.con-modal) .con-hd-actions { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+:where(.con-modal) .con-hd-sep { width: 1px; height: 24px; background: var(--color-border); margin: 0 2px; }
+:where(.con-modal) .con-hd-btn { height: 34px; padding: 0 14px; font-size: 13px; border-radius: 8px; }
+.con-modal .con-x { width: 32px; height: 32px; margin-left: 4px; border: 0; border-radius: 50%; background: rgba(71,85,105,.1); color: var(--color-text-secondary); font-size: 20px; line-height: 1; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; }
+.con-modal .con-x:hover { background: rgba(71,85,105,.18); color: var(--color-text); }
+:where(.con-modal) .con-title { font-size: 1.15rem; font-weight: 700; color: var(--color-primary); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+:where(.con-modal) .con-status-wrap { display: inline-flex; align-items: center; gap: 6px; font-size: 0.78rem; font-weight: 600; color: var(--color-text-secondary); }
+:where(.con-modal) .con-status-wrap .field-select { height: 34px; min-width: 150px; padding: 0 10px; font-size: 13px; font-weight: 600; }
+/* Felder */
+:where(#concerts-module, .con-modal) .con-grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2px 14px; }
+:where(.con-modal) .con-grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2px 12px; }
+:where(#concerts-module, .con-modal) .con-field { display: flex; flex-direction: column; gap: 4px; font-size: 0.74rem; font-weight: 600; color: var(--color-text-secondary); margin-bottom: 8px; min-width: 0; }
+:where(#concerts-module, .con-modal) .con-field .field-input, :where(#concerts-module, .con-modal) .con-field .field-select { font-weight: 400; width: 100%; box-sizing: border-box; }
+:where(#concerts-module, .con-modal) .con-field input.field-input, :where(#concerts-module, .con-modal) .con-field select.field-select { height: 34px; padding: 0 10px; font-size: 13.5px; }
+:where(#concerts-module, .con-modal) .con-field textarea.field-input { font-family: inherit; font-size: 13px; line-height: 1.4; padding: 7px 10px; resize: vertical; }
+:where(.con-modal.con-detail) .con-field textarea.field-input { resize: none; overflow: hidden; min-height: 36px; }
+:where(#concerts-module, .con-modal) .con-wide { grid-column: 1 / -1; }
+:where(#concerts-module, .con-modal) .con-inline { display: flex; gap: 8px; align-items: center; }
+:where(#concerts-module, .con-modal) .con-inline > .field-select, :where(#concerts-module, .con-modal) .con-inline > .field-input { flex: 1; min-width: 0; }
+:where(#concerts-module, .con-modal) .con-check { display: inline-flex; gap: 6px; align-items: center; font-size: 13px; font-weight: 400; color: var(--color-text); white-space: nowrap; cursor: pointer; }
+:where(.con-modal) .con-contact { display: flex; flex-direction: column; gap: 1px; justify-content: center; min-height: 34px; font-size: 0.85rem; font-weight: 400; color: var(--color-text); padding: 4px 10px; border-left: 3px solid var(--brand-gold); background: var(--color-bg-subtle); border-radius: 0 6px 6px 0; }
+:where(.con-modal) .con-contact-name { font-weight: 600; }
+:where(.con-modal) .con-foot { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; align-items: center; }
+:where(.con-modal) .con-foot .btn, :where(.con-modal) .btn-sm { height: 32px; padding: 0 12px; font-size: 13px; }
+:where(.con-modal) .con-purposes { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+:where(.con-modal) .con-pdf { flex: 1; width: 100%; border: 1px solid var(--color-border); border-radius: 8px; min-height: 400px; }
+
+/* ============================================================
+   KONZERT-FENSTER: Kopf · Fortschritt · zwei Spalten · Fuß
+   ============================================================ */
+.con-modal.con-detail { width: calc(100vw - var(--sidebar-w, 0px) - 32px); max-width: 1560px; height: 92vh; display: flex; flex-direction: column; padding: 0; }
+.con-modal.con-detail .con-hd { margin: 0; padding: 14px 22px 10px; }
+.con-modal.con-detail .con-steps { display: flex; gap: 4px; padding: 0 22px 12px; border-bottom: 1px solid var(--color-border); overflow-x: auto; }
+.con-modal.con-detail .con-step { display: flex; align-items: center; gap: 8px; flex: 1 1 0; min-width: 0; padding: 6px 10px; border-radius: 8px; background: var(--color-bg-subtle); }
+.con-modal.con-detail .con-step-dot { flex: 0 0 auto; width: 22px; height: 22px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700; background: rgba(71,85,105,.14); color: var(--color-text-secondary); }
+.con-modal.con-detail .con-step-txt { display: flex; flex-direction: column; min-width: 0; line-height: 1.25; }
+.con-modal.con-detail .con-step-label { font-size: 0.8rem; font-weight: 600; color: var(--color-text-secondary); white-space: nowrap; }
+.con-modal.con-detail .con-step .con-sub { font-size: 0.7rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.con-modal.con-detail .con-step.is-done { background: var(--green-bg); }
+.con-modal.con-detail .con-step.is-done .con-step-dot { background: var(--green); color: #fff; }
+.con-modal.con-detail .con-step.is-done .con-step-label { color: var(--green); }
+.con-modal.con-detail .con-step.is-next { background: var(--brand-soft); outline: 1px solid var(--brand-line); }
+.con-modal.con-detail .con-step.is-next .con-step-dot { background: var(--brand-gold); color: #fff; }
+.con-modal.con-detail .con-step.is-next .con-step-label { color: var(--brand-deep); }
+.con-modal.con-detail .con-step.is-cancel { background: var(--color-error-bg); flex: 0 0 auto; }
+.con-modal.con-detail .con-step.is-cancel .con-step-dot { background: var(--red); color: #fff; }
+.con-modal.con-detail .con-step.is-cancel .con-step-label { color: var(--red); }
+/* Reiter (06.11.2026): Overview · Dates & fees · To-dos · Checklist · Documents & activity */
+.con-modal.con-detail .con-tabs { display: flex; gap: 2px; padding: 0 22px; border-bottom: 1px solid var(--color-border); overflow-x: auto; flex: 0 0 auto; }
+.con-modal.con-detail .con-steps { border-bottom: 0; padding-bottom: 10px; }
+.con-modal.con-detail .con-tab { appearance: none; border: 0; background: none; padding: 10px 14px 9px; font: inherit; font-size: 0.88rem; font-weight: 600; color: var(--color-text-secondary); border-bottom: 2px solid transparent; margin-bottom: -1px; cursor: pointer; white-space: nowrap; display: inline-flex; align-items: center; gap: 6px; }
+.con-modal.con-detail .con-tab:hover { color: var(--color-text); }
+.con-modal.con-detail .con-tab.is-active { color: var(--brand-deep, var(--color-primary)); border-bottom-color: var(--brand-gold, var(--color-primary)); }
+.con-modal.con-detail .con-tab-n { font-size: 0.7rem; font-weight: 700; padding: 1px 7px; border-radius: 999px; background: rgba(71,85,105,.12); color: var(--color-text-secondary); }
+.con-modal.con-detail .con-tab.is-active .con-tab-n { background: var(--brand-soft, rgba(71,85,105,.12)); color: var(--brand-deep, var(--color-text)); }
+.con-modal.con-detail .con-panes { flex: 1; min-height: 0; overflow-y: auto; background: var(--card-bg); }
+.con-modal.con-detail .con-pane { padding: 18px 22px 24px; display: flex; flex-direction: column; gap: 22px; }
+.con-modal.con-detail .con-pane[hidden] { display: none; }
+.con-modal.con-detail .con-pane-narrow { max-width: 1040px; }
+/* Übersicht: links Angaben, rechts Zusammenfassung */
+.con-modal.con-detail .con-pane-overview { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(320px, 1fr); grid-template-rows: auto 1fr; column-gap: 28px; align-items: start; }
+.con-modal.con-detail .con-pane-overview > .con-sec { grid-column: 1; }
+.con-modal.con-detail .con-summary { grid-column: 2; grid-row: 1 / span 2; display: flex; flex-direction: column; gap: 12px; position: sticky; top: 0; }
+.con-modal.con-detail .con-card { border: 1px solid var(--color-border); border-radius: 10px; padding: 12px 14px; background: var(--color-bg-subtle); display: flex; flex-direction: column; gap: 6px; }
+.con-modal.con-detail .con-card-hd { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+.con-modal.con-detail .con-card h5 { margin: 0; font-size: 0.72rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--color-text-muted); }
+.con-modal.con-detail .con-card-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.con-modal.con-detail .con-card-pair > div { display: flex; flex-direction: column; gap: 4px; }
+.con-modal.con-detail .con-link { appearance: none; border: 0; background: none; padding: 0; font: inherit; font-size: 0.78rem; font-weight: 600; color: var(--color-primary); cursor: pointer; }
+.con-modal.con-detail .con-link:hover { text-decoration: underline; }
+.con-modal.con-detail .con-sum-row { display: grid; grid-template-columns: 128px minmax(0, 1fr) auto; gap: 8px; font-size: 0.84rem; line-height: 1.35; padding: 3px 0; border-top: 1px solid var(--color-border); }
+.con-modal.con-detail .con-sum-row:first-of-type { border-top: 0; }
+.con-modal.con-detail .con-sum-row.is-perf { font-weight: 600; }
+.con-modal.con-detail .con-sum-todo { grid-template-columns: 128px minmax(0, 1fr); }
+.con-modal.con-detail .con-sum-day { color: var(--color-text-secondary); white-space: nowrap; }
+.con-modal.con-detail .con-sum-todo.is-late .con-sum-day { color: #b91c1c; font-weight: 600; }
+.con-modal.con-detail .con-sum-big { font-size: 1.35rem; font-weight: 700; color: var(--color-text); }
+/* Checkliste: Gruppen in Spalten */
+.con-modal.con-detail .con-cl-cols { column-width: 420px; column-gap: 36px; }
+.con-modal.con-detail .con-cl-cols .con-cl-g { break-inside: avoid; margin-bottom: 16px; }
+.con-modal.con-detail .con-cl-cols .con-cl-row { grid-template-columns: minmax(0, 1fr) auto 180px; }
+/* Dokumente | Verlauf nebeneinander */
+.con-modal.con-detail .con-pane-files { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 32px; align-items: start; }
+@media (max-width: 1100px) {
+  .con-modal.con-detail .con-pane-overview, .con-modal.con-detail .con-pane-files { grid-template-columns: minmax(0, 1fr); }
+  .con-modal.con-detail .con-summary { grid-column: 1; grid-row: auto; position: static; }
+}
+.con-modal.con-detail .con-sec { display: flex; flex-direction: column; }
+.con-modal.con-detail .con-sec-hd { display: flex; align-items: baseline; gap: 10px; margin-bottom: 8px; padding-bottom: 4px; border-bottom: 1px solid var(--color-border); }
+.con-modal.con-detail .con-sec-hd h4 { margin: 0; font-size: 0.72rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--color-text-muted); }
+.con-modal.con-detail .con-areas { margin-top: 4px; }
+.con-modal.con-detail .con-ft { display: flex; gap: 8px; align-items: center; padding: 10px 96px 10px 22px; border-top: 1px solid var(--color-border); background: var(--card-bg); }
+.con-modal.con-detail .con-ft .btn { height: 32px; padding: 0 12px; font-size: 13px; }
+.con-modal.con-detail .con-ft-hint { margin-left: auto; }
+
+/* Termine: eine Zeile je Termin */
+:where(.con-modal) .con-date-list { display: flex; flex-direction: column; gap: 6px; }
+:where(.con-modal) .con-date { display: grid; grid-template-columns: 32px 134px 142px auto auto minmax(90px, 1fr) 26px; gap: 8px; align-items: center; padding: 6px 8px 6px 10px; border: 1px solid var(--color-border); border-left: 4px solid var(--slate); border-radius: 8px; background: var(--card-bg); }
+:where(.con-modal) .con-date.is-perf { border-left-color: var(--brand-gold); background: var(--brand-softer); }
+:where(.con-modal) .con-date.has-conflict { border-color: rgba(217,119,6,.45); border-left-color: var(--amber); }
+:where(.con-modal) .con-date-wd { font-size: 0.75rem; font-weight: 700; color: var(--color-text-secondary); }
+:where(.con-modal) .con-date-time { display: inline-flex; align-items: center; gap: 4px; }
+:where(.con-modal) .con-date-time .field-input { width: 92px; }
+:where(.con-modal) .con-date .field-input, :where(.con-modal) .con-date .field-select { height: 32px; padding: 0 6px; font-size: 13px; font-weight: 400; box-sizing: border-box; width: 100%; min-width: 0; }
+:where(.con-modal) .con-date .con-check { font-size: 12.5px; }
+:where(.con-modal) .con-conflict { grid-column: 1 / -1; font-size: 0.78rem; color: var(--amber-text); padding: 2px 0 0; }
+:where(.con-modal) .con-dates-empty { padding: 4px 0; }
+:where(.con-modal) .con-date-add { gap: 6px; margin-top: 2px; }
+
+/* Gebühren als Raster */
+:where(.con-modal) .con-fees { display: flex; flex-direction: column; font-size: 0.86rem; }
+:where(.con-modal) .con-fee-row { display: grid; grid-template-columns: minmax(0, 1fr) 68px 30px 72px 84px 26px; gap: 6px; align-items: center; padding: 6px 0; border-bottom: 1px solid var(--color-border); }
+:where(.con-modal) .con-fee-head { padding: 0 0 4px; font-size: 0.68rem; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--color-text-muted); }
+:where(.con-modal) .con-fee-c { text-align: center; }
+:where(.con-modal) .con-fee-row.is-over .con-fee-label { border-left: 3px solid var(--amber); padding-left: 8px; }
+:where(.con-modal) .con-fee-row .con-fee-in { height: 30px; padding: 0 6px; font-size: 13px; width: 100%; min-width: 0; box-sizing: border-box; text-align: right; font-weight: 400; }
+:where(.con-modal) .con-fee-row .con-fee-x { text-align: center; color: var(--color-text-muted); white-space: nowrap; font-size: 0.8rem; }
+:where(.con-modal) .con-fee-row.is-extra { grid-template-columns: minmax(0, 1fr) 30px 72px 84px 26px; }
+:where(.con-modal) .con-fee-row.is-extra .con-fee-label { height: 30px; padding: 0 8px; font-size: 13px; width: 100%; min-width: 0; box-sizing: border-box; font-weight: 400; }
+:where(.con-modal) .con-fee-row.is-extra .con-fee-in { grid-column: 3; }
+:where(.con-modal) .con-fee-row.is-extra > span:last-child { grid-column: 5; }
+:where(.con-modal) .con-fee-row.con-fee-total { grid-template-columns: minmax(0, 1fr) auto 84px 26px; font-weight: 700; border-bottom: 0; border-top: 2px solid var(--color-border); padding-top: 8px; }
+:where(.con-modal) .con-fee-total .con-money { font-size: 1rem; color: var(--color-primary); }
+/* Special price (10.12.2026): eigene Zeile über der Summe; ersetzte Zeilen durchgestrichen */
+:where(.con-modal) .con-fee-row.con-fee-special { grid-template-columns: minmax(0, 1fr) 30px 72px 84px 26px; }
+:where(.con-modal) .con-fee-row.con-fee-special.is-on .con-fee-label { border-left: 3px solid var(--color-primary); padding-left: 8px; }
+:where(.con-modal) .con-fee-row.con-fee-special.is-on { border-bottom: 0; }
+:where(.con-modal) .con-fee-row.is-covered > .con-money { text-decoration: line-through; color: var(--color-text-muted); }
+:where(.con-modal) .con-fee-row.is-covered .con-fee-label > div:first-child { color: var(--color-text-muted); }
+:where(.con-modal) .con-fee-special-opts { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; padding: 0 0 8px 11px; border-bottom: 1px solid var(--color-border); }
+:where(.con-modal) .con-fee-special-opts .field-input { flex: 1 1 260px; min-width: 0; height: 30px; padding: 0 8px; font-size: 13px; font-weight: 400; }
+
+/* Checkliste */
+:where(.con-modal) .con-cl-bar { margin-bottom: 10px; }
+:where(.con-modal) .con-cl-g { margin-bottom: 10px; }
+:where(.con-modal) .con-cl-gname { display: flex; justify-content: space-between; align-items: baseline; font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: var(--color-text-secondary); margin: 4px 0 2px; }
+:where(.con-modal) .con-cl-row { display: grid; grid-template-columns: minmax(0, 1fr) auto 124px; gap: 8px; align-items: center; padding: 2px 6px; margin: 0 -6px; border-radius: 6px; }
+:where(.con-modal) .con-cl-row:hover { background: rgba(71,85,105,.06); }
+:where(.con-modal) .con-cl-row .con-check { white-space: normal; align-items: flex-start; line-height: 1.3; }
+:where(.con-modal) .con-cl-row .con-check input { margin-top: 2px; }
+:where(.con-modal) .con-cl-row.is-done .con-check > span { color: var(--color-text-muted); text-decoration: line-through; }
+/* Kommentar-Feld ruhig: nur sichtbar mit Inhalt, beim Überfahren oder im Fokus */
+:where(.con-modal) .con-cl-comment { height: 26px; padding: 0 8px; font-size: 12px; font-weight: 400; background: transparent; border-color: transparent; transition: opacity .12s, border-color .12s; }
+:where(.con-modal) .con-cl-row:not(.has-comment):not(:hover):not(:focus-within) .con-cl-comment { opacity: 0; }
+:where(.con-modal) .con-cl-row:hover .con-cl-comment, :where(.con-modal) .con-cl-row:focus-within .con-cl-comment { background: var(--card-bg); border-color: var(--color-border); }
+:where(.con-modal) .con-cl-row.has-comment .con-cl-comment { background: var(--card-bg); border-color: var(--color-border); }
+
+/* Dokumente und Verlauf */
+:where(.con-modal) .con-doc { display: flex; gap: 6px; align-items: center; padding: 6px 0; border-bottom: 1px solid var(--color-border); font-size: 0.85rem; }
+:where(.con-modal) .con-doc-main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+:where(.con-modal) .con-doc-name { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--color-text); font-weight: 500; }
+:where(.con-modal) .con-doc-kind { font-size: 0.66rem; font-weight: 700; padding: 1px 7px; border-radius: 999px; background: rgba(71,85,105,.12); color: var(--slate); white-space: nowrap; }
+:where(.con-modal) .con-doc-kind.k-signed { background: var(--green-bg); color: var(--green); }
+:where(.con-modal) .con-doc-kind.k-insurance { background: var(--blue-bg); color: var(--blue); }
+:where(.con-modal) .con-doc-kind.k-agreement { background: var(--purple-bg); color: var(--purple); }
+:where(.con-modal) .con-upload-row { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 10px; }
+:where(.con-modal) .con-log-add { display: flex; gap: 8px; margin-bottom: 8px; }
+:where(.con-modal) .con-log-add .field-input { flex: 1; height: 32px; font-size: 13px; }
+:where(.con-modal) .con-log-item { display: flex; gap: 8px; padding: 6px 0; border-bottom: 1px solid var(--color-border); }
+:where(.con-modal) .con-log-ic { flex: 0 0 18px; text-align: center; font-size: 13px; padding-top: 1px; }
+:where(.con-modal) .con-log-item > div { min-width: 0; }
+:where(.con-modal) .con-log-meta { font-size: 0.75rem; color: var(--color-text-secondary); }
+:where(.con-modal) .con-log-body { font-size: 0.85rem; white-space: pre-wrap; margin-top: 2px; }
+
+/* ============================================================
+   EINSTELLUNGEN
+   ============================================================ */
+:where(#concerts-module) .con-settings { display: flex; flex-direction: column; gap: 14px; }
+:where(#concerts-module) .con-set-card { padding: 16px 18px; margin: 0; }
+:where(#concerts-module) .con-set-hd { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; margin-bottom: 10px; flex-wrap: wrap; }
+:where(#concerts-module) .con-set-hd > div:first-child { flex: 1 1 420px; min-width: 0; }
+:where(#concerts-module) .con-set-hd h3 { margin: 0 0 2px; font-size: 1.05rem; }
+:where(#concerts-module) .con-set-acts { display: flex; gap: 8px; flex: 0 0 auto; }
+:where(#concerts-module) .con-set-sub { font-weight: 700; font-size: 0.85rem; margin: 10px 0 6px; }
+:where(#concerts-module) .con-section { border: 1px solid var(--color-border); border-radius: 8px; padding: 8px 10px; margin-bottom: 8px; }
+:where(#concerts-module) .con-section-hd { display: flex; gap: 8px; align-items: center; margin-bottom: 6px; }
+:where(#concerts-module) .con-section-hd .field-input { flex: 1; height: 34px; font-weight: 600; }
+:where(#concerts-module) .con-section-tools button, :where(#concerts-module) .con-clause button, :where(#concerts-module) .con-cl-item button, :where(#concerts-module) .con-cl-group-hd button { background: none; border: 0; cursor: pointer; color: var(--color-text-secondary); font-size: 14px; padding: 2px 6px; }
+:where(#concerts-module) .con-section textarea, :where(#concerts-module) .con-clause textarea { width: 100%; box-sizing: border-box; font-family: inherit; font-size: 13px; line-height: 1.45; padding: 8px 10px; }
+:where(#concerts-module) .con-clause { display: grid; grid-template-columns: 24px 1fr 28px; gap: 6px; align-items: start; margin-bottom: 6px; }
+:where(#concerts-module) .con-clause-n { font-weight: 700; padding-top: 8px; }
+:where(#concerts-module) .con-fee-table .con-inline { gap: 4px; white-space: nowrap; }
+:where(#concerts-module) .con-fee-table .field-input { width: 84px; height: 32px; padding: 0 6px; font-size: 13px; flex: 0 0 auto; }
+:where(#concerts-module) .con-fee-table .con-narrow { width: 56px; }
+:where(#concerts-module) .con-cl-group { border: 1px solid var(--color-border); border-radius: 8px; padding: 8px 10px; margin-bottom: 8px; display: flex; flex-direction: column; gap: 4px; }
+:where(#concerts-module) .con-cl-group-hd { display: flex; gap: 6px; align-items: center; margin-bottom: 4px; }
+:where(#concerts-module) .con-cl-group-hd .field-input { flex: 1; height: 32px; font-weight: 700; font-size: 13px; }
+:where(#concerts-module) .con-cl-item { display: flex; gap: 6px; align-items: center; }
+:where(#concerts-module) .con-cl-item .field-input { flex: 1; height: 30px; font-size: 13px; }
+
+@media (max-width: 1100px) {
+    .con-modal.con-detail .con-body { grid-template-columns: 1fr; overflow-y: auto; }
+    .con-modal.con-detail .con-main, .con-modal.con-detail .con-side { overflow: visible; border-left: 0; }
+    :where(.con-modal) .con-date { grid-template-columns: 32px 134px 142px auto auto; }
+    :where(.con-modal) .con-date .con-date-note { grid-column: 2 / 6; }
+    :where(.con-modal) .con-date .con-icon-btn { grid-column: 1; grid-row: 2; }
+}
+@media (max-width: 800px) { .con-modal.con-detail { height: auto; max-height: 92vh; } #concerts-module #conSearch { width: 100%; } }
+
+/* ============================================================
+   REITER „OUR SERIES" (Recitals, ConcertSeries.js) — Seite unter #recitals-module, Fenster unter .rec-modal.
+   Bis 18.10.2026 modules/Settings/OrganRecitals/OrganRecitals.css; app.js lädt je Tab nur Concerts.css, darum hier.
+   ============================================================ */
+:where(#recitals-module, .rec-modal) [hidden] { display: none !important; }
+:where(#recitals-module, .rec-modal) .rec-empty { padding: 32px; text-align: center; color: var(--color-text-secondary); }
+:where(#recitals-module, .rec-modal) .rec-sub { font-size: 0.78rem; font-weight: 400; color: var(--color-text-secondary); }
+:where(#recitals-module, .rec-modal) .rec-money { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+:where(#recitals-module, .rec-modal) .rec-name { font-weight: 600; color: var(--color-text); }
+:where(#recitals-module) .ip-pill.tint-gray { background: rgba(71,85,105,.12); color: var(--slate); }
+:where(#recitals-module) .rec-chip { display: inline-flex; align-items: center; padding: 1px 8px; border-radius: var(--radius-pill); font-size: 0.72rem; font-weight: 600; white-space: nowrap; line-height: 1.6; }
+:where(#recitals-module) .rec-chip.is-ok { color: var(--green); background: var(--green-bg); }
+:where(#recitals-module) .rec-chip.is-warn { color: var(--amber-text); background: var(--amber-bg); }
+:where(#recitals-module) .rec-chips { display: flex; flex-wrap: wrap; gap: 4px; }
+
+/* ---- Seite ---- */
+#recitals-module .rec-tabs { display: flex; gap: 2px; margin-bottom: 14px; border-bottom: 1px solid var(--color-border); }
+#recitals-module .rec-tab { display: inline-flex; align-items: center; gap: 7px; padding: 9px 14px 8px; margin-bottom: -1px; border: 0; border-bottom: 2px solid transparent; background: none; font: inherit; font-size: 0.9rem; font-weight: 600; color: var(--color-text-secondary); cursor: pointer; }
+#recitals-module .rec-tab:hover { color: var(--color-primary); }
+#recitals-module .rec-tab.active { color: var(--color-primary); border-bottom-color: var(--brand-gold); }
+#recitals-module .rec-summary { margin-bottom: 14px; }
+#recitals-module .rec-tile { text-align: left; font: inherit; }
+#recitals-module .rec-tile.is-click { cursor: pointer; transition: border-color .15s; }
+#recitals-module .rec-tile.is-click:hover { border-color: var(--brand-gold); }
+#recitals-module .rec-neg { color: var(--red); }
+#recitals-module .toolbar-group { display: flex; flex-direction: row; align-items: center; gap: 8px; flex-wrap: wrap; }
+:where(#recitals-module) .toolbar-group .field-input, :where(#recitals-module) .toolbar-group .field-select { height: 34px; padding: 0 10px; font-size: 13px; box-sizing: border-box; }
+#recitals-module #recSearch { width: 260px; flex: 0 0 auto; }
+#recitals-module #recStatus, #recitals-module #recSeason { width: 160px; flex: 0 0 auto; }
+#recitals-module #recArchiveToggle.active { background: var(--color-primary); border-color: var(--color-primary); color: #fff; }
+:where(#recitals-module) .rec-row { cursor: pointer; }
+:where(#recitals-module) .rec-row.is-past td { opacity: .65; }
+:where(#recitals-module) .rec-row.is-cancelled td { opacity: .5; text-decoration: line-through; }
+:where(#recitals-module) .rec-table td { vertical-align: middle; }
+:where(#recitals-module) .rec-dates { white-space: nowrap; }
+:where(#recitals-module) .rec-day { font-weight: 600; color: var(--color-text); }
+:where(#recitals-module) .rec-total { font-weight: 700; color: var(--color-primary); }
+:where(#recitals-module) .rec-clip { max-width: 260px; font-size: 0.85rem; }
+:where(#recitals-module) .rec-stars { color: var(--brand-gold); white-space: nowrap; letter-spacing: 1px; }
+:where(#recitals-module) .rec-star-off { color: var(--color-border); }
+:where(#recitals-module) .rec-act { text-align: right; white-space: nowrap; }
+:where(#recitals-module) .rec-act .btn-sm { height: 30px; padding: 0 10px; font-size: 12.5px; }
+:where(#recitals-module) .rec-table tfoot th { text-align: left; border-top: 2px solid var(--color-border); font-size: 0.875rem; text-transform: none; letter-spacing: 0; color: var(--color-primary); font-weight: 700; }
+:where(#recitals-module) .rec-table tfoot th.rec-money { text-align: right; }
+
+/* ---- Einstellungen ---- */
+:where(#recitals-module) .rec-settings { display: flex; flex-direction: column; gap: 14px; }
+:where(#recitals-module) .rec-set-card { padding: 16px 18px; margin: 0; }
+:where(#recitals-module) .rec-set-card h3 { margin: 0 0 2px; font-size: 1.05rem; }
+:where(#recitals-module) .rec-set-card p { margin: 0 0 12px; }
+
+/* ---- Fenster ---- */
+.rec-modal { padding: 20px; max-height: 92vh; overflow-y: auto; }
+.rec-modal.rec-detail { width: min(860px, calc(100vw - 32px)); }
+.rec-modal.rec-small { width: min(720px, calc(100vw - 32px)); }
+.rec-modal.rec-tiny { width: min(400px, calc(100vw - 32px)); }
+:where(.rec-modal) .rec-hd { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 12px; flex-wrap: wrap; }
+:where(.rec-modal) .rec-hd-main { min-width: 0; }
+:where(.rec-modal) .rec-hd-actions { display: flex; gap: 8px; align-items: center; }
+:where(.rec-modal) .rec-title { font-size: 1.15rem; font-weight: 700; color: var(--color-primary); }
+.rec-modal .rec-x { width: 32px; height: 32px; border: 0; border-radius: 50%; background: rgba(71,85,105,.1); color: var(--color-text-secondary); font-size: 20px; line-height: 1; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; }
+.rec-modal .rec-x:hover { background: rgba(71,85,105,.18); color: var(--color-text); }
+:where(.rec-modal) .rec-status-wrap { display: inline-flex; align-items: center; gap: 6px; font-size: 0.78rem; font-weight: 600; color: var(--color-text-secondary); }
+:where(.rec-modal) .rec-status-wrap .field-select { height: 34px; min-width: 150px; padding: 0 10px; font-size: 13px; font-weight: 600; }
+:where(.rec-modal) .rec-sec { margin-bottom: 14px; }
+:where(.rec-modal) .rec-sec h4 { margin: 0 0 8px; padding-bottom: 4px; border-bottom: 1px solid var(--color-border); font-size: 0.72rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--color-text-muted); }
+:where(#recitals-module, .rec-modal) .rec-grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2px 14px; }
+:where(#recitals-module, .rec-modal) .rec-grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2px 14px; }
+:where(.rec-modal) .rec-grid-2.rec-tight { gap: 0 10px; }
+:where(#recitals-module, .rec-modal) .rec-field { display: flex; flex-direction: column; gap: 4px; font-size: 0.74rem; font-weight: 600; color: var(--color-text-secondary); margin-bottom: 8px; min-width: 0; }
+:where(#recitals-module, .rec-modal) .rec-field .field-input, :where(#recitals-module, .rec-modal) .rec-field .field-select { font-weight: 400; width: 100%; box-sizing: border-box; }
+:where(#recitals-module, .rec-modal) .rec-field input.field-input, :where(#recitals-module, .rec-modal) .rec-field select.field-select { height: 34px; padding: 0 10px; font-size: 13.5px; }
+:where(.rec-modal) .rec-field textarea.field-input { font-family: inherit; font-size: 13px; line-height: 1.4; padding: 7px 10px; resize: vertical; }
+:where(.rec-modal) .rec-wide { grid-column: 1 / -1; }
+:where(.rec-modal) .rec-inline { display: flex; gap: 8px; align-items: center; }
+:where(.rec-modal) .rec-inline > .field-select { flex: 1; min-width: 0; }
+:where(.rec-modal) .rec-inline .btn-sm { height: 34px; padding: 0 12px; font-size: 13px; }
+/* Weitere Mitwirkende (Duo, Live-Malerei …): Person · Rolle · Honorar · bezahlt am · × */
+:where(.rec-modal) .rec-perfs { display: flex; flex-direction: column; gap: 6px; margin-bottom: 6px; }
+:where(.rec-modal) .rec-perf { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1.3fr) 120px 150px 28px; gap: 8px; align-items: center; }
+:where(.rec-modal) .rec-perf .rec-perf-x { width: 28px; height: 28px; font-size: 18px; }
+@media (max-width: 760px) { :where(.rec-modal) .rec-perf { grid-template-columns: 1fr 1fr; } }
+:where(#recitals-module, .rec-modal) .rec-amt { display: flex; align-items: center; gap: 0; }
+:where(#recitals-module, .rec-modal) .rec-amt > span { height: 34px; padding: 0 9px; display: inline-flex; align-items: center; border: 1px solid var(--color-border); border-right: 0; border-radius: 8px 0 0 8px; background: var(--color-bg-subtle); color: var(--color-text-secondary); font-weight: 600; box-sizing: border-box; }
+:where(#recitals-module, .rec-modal) .rec-amt .field-input { border-radius: 0 8px 8px 0; text-align: right; font-variant-numeric: tabular-nums; }
+:where(.rec-modal) .rec-check { display: inline-flex; gap: 6px; align-items: center; font-size: 13px; font-weight: 400; color: var(--color-text); white-space: nowrap; cursor: pointer; }
+:where(.rec-modal) .rec-contact { display: flex; flex-direction: column; gap: 1px; justify-content: center; min-height: 34px; font-size: 0.85rem; font-weight: 400; color: var(--color-text); padding: 4px 10px; border-left: 3px solid var(--brand-gold); background: var(--color-bg-subtle); border-radius: 0 6px 6px 0; box-sizing: border-box; }
+:where(.rec-modal) .rec-contact-name { font-weight: 600; }
+/* Kostenzeilen: Symbol · Betrag · Details · Summe (+ gebucht) */
+:where(.rec-modal) .rec-costs { display: flex; flex-direction: column; }
+:where(.rec-modal) .rec-cost { display: grid; grid-template-columns: 28px 220px minmax(0, 1fr) 100px; gap: 0 12px; align-items: end; padding: 8px 0 0; border-bottom: 1px solid var(--color-border); }
+:where(.rec-modal) .rec-cost-ic { font-size: 18px; align-self: center; padding-top: 10px; }
+:where(.rec-modal) .rec-cost-sum { text-align: right; font-weight: 600; font-variant-numeric: tabular-nums; padding-bottom: 16px; }
+:where(.rec-modal) .rec-cost-flag { grid-column: 3 / 5; padding: 0 0 8px; margin-top: -2px; }
+:where(.rec-modal) .rec-cost > .rec-grid-2 { min-width: 0; grid-template-columns: 64px minmax(0, 1fr); gap: 0 8px; }
+:where(.rec-modal) .rec-cost-total { border-bottom: 0; border-top: 2px solid var(--color-border); margin-top: -1px; padding: 10px 0 0; font-weight: 700; color: var(--color-primary); align-items: center; }
+:where(.rec-modal) .rec-cost-total .rec-cost-sum { font-size: 1.1rem; padding-bottom: 0; }
+:where(.rec-modal) .rec-rate { display: flex; gap: 2px; height: 34px; align-items: center; }
+:where(.rec-modal) .rec-rate button { border: 0; background: none; font-size: 22px; line-height: 1; color: var(--color-border); cursor: pointer; padding: 0 2px; }
+:where(.rec-modal) .rec-rate button.on { color: var(--brand-gold); }
+:where(#recitals-module, .rec-modal) .rec-foot { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; align-items: center; }
+:where(.rec-modal) .rec-foot .btn { height: 34px; padding: 0 14px; font-size: 13px; }
+
+@media (max-width: 760px) {
+    :where(#recitals-module, .rec-modal) .rec-grid-2, :where(#recitals-module) .rec-grid-4 { grid-template-columns: 1fr; }
+    :where(.rec-modal) .rec-cost { grid-template-columns: 24px minmax(0, 1fr) 90px; }
+    :where(.rec-modal) .rec-cost > :nth-child(3) { grid-column: 2 / 4; }
+    :where(.rec-modal) .rec-cost-flag { grid-column: 2 / 4; }
+    #recitals-module #recSearch { width: 100%; }
+}
+
+/* ---- Reiter-Shell (Concerts.js: Our series · Rentals) und der Dienst eines Konzerts (In Services) ---- */
+#concerts-shell [hidden] { display: none !important; }
+#concerts-shell > .subnav { margin-bottom: 14px; }
+:where(#concerts-module, .con-modal) .con-service, :where(#recitals-module, .rec-modal) .rec-service { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; min-height: 34px; }
+:where(.con-modal) .con-service > .field-select, :where(.rec-modal) .rec-service > .field-select { flex: 1 1 260px; height: 34px; padding: 0 10px; font-size: 13px; font-weight: 400; }
+:where(.con-modal) .con-service-row { margin-bottom: 8px; padding: 6px 10px; border-radius: 8px; background: var(--brand-softer); border: 1px solid var(--brand-line); }
+:where(.con-modal) .con-service-row .con-sub, :where(.rec-modal) .rec-service .rec-contact { flex: 1 1 200px; }
+:where(.rec-modal) .rec-service .btn-sm, :where(.con-modal) .con-service .btn-sm { height: 32px; padding: 0 12px; font-size: 13px; }
+
+/* Our series, alle Saisons: Kopfzeile je Saison (mit Budget) und Zwischensumme */
+:where(#recitals-module) .rec-season-row th { background: var(--color-bg-secondary, #f1f5f9); text-align: left; padding: 10px 12px; text-transform: none; letter-spacing: 0; }
+:where(#recitals-module) .rec-season-name { font-weight: 700; font-size: 0.95rem; color: var(--color-primary); margin-right: 10px; }
+:where(#recitals-module) .rec-season-budget { float: right; border: 1px solid var(--color-border); background: #fff; border-radius: 999px; padding: 2px 10px; font-size: 0.78rem; cursor: pointer; color: inherit; }
+:where(#recitals-module) .rec-season-budget:hover { border-color: var(--color-primary); }
+:where(#recitals-module) .rec-season-sum th { text-align: left; font-size: 0.82rem; text-transform: none; letter-spacing: 0; color: var(--color-text-secondary, #475569); font-weight: 600; border-bottom: 2px solid var(--color-border); }
+:where(#recitals-module) .rec-season-sum th.rec-money { text-align: right; }
+
+/* To-dos je Konzert (06.11.2026): Text bricht um, darunter Fälligkeit + Details */
+.con-modal .con-todo { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 6px; align-items: start; padding: 4px 6px; margin: 0 -6px; border-radius: 6px; }
+.con-modal .con-todo:hover { background: rgba(71,85,105,.06); }
+.con-modal .con-todo > input[type=checkbox] { margin-top: 6px; }
+.con-modal .con-todo-main { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.con-modal .con-todo .field-input { min-height: 0; box-shadow: none; }
+.con-modal .con-todo .con-todo-what { font-family: inherit; height: auto; padding: 2px 6px; font-size: 13px; font-weight: 500; line-height: 1.35; resize: none; overflow: hidden; background: transparent; border-color: transparent; }
+.con-modal .con-todo-meta { display: flex; gap: 6px; align-items: center; padding-left: 0; }
+.con-modal .con-todo .con-todo-date { flex: 0 0 auto; width: 128px; height: 24px; padding: 0 6px; font-size: 12px; background: transparent; border-color: transparent; color: var(--color-text-muted); }
+.con-modal .con-todo .con-todo-note { flex: 1; min-width: 0; height: 24px; padding: 0 6px; font-size: 12px; background: transparent; border-color: transparent; color: var(--color-text-muted); }
+.con-modal .con-todo .con-todo-note:placeholder-shown:not(:focus) { opacity: 0; }
+.con-modal .con-todo:hover .con-todo-note { opacity: 1; }
+.con-modal .con-todo .field-input:focus, .con-modal .con-todo:hover .field-input { background: var(--card-bg); border-color: var(--color-border); }
+.con-modal .con-todo.is-late .con-todo-date { color: #b91c1c; font-weight: 600; }
+.con-modal .con-todo.is-done .con-todo-what { text-decoration: line-through; color: var(--color-text-muted); }
+.con-modal .con-todo.is-done { opacity: .7; }
+.con-modal .con-todo-add { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 6px; margin-top: 8px; }
+.con-modal .con-todo-add .field-input { height: 32px; font-size: 13px; min-width: 0; }
+.con-modal .con-todo-add [data-todonewdate] { width: 128px; }
+.con-modal .con-todo-hint { margin-top: 4px; font-size: 11px; }
+
+/* To-dos im eigenen Reiter: mehr Platz */
+.con-modal.con-detail [data-cpane="todos"] .con-todo { padding: 6px 8px; margin: 0; border-bottom: 1px solid var(--color-border); border-radius: 0; }
+.con-modal.con-detail [data-cpane="todos"] .con-todo .con-todo-what { font-size: 14px; }
+.con-modal.con-detail [data-cpane="todos"] .con-todo-add { grid-template-columns: minmax(0, 1fr) 150px auto; margin-top: 12px; }

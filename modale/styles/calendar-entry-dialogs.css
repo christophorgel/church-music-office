@@ -1,0 +1,20 @@
+/* /modale/styles/calendar-entry-dialogs.css — Meeting-/Tag-Info-Dialog (modale/CalendarEntryDialogs.js).
+   Position/Abdunklung: Overlay-Listen in styles/components.css (.cal-dialog-backdrop). */
+.cal-dialog-backdrop { position: fixed; inset: 0; z-index: 1400; display: flex; align-items: center; justify-content: center; padding: 20px; }
+.cal-dialog { width: 460px; max-width: 100%; background: var(--color-bg-elevated); color: var(--color-text); border: 1px solid var(--color-border); border-radius: var(--radius-lg); padding: 20px; box-shadow: var(--shadow-xl); }
+.cal-dialog-hd { font-size: 16px; font-weight: 700; margin-bottom: 16px; color: var(--color-primary); }
+.cal-field { display: flex; flex-direction: column; gap: 5px; margin-bottom: 12px; font-size: 12px; color: var(--color-text-secondary); }
+.cal-field input { padding: 8px 10px; background: var(--color-bg); border: 1px solid var(--color-border); border-radius: var(--radius-sm); color: var(--color-text); font-size: 14px; }
+.cal-field input:focus { outline: none; border-color: var(--color-primary-light); box-shadow: 0 0 0 2px rgba(30, 58, 95, 0.1); }
+.cal-field-row { display: flex; gap: 12px; }
+.cal-field-row .cal-field { flex: 1; }
+.cal-dialog-ft { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-top: 6px; }
+.cal-dialog-ft > div { display: flex; gap: 10px; }
+/* Meeting oder Event (seit 30.09.2026) */
+.cal-kind { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: -4px 0 14px; font-size: 13px; color: var(--color-text); }
+.cal-kind label { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; }
+.cal-field[hidden] { display: none; }
+
+/* „Pending" im Termin-Dialog (21.10.2026) */
+.cal-check { display: flex; align-items: center; gap: 8px; margin: 2px 0 10px; font-size: 14px; cursor: pointer; }
+.cal-check input { width: 16px; height: 16px; margin: 0; }

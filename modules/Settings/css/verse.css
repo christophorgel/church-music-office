@@ -1,0 +1,167 @@
+/* Settings → Liturgical Calendar (SettingsVerse.js) — nur Tokens, gescoped auf Settings-Modul bzw. .settings-modal */
+
+:where(#settings-module) .lc-page .lc-loading,
+:where(#settings-module) .lc-page .lc-empty {
+    color: var(--color-text-muted);
+    text-align: center;
+    padding: 1.5rem 0;
+}
+
+:where(#settings-module) .lc-page .lc-error {
+    color: var(--color-error);
+    background: var(--color-error-bg);
+    border-radius: var(--radius-md);
+    padding: 0.6rem 0.9rem;
+}
+
+:where(#settings-module) .lc-search { min-width: 260px; }
+:where(#settings-module) .lc-count {
+    align-self: center;
+    font-size: var(--fs-caption);
+    color: var(--color-text-muted);
+    font-variant-numeric: tabular-nums;
+}
+:where(#settings-module) .lc-fcount {
+    margin-left: 0.25rem;
+    opacity: 0.7;
+    font-variant-numeric: tabular-nums;
+}
+
+/* Tabelle */
+:where(#settings-module) .lc-table tr[hidden] { display: none !important; }
+:where(#settings-module) .lc-table .lc-nowrap { white-space: nowrap; }
+:where(#settings-module) .lc-table .lc-col-act { text-align: right; white-space: nowrap; width: 1%; }
+:where(#settings-module) .lc-table tr.is-incomplete > td:first-child { box-shadow: inset 3px 0 0 var(--color-warning); }
+
+:where(#settings-module) .lc-feast { min-width: 200px; }
+:where(#settings-module) .lc-feast-btn {
+    padding: 0;
+    border: 0;
+    background: none;
+    font: inherit;
+    font-weight: 600;
+    color: var(--color-text);
+    text-align: left;
+    cursor: pointer;
+}
+:where(#settings-module) .lc-feast-btn:hover,
+:where(#settings-module) .lc-feast-btn:focus-visible { color: var(--color-primary); text-decoration: underline; outline: none; }
+:where(#settings-module) .lc-sub {
+    margin-top: 2px;
+    font-size: var(--fs-caption);
+    color: var(--color-text-muted);
+}
+:where(#settings-module) .lc-color { display: inline-flex; align-items: center; gap: 4px; }
+:where(#settings-module) .lc-swatch {
+    width: 10px;
+    height: 10px;
+    border-radius: var(--radius-full);
+    background: var(--lc-swatch);
+    border: 1px solid var(--color-border);
+}
+
+:where(#settings-module) .lc-cycles { display: inline-flex; gap: 3px; }
+:where(#settings-module) .lc-cycle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 22px;
+    height: 22px;
+    border-radius: var(--radius-full);
+    font-size: 0.7rem;
+    font-weight: 700;
+    cursor: default;
+}
+:where(#settings-module) .lc-cycle.is-complete { color: var(--green); background: var(--green-bg); }
+:where(#settings-module) .lc-cycle.is-missing { color: var(--amber-text); background: var(--amber-bg); }
+
+:where(#settings-module) .lc-verse {
+    max-width: 220px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    cursor: text;
+}
+:where(#settings-module) .lc-verse:hover { background: var(--color-bg-hover); }
+:where(#settings-module) .lc-verse:focus-visible { outline: 2px solid var(--color-primary); outline-offset: -2px; }
+:where(#settings-module) .lc-verse .lc-missing-text { color: var(--amber-text); font-size: var(--fs-caption); font-style: italic; }
+:where(#settings-module) .lc-verse.editing {
+    max-width: none;
+    min-width: 240px;
+    white-space: normal;
+    padding: 4px;
+    overflow: visible;
+}
+:where(#settings-module) .lc-inline-input {
+    width: 100%;
+    min-width: 220px;
+    resize: vertical;
+    font-family: inherit;
+}
+
+/* Modal (liegt im .settings-modal, außerhalb von #settings-module) */
+.settings-modal .lc-modal-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.75rem 1rem;
+}
+.settings-modal .lc-modal-grid .lc-span-2 { grid-column: span 2; }
+.settings-modal .lc-modal .field-input,
+.settings-modal .lc-modal .field-select { width: 100%; min-width: 0; box-sizing: border-box; }
+
+.settings-modal .lc-readings-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin: 1.25rem 0 0.5rem;
+}
+.settings-modal .lc-readings-head h4 {
+    margin: 0;
+    font-size: var(--fs-subheadline);
+    font-weight: 600;
+    color: var(--color-text);
+}
+.settings-modal .lc-copy-a { height: 30px; padding: 0 0.7rem; font-size: 0.75rem; }
+
+.settings-modal .lc-grid-wrap { overflow-x: auto; }
+.settings-modal .lc-grid {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0.5rem 0.4rem;
+    margin: 0 -0.5rem;
+}
+.settings-modal .lc-grid thead th {
+    font-size: var(--fs-caption2);
+    font-weight: var(--fw-caption2);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--color-text-muted);
+    text-align: left;
+}
+.settings-modal .lc-grid tbody th {
+    width: 9rem;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--color-text-secondary);
+    text-align: left;
+    vertical-align: top;
+    padding-top: 0.45rem;
+    white-space: nowrap;
+}
+.settings-modal .lc-grid td { vertical-align: top; min-width: 12rem; }
+.settings-modal .lc-grid textarea { resize: vertical; font-family: inherit; }
+.settings-modal .lc-grid-input.is-missing {
+    border-color: var(--color-warning);
+    background: var(--color-warning-bg);
+}
+.settings-modal .lc-hint {
+    margin: 0.5rem 0 0;
+    font-size: var(--fs-caption);
+    color: var(--color-text-muted);
+}
+
+@media (max-width: 720px) {
+    .settings-modal .lc-modal-grid { grid-template-columns: 1fr; }
+    .settings-modal .lc-modal-grid .lc-span-2 { grid-column: auto; }
+}

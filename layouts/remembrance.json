@@ -1,0 +1,795 @@
+{
+  "version": 3,
+  "name": "remembrance",
+  "modalTitle": "Remembrance Mass",
+  "prefix": "details",
+  "serviceTypeCode": 44,
+  "options": {
+    "showChoirMultiselect": true
+  },
+  "sections": [
+    {
+      "id": "sec_music",
+      "title": "Music Selection",
+      "columns": 2,
+      "flow": "row",
+      "collapsible": false,
+      "fields": [
+        {
+          "id": "Processional",
+          "type": "music-select",
+          "registryKey": "Processional",
+          "label": "Prelude",
+          "dbKey": "Processional",
+          "column": 0,
+          "visibleWhen": {
+            "notFeast": [
+              "GOOD_FRIDAY"
+            ],
+            "notService": {
+              "feast": "Easter Vigil"
+            }
+          }
+        },
+        {
+          "id": "fld_oneanddone_invite_btn",
+          "type": "behavior-button",
+          "label": "Invite One & Done Singers",
+          "behaviorName": "oneanddone-invite",
+          "column": 0,
+          "visibleWhen": {
+            "service": {
+              "oneAndDone": true
+            },
+            "placeholder": true
+          }
+        },
+        {
+          "id": "Introit",
+          "type": "music-select",
+          "registryKey": "Introit",
+          "label": "Processional of the Signs",
+          "dbKey": "Introit",
+          "column": 0,
+          "overrides": {
+            "categories": [
+              "choir",
+              "hymntune",
+              "liturgy"
+            ]
+          }
+        },
+        {
+          "id": "ProclamationBirth",
+          "type": "music-select",
+          "registryKey": "ProclamationBirth",
+          "label": "Proclamation of the Birth",
+          "dbKey": "ProclamationOfTheBirth",
+          "column": 0,
+          "visibleWhen": {
+            "feast": [
+              "CHRISTMAS"
+            ]
+          },
+          "overrides": {
+            "categories": [
+              "choir",
+              "ensemble",
+              "liturgy"
+            ]
+          }
+        },
+        {
+          "id": "HymnOpen",
+          "type": "music-select",
+          "registryKey": "HymnOpen",
+          "label": "Opening Hymn",
+          "dbKey": "Opening Hymn",
+          "column": 0,
+          "visibleWhen": {
+            "notFeast": [
+              "GOOD_FRIDAY"
+            ],
+            "notService": {
+              "feast": "Easter Vigil"
+            }
+          },
+          "overrides": {
+            "includeByTag": "entrance hymn",
+            "categories": [
+              "choir",
+              "ensemble",
+              "hymntune"
+            ]
+          }
+        },
+        {
+          "id": "Kyrie",
+          "type": "music-select",
+          "registryKey": "Kyrie",
+          "label": "Kyrie",
+          "dbKey": "Kyrie",
+          "column": 0,
+          "visibleWhen": {
+            "notFeast": [
+              "CHRISTMAS",
+              "HOLY_THURSDAY",
+              "GOOD_FRIDAY",
+              "EASTER_SUNDAY"
+            ],
+            "notService": {
+              "feast": "Easter Vigil"
+            },
+            "easterSundays": false
+          },
+          "overrides": {
+            "acclamation": true,
+            "categories": [
+              "choir",
+              "ensemble",
+              "liturgy"
+            ],
+            "omittedOption": true
+          }
+        },
+        {
+          "id": "SprinklingRiteSeason",
+          "type": "music-select",
+          "registryKey": "SprinklingRite",
+          "label": "Sprinkling Rite",
+          "dbKey": "SprinklingRite",
+          "column": 0,
+          "visibleWhen": {
+            "easterSundays": true
+          }
+        },
+        {
+          "id": "PresentationHolyOils",
+          "type": "music-select",
+          "registryKey": "PresentationHolyOils",
+          "label": "Presentation of the Holy Oils",
+          "dbKey": "PresentationHolyOils",
+          "column": 0,
+          "visibleWhen": {
+            "feast": [
+              "HOLY_THURSDAY"
+            ]
+          }
+        },
+        {
+          "id": "Gloria",
+          "type": "music-select",
+          "registryKey": "Gloria",
+          "label": "Gloria",
+          "dbKey": "Gloria",
+          "column": 0,
+          "visibleWhen": {
+            "notFeast": [
+              "GOOD_FRIDAY"
+            ],
+            "notService": {
+              "feast": "Easter Vigil"
+            }
+          },
+          "overrides": {
+            "acclamation": true
+          }
+        },
+        {
+          "id": "Psalm",
+          "type": "music-select",
+          "registryKey": "Psalm",
+          "label": "Psalm",
+          "dbKey": "PsalmNumber",
+          "column": 0,
+          "overrides": {
+            "scholaChantTag": "Gradual"
+          },
+          "visibleWhen": {
+            "notService": {
+              "feast": "Easter Vigil"
+            }
+          }
+        },
+        {
+          "id": "Alleluia",
+          "type": "music-select",
+          "registryKey": "Alleluia",
+          "label": "Gospel Acclamation",
+          "dbKey": "Gospel",
+          "column": 0,
+          "overrides": {
+            "scholaChantTag": "Alleluia"
+          },
+          "visibleWhen": {
+            "notService": {
+              "feast": "Easter Vigil"
+            }
+          }
+        },
+        {
+          "id": "VigilPsalm1",
+          "type": "music-select",
+          "registryKey": "VigilPsalm1",
+          "label": "Psalm 1",
+          "dbKey": "VigilPsalm1",
+          "column": 0,
+          "visibleWhen": {
+            "service": {
+              "feast": "Easter Vigil"
+            }
+          }
+        },
+        {
+          "id": "VigilPsalm2",
+          "type": "music-select",
+          "registryKey": "VigilPsalm2",
+          "label": "Psalm 2",
+          "dbKey": "VigilPsalm2",
+          "column": 0,
+          "visibleWhen": {
+            "service": {
+              "feast": "Easter Vigil"
+            }
+          }
+        },
+        {
+          "id": "VigilPsalm3",
+          "type": "music-select",
+          "registryKey": "VigilPsalm3",
+          "label": "Psalm 3",
+          "dbKey": "VigilPsalm3",
+          "column": 0,
+          "visibleWhen": {
+            "service": {
+              "feast": "Easter Vigil"
+            }
+          }
+        },
+        {
+          "id": "VigilGloria",
+          "type": "music-select",
+          "registryKey": "VigilGloria",
+          "label": "Gloria",
+          "dbKey": "Gloria",
+          "column": 0,
+          "visibleWhen": {
+            "service": {
+              "feast": "Easter Vigil"
+            }
+          },
+          "overrides": {
+            "acclamation": true
+          }
+        },
+        {
+          "id": "SolemnAlleluia",
+          "type": "music-select",
+          "registryKey": "SolemnAlleluia",
+          "label": "Solemn Alleluia",
+          "dbKey": "SolemnAlleluia",
+          "column": 0,
+          "visibleWhen": {
+            "service": {
+              "feast": "Easter Vigil"
+            }
+          }
+        },
+        {
+          "id": "LitanyOfTheSaints",
+          "type": "music-select",
+          "registryKey": "LitanyOfTheSaints",
+          "label": "Litany of the Saints",
+          "dbKey": "LitanyOfTheSaints",
+          "column": 0,
+          "visibleWhen": {
+            "service": {
+              "feast": "Easter Vigil"
+            }
+          }
+        },
+        {
+          "id": "BlessingOfWater",
+          "type": "music-select",
+          "registryKey": "BlessingOfWater",
+          "label": "Blessing of the Water",
+          "dbKey": "BlessingOfWater",
+          "column": 0,
+          "visibleWhen": {
+            "service": {
+              "feast": "Easter Vigil"
+            }
+          }
+        },
+        {
+          "id": "RiteOfBaptism",
+          "type": "music-select",
+          "registryKey": "RiteOfBaptism",
+          "label": "Rite of Baptism",
+          "dbKey": "RiteOfBaptism",
+          "column": 0,
+          "visibleWhen": {
+            "service": {
+              "feast": "Easter Vigil"
+            }
+          }
+        },
+        {
+          "id": "SprinklingRite",
+          "type": "music-select",
+          "registryKey": "SprinklingRite",
+          "label": "Sprinkling Rite",
+          "dbKey": "SprinklingRite",
+          "column": 0,
+          "visibleWhen": {
+            "service": {
+              "feast": "Easter Vigil"
+            }
+          }
+        },
+        {
+          "id": "VigilHymn",
+          "type": "music-select",
+          "registryKey": "VigilHymn",
+          "label": "Hymn",
+          "dbKey": "VigilHymn",
+          "column": 0,
+          "visibleWhen": {
+            "service": {
+              "feast": "Easter Vigil"
+            }
+          }
+        },
+        {
+          "id": "WashingOfFeet1",
+          "type": "music-select",
+          "registryKey": "WashingOfFeet1",
+          "label": "Washing of the Feet 1",
+          "dbKey": "WashingOfFeet1",
+          "column": 0,
+          "visibleWhen": {
+            "feast": [
+              "HOLY_THURSDAY"
+            ]
+          }
+        },
+        {
+          "id": "WashingOfFeet2",
+          "type": "music-select",
+          "registryKey": "WashingOfFeet2",
+          "label": "Washing of the Feet 2",
+          "dbKey": "WashingOfFeet2",
+          "column": 0,
+          "visibleWhen": {
+            "feast": [
+              "HOLY_THURSDAY"
+            ]
+          }
+        },
+        {
+          "id": "WashingOfFeet3",
+          "type": "music-select",
+          "registryKey": "WashingOfFeet3",
+          "label": "Washing of the Feet 3",
+          "dbKey": "WashingOfFeet3",
+          "column": 0,
+          "visibleWhen": {
+            "feast": [
+              "HOLY_THURSDAY"
+            ]
+          }
+        },
+        {
+          "id": "UniversalPrayers",
+          "type": "music-select",
+          "registryKey": "UniversalPrayers",
+          "label": "Universal Prayers",
+          "dbKey": "UniversalPrayers",
+          "column": 0,
+          "visibleWhen": {
+            "feast": [
+              "HOLY_THURSDAY"
+            ]
+          }
+        },
+        {
+          "id": "Passion",
+          "type": "music-select",
+          "registryKey": "Passion",
+          "label": "Passion",
+          "dbKey": "Passion",
+          "column": 0,
+          "visibleWhen": {
+            "feast": [
+              "GOOD_FRIDAY"
+            ]
+          }
+        },
+        {
+          "id": "ShowingOfTheHolyCross",
+          "type": "music-select",
+          "registryKey": "ShowingOfTheHolyCross",
+          "label": "Showing of the Holy Cross",
+          "dbKey": "ShowingOfTheHolyCross",
+          "column": 0,
+          "visibleWhen": {
+            "feast": [
+              "GOOD_FRIDAY"
+            ]
+          }
+        },
+        {
+          "id": "AdorationOfTheHolyCross1",
+          "type": "music-select",
+          "registryKey": "AdorationOfTheHolyCross1",
+          "label": "Adoration of the Holy Cross 1",
+          "dbKey": "AdorationOfTheHolyCross1",
+          "column": 0,
+          "visibleWhen": {
+            "feast": [
+              "GOOD_FRIDAY"
+            ]
+          }
+        },
+        {
+          "id": "AdorationOfTheHolyCross2",
+          "type": "music-select",
+          "registryKey": "AdorationOfTheHolyCross2",
+          "label": "Adoration of the Holy Cross 2",
+          "dbKey": "AdorationOfTheHolyCross2",
+          "column": 0,
+          "visibleWhen": {
+            "feast": [
+              "GOOD_FRIDAY"
+            ]
+          }
+        },
+        {
+          "id": "AdorationOfTheHolyCross3",
+          "type": "music-select",
+          "registryKey": "AdorationOfTheHolyCross3",
+          "label": "Adoration of the Holy Cross 3",
+          "dbKey": "AdorationOfTheHolyCross3",
+          "column": 0,
+          "visibleWhen": {
+            "feast": [
+              "GOOD_FRIDAY"
+            ]
+          }
+        },
+        {
+          "id": "AdorationOfTheHolyCross4",
+          "type": "music-select",
+          "registryKey": "AdorationOfTheHolyCross4",
+          "label": "Adoration of the Holy Cross 4",
+          "dbKey": "AdorationOfTheHolyCross4",
+          "column": 0,
+          "visibleWhen": {
+            "feast": [
+              "GOOD_FRIDAY"
+            ]
+          }
+        },
+        {
+          "id": "DistributionOfAshes",
+          "type": "music-select",
+          "registryKey": "DistributionOfAshes",
+          "label": "Distribution of Ashes",
+          "dbKey": "DistributionOfAshes",
+          "column": 0,
+          "visibleWhen": {
+            "feast": [
+              "ASH_WEDNESDAY"
+            ]
+          },
+          "overrides": {
+            "category": "all"
+          }
+        },
+        {
+          "id": "Sequence",
+          "type": "music-select",
+          "registryKey": "Sequence",
+          "label": "Sequence",
+          "dbKey": "SequenceWorkID",
+          "column": 0,
+          "visibleWhen": {
+            "feast": [
+              "EASTER_SUNDAY",
+              "PENTECOST",
+              "CORPUS_CHRISTI",
+              "OUR_LADY_OF_SORROWS"
+            ]
+          },
+          "overrides": {
+            "category": "all",
+            "requireTag": true,
+            "tagFilter": "liturgy"
+          }
+        },
+        {
+          "id": "HymnOffertory",
+          "type": "music-select",
+          "registryKey": "HymnOffertory",
+          "label": "Offertory",
+          "dbKey": "Offertory",
+          "column": 0,
+          "overrides": {
+            "scholaChantTag": "Offertory",
+            "categories": [
+              "choir",
+              "ensemble",
+              "hymntune",
+              "offertory"
+            ],
+            "includeByTag": "offertory",
+            "occCategories": [
+              "offertory"
+            ]
+          }
+        },
+        {
+          "id": "Holy",
+          "type": "music-select",
+          "registryKey": "Holy",
+          "label": "Holy",
+          "dbKey": "Holy",
+          "column": 0,
+          "visibleWhen": {
+            "notFeast": [
+              "GOOD_FRIDAY"
+            ]
+          },
+          "overrides": {
+            "acclamation": true
+          }
+        },
+        {
+          "id": "MysteryOfFaith",
+          "type": "music-select",
+          "registryKey": "MysteryOfFaith",
+          "label": "Mystery of Faith",
+          "dbKey": "Mystery",
+          "column": 0,
+          "visibleWhen": {
+            "notFeast": [
+              "GOOD_FRIDAY"
+            ]
+          },
+          "overrides": {
+            "acclamation": true
+          }
+        },
+        {
+          "id": "Amen",
+          "type": "music-select",
+          "registryKey": "Amen",
+          "label": "Amen",
+          "dbKey": "Amen",
+          "column": 0,
+          "visibleWhen": {
+            "notFeast": [
+              "GOOD_FRIDAY"
+            ]
+          },
+          "overrides": {
+            "acclamation": true
+          }
+        },
+        {
+          "id": "Agnus",
+          "type": "music-select",
+          "registryKey": "Agnus",
+          "label": "Lamb of God",
+          "dbKey": "Agnus",
+          "column": 0,
+          "visibleWhen": {
+            "notFeast": [
+              "GOOD_FRIDAY"
+            ]
+          },
+          "overrides": {
+            "acclamation": true
+          }
+        },
+        {
+          "id": "HymnCommunion",
+          "type": "music-select",
+          "registryKey": "HymnCommunion",
+          "label": "Communion Hymn",
+          "dbKey": "Communion",
+          "column": 0,
+          "overrides": {
+            "includeByTag": "communion",
+            "scholaChantTag": "Communion",
+            "categories": [
+              "hymntune",
+              "choir",
+              "ensemble",
+              "communion"
+            ],
+            "occCategories": [
+              "communion"
+            ]
+          }
+        },
+        {
+          "id": "PostCommunionAnthem",
+          "type": "music-select",
+          "registryKey": "PostCommunionAnthem",
+          "label": "Choir Anthem (after Communion)",
+          "dbKey": "PostCommunionAnthem",
+          "column": 0,
+          "visibleWhen": {
+            "notFeast": [
+              "GOOD_FRIDAY"
+            ]
+          }
+        },
+        {
+          "id": "HymnAfterCommunion",
+          "type": "music-select",
+          "registryKey": "HymnAfterCommunion",
+          "label": "Hymn after Communion",
+          "dbKey": "HymnAfterCommunion",
+          "column": 0,
+          "visibleWhen": {
+            "feastName": "vigil mass|during the night|midnight"
+          },
+          "overrides": {
+            "categories": [
+              "choir",
+              "ensemble",
+              "hymntune"
+            ]
+          }
+        },
+        {
+          "id": "HymnClose",
+          "type": "music-select",
+          "registryKey": "HymnClose",
+          "label": "Closing Hymn",
+          "dbKey": "Closing",
+          "column": 0,
+          "visibleWhen": {
+            "notFeast": [
+              "HOLY_THURSDAY",
+              "GOOD_FRIDAY"
+            ]
+          },
+          "overrides": {
+            "includeByTag": "closing hymn"
+          }
+        },
+        {
+          "id": "Recessional",
+          "type": "music-select",
+          "registryKey": "Recessional",
+          "label": "Recessional",
+          "dbKey": "Recessional",
+          "column": 0,
+          "visibleWhen": {
+            "notFeast": [
+              "HOLY_THURSDAY",
+              "GOOD_FRIDAY"
+            ]
+          }
+        },
+        {
+          "id": "ProcessionalHymn1",
+          "type": "music-select",
+          "registryKey": "ProcessionalHymn1",
+          "label": "Processional Hymn 1",
+          "dbKey": "ProcessionalHymn1",
+          "column": 0,
+          "visibleWhen": {
+            "feast": [
+              "HOLY_THURSDAY"
+            ]
+          }
+        },
+        {
+          "id": "ProcessionalHymn2",
+          "type": "music-select",
+          "registryKey": "ProcessionalHymn2",
+          "label": "Processional Hymn 2",
+          "dbKey": "ProcessionalHymn2",
+          "column": 0,
+          "visibleWhen": {
+            "feast": [
+              "HOLY_THURSDAY"
+            ]
+          }
+        },
+        {
+          "id": "ProcessionalHymn3",
+          "type": "music-select",
+          "registryKey": "ProcessionalHymn3",
+          "label": "Processional Hymn 3",
+          "dbKey": "ProcessionalHymn3",
+          "column": 0,
+          "visibleWhen": {
+            "feast": [
+              "HOLY_THURSDAY"
+            ]
+          }
+        },
+        {
+          "id": "ProcessionalHymn4",
+          "type": "music-select",
+          "registryKey": "ProcessionalHymn4",
+          "label": "Processional Hymn 4",
+          "dbKey": "ProcessionalHymn4",
+          "column": 0,
+          "visibleWhen": {
+            "feast": [
+              "HOLY_THURSDAY"
+            ]
+          }
+        },
+        {
+          "id": "TantumErgo",
+          "type": "music-select",
+          "registryKey": "TantumErgo",
+          "label": "Tantum Ergo",
+          "dbKey": "TantumErgo",
+          "column": 0,
+          "visibleWhen": {
+            "feast": [
+              "HOLY_THURSDAY"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "sec_readings",
+      "title": "Readings Extra",
+      "columns": 1,
+      "collapsible": false,
+      "isReadingsSidebar": true,
+      "fields": [
+        {
+          "id": "OccasionNote",
+          "type": "occasion-note",
+          "label": "Notes",
+          "column": 0,
+          "height": 60
+        }
+      ]
+    }
+  ],
+  "behaviors": [
+    {
+      "name": "choir-multiselect",
+      "position": "header",
+      "adminOnly": true
+    },
+    {
+      "name": "mass-setting-loader",
+      "adminOnly": true
+    },
+    {
+      "name": "download-all",
+      "position": "footer"
+    },
+    {
+      "name": "schola-pdf",
+      "position": "footer"
+    },
+    "cantor-email",
+    {
+      "name": "oneanddone-invite",
+      "position": "inline",
+      "adminOnly": true
+    },
+    "conditional-visibility",
+    {
+      "name": "readings-section"
+    },
+    {
+      "name": "choir-suggestions"
+    }
+  ],
+  "defaults": []
+}

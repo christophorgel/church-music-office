@@ -1,0 +1,309 @@
+/* /modules/Archive/ArchiveImporter.css
+   Archiv-Bulk-Import (ArchiveImporter.js). Geladen per <link id="aim-css"> beim Oeffnen —
+   die Overlays haengen an document.body, ausserhalb von #tab-content; alles ist auf die
+   Wurzel .aim-backdrop gescoped. Geometrie (4vh oben, Sidebar-Einrueckung, Scrollen) kommt aus
+   styles/components.css (.aim-backdrop steht dort in beiden Overlay-Listen), die Abdunklung
+   vom gemeinsamen Backdrop des modal-managers. Tokens aus styles/theme.css. */
+
+.aim-backdrop {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    justify-content: center;
+    background: transparent;
+}
+.aim-backdrop[hidden] { display: none !important; }
+/* hidden-Attribut innen immer durchsetzen (.btn / display:flex ueberschrieben es sonst, z. B. „■ Stop" der Voranalyse) */
+.aim-backdrop [hidden] { display: none !important; }
+
+.aim-backdrop .aim-modal {
+    background: var(--card-bg, #fff);
+    color: var(--color-text, #1E293B);
+    border-radius: var(--radius-card, 12px);
+    box-shadow: var(--shadow-xl, 0 24px 60px rgba(0,0,0,.16));
+    width: min(1120px, 100%);
+    max-height: 100%;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+.aim-backdrop .aim-modal--review { width: min(2200px, 100%); height: 100%; }   /* so breit wie der Bildschirm erlaubt — der Platz geht an die Noten */
+.aim-backdrop .aim-modal--small { width: min(420px, 100%); }
+.aim-backdrop .aim-modal--compare { width: min(980px, 100%); }
+.aim-backdrop .aim-modal--pages { width: min(980px, 100%); }
+
+.aim-backdrop .aim-head {
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 20px;
+    border-bottom: 1px solid var(--hairline, rgba(0,0,0,.08));
+}
+.aim-backdrop .aim-head h3 {
+    margin: 0;
+    font-size: var(--fs-headline, 17px);
+    font-weight: var(--fw-headline, 600);
+    color: var(--navy, #1E3A5F);
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+.aim-backdrop .aim-head .aim-sub { font-weight: 400; color: var(--slate, #475569); font-size: .85rem; }
+.aim-backdrop .aim-x {
+    margin-left: auto;
+    background: none;
+    border: none;
+    font-size: 1.6rem;
+    line-height: 1;
+    color: var(--slate, #475569);
+    cursor: pointer;
+    padding: 0 4px;
+}
+.aim-backdrop .aim-x:hover { color: var(--color-text, #1E293B); }
+.aim-backdrop .aim-body { flex: 1 1 auto; min-height: 0; overflow: auto; padding: 16px 20px; background: var(--page-bg, #F2F2F7); }
+.aim-backdrop .aim-foot {
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 12px 20px;
+    border-top: 1px solid var(--hairline, rgba(0,0,0,.08));
+}
+.aim-backdrop .aim-foot-status { margin-right: auto; font-size: var(--fs-caption, 12px); color: var(--slate, #475569); }
+
+/* Kompakte Knoepfe im Import (die globale .btn ist fuer Formulare gross) */
+.aim-backdrop .btn { padding: 0 .85rem; height: 34px; font-size: .8rem; border-width: 1px; }
+.aim-backdrop .btn-sm { height: 28px; padding: 0 .6rem; font-size: .75rem; }
+.aim-backdrop .btn-link {
+    background: none; border: none; padding: 0; height: auto; color: var(--blue, #2563EB);
+    text-decoration: underline; cursor: pointer; font-size: inherit; font-weight: 600;
+}
+
+.aim-backdrop .toolbar-card { margin-bottom: 12px; }
+.aim-backdrop .ip-card { background: var(--card-bg, #fff); border-radius: var(--radius-card, 12px); padding: 12px 14px; }
+.aim-backdrop .aim-muted { color: var(--color-text-muted, #94A3B8); font-size: var(--fs-caption, 12px); }
+
+/* ---- Startseite: Dropzone, Server-Ordner, Vorab-Analyse ---- */
+.aim-backdrop .aim-drop {
+    border: 2px dashed var(--color-border, rgba(0,0,0,.12));
+    border-radius: var(--radius-card, 12px);
+    background: var(--card-bg, #fff);
+    padding: 40px 20px;
+    text-align: center;
+    cursor: pointer;
+    transition: border-color .15s ease, background .15s ease;
+}
+.aim-backdrop .aim-drop:hover,
+.aim-backdrop .aim-drop.is-over { border-color: var(--brand-gold); background: var(--brand-gold-12, rgb(var(--brand-rgb) / .12)); }
+.aim-backdrop .aim-drop-icon { font-size: 40px; line-height: 1; margin-bottom: 8px; }
+.aim-backdrop .aim-drop-title { font-size: var(--fs-subheadline, 15px); color: var(--navy, #1E3A5F); font-weight: 600; }
+.aim-backdrop .aim-drop-hint { margin-top: 4px; }
+
+/* ---- Tabelle ---- */
+.aim-backdrop .aim-table-wrap { background: var(--card-bg, #fff); border-radius: var(--radius-card, 12px); overflow-x: auto; }
+.aim-backdrop .data-table td { font-size: .82rem; }
+.aim-backdrop .aim-thumb {
+    width: 40px; height: 54px; object-fit: cover; border-radius: 4px;
+    border: 1px solid var(--hairline, rgba(0,0,0,.08)); background: var(--nested-bg, #F7F7FA); display: block;
+}
+.aim-backdrop .aim-file { max-width: 220px; }
+.aim-backdrop .aim-fname { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; color: var(--navy, #1E3A5F); }
+.aim-backdrop .aim-status { display: flex; align-items: center; gap: 6px; margin-top: 3px; flex-wrap: wrap; }
+.aim-backdrop .aim-status .ip-progress { width: 110px; height: 6px; }
+.aim-backdrop .aim-title-cell { min-width: 180px; }
+.aim-backdrop .aim-missing { display: block; margin-top: 2px; color: var(--amber-text, #92400E); font-size: 11px; }
+.aim-backdrop .aim-actions { white-space: nowrap; text-align: right; }
+/* Check-Spalte: „⚠ Possible duplicate: <Titel>" kommt erst nach der Analyse — die Pille darf umbrechen,
+   sonst schiebt sie die Tabelle breiter und die Review-/Open-Knoepfe rechts werden abgeschnitten. */
+.aim-backdrop .aim-check { max-width: 200px; }
+.aim-backdrop .aim-check .ip-pill { white-space: normal; text-align: left; overflow-wrap: anywhere; max-width: 200px; border-radius: var(--radius-chip, 8px); }
+.aim-backdrop tr.is-done td { opacity: .6; }
+.aim-backdrop .aim-rm { background: none; border: none; color: var(--color-text-muted, #94A3B8); font-size: 1.1rem; cursor: pointer; padding: 0 4px; }
+.aim-backdrop .aim-rm:hover { color: var(--red, #DC2626); }
+.aim-backdrop .aim-spin {
+    display: inline-block; width: 12px; height: 12px; border-radius: 50%;
+    border: 2px solid var(--hairline, rgba(0,0,0,.12)); border-top-color: var(--brand-gold);
+    animation: aim-spin .8s linear infinite; vertical-align: middle;
+}
+.aim-backdrop .aim-spin--lg { width: 36px; height: 36px; border-width: 3px; }
+@keyframes aim-spin { to { transform: rotate(360deg); } }
+.aim-backdrop .aim-center { text-align: center; padding: 30px; color: var(--slate, #475569); }
+.aim-backdrop .aim-center .aim-spin { margin-bottom: 12px; }
+
+/* ---- Duplikat-Warnung ---- */
+.aim-backdrop .aim-dup {
+    border-radius: var(--radius-nested, 10px);
+    padding: 10px 12px;
+    margin-bottom: 12px;
+    background: var(--amber-bg, rgba(245,158,11,.15));
+    color: var(--amber-text, #92400E);
+    font-size: .85rem;
+}
+.aim-backdrop .aim-dup.is-strong { background: var(--color-error-bg, rgba(220,38,38,.10)); color: var(--red, #DC2626); }
+.aim-backdrop .aim-dup.is-info { background: var(--blue-bg, rgba(59,130,246,.10)); color: var(--blue, #2563EB); }
+.aim-backdrop .aim-dup-head { font-weight: 700; margin-bottom: 6px; }
+/* Treffer als Raster: Titel | Grund | Compare | Replace | Add file | Delete. Die Zeilen teilen die Spalten
+   (subgrid) — die Knoepfe stehen damit bei allen Eintraegen genau untereinander; fehlt einer
+   (keine Datei, Stueck im Band), haelt ein leerer Platzhalter die Spalte. */
+.aim-backdrop .aim-dup-list {
+    list-style: none; margin: 0; padding: 0;
+    display: grid; grid-template-columns: minmax(0, 1fr) repeat(5, auto); gap: 6px 8px;
+}
+.aim-backdrop .aim-dup-item {
+    grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; align-items: center;
+    background: var(--card-bg, #fff); color: var(--color-text, #1E293B);
+    border-radius: var(--radius-chip, 8px); padding: 6px 10px;
+}
+.aim-backdrop .aim-dup-item > .ip-pill { justify-self: start; }
+.aim-backdrop .aim-dup-item > .btn { white-space: nowrap; }
+.aim-backdrop .aim-dup-title { font-weight: 600; min-width: 0; }
+@media (max-width: 900px) {
+    .aim-backdrop .aim-dup-list { display: flex; flex-direction: column; }
+    .aim-backdrop .aim-dup-item { display: flex; flex-wrap: wrap; gap: 6px 10px; }
+    .aim-backdrop .aim-dup-title { flex: 1 1 100%; }
+}
+.aim-backdrop .aim-dup-meta { color: var(--slate, #475569); font-weight: 400; }
+.aim-backdrop .aim-dup-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; align-items: center; }
+.aim-backdrop .aim-dup-choice { font-weight: 600; }
+
+/* ---- Review ---- */
+.aim-backdrop .aim-rev { display: grid; grid-template-columns: 320px minmax(0, 1.4fr) minmax(480px, 1fr); gap: 16px; min-height: 100%; }   /* Videos 320 px wie Complete | Noten (bekommen den Zuwachs) | Formular */
+/* Keine Videos (Sammelband, noch kein Titel) → Spalte weg, zwei Spalten wie bisher */
+.aim-backdrop .aim-rev:has(> .aim-rev-videos:empty) { grid-template-columns: minmax(0, 1.4fr) minmax(480px, 1fr); }
+.aim-backdrop .aim-rev-videos:empty { display: none; }
+/* Videospalte: bleibt wie die Noten beim Scrollen des Formulars stehen, scrollt in sich */
+.aim-backdrop .aim-rev-videos {
+    position: sticky; top: 0; align-self: start; max-height: 100cqh; overflow-y: auto;
+    background: var(--card-bg, #fff); border-radius: var(--radius-card, 12px); padding: 10px; box-sizing: border-box;
+}
+@media (max-width: 1280px) {
+    .aim-backdrop .aim-rev { grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); }
+    .aim-backdrop .aim-rev-videos { grid-column: 1 / -1; position: static; max-height: none; order: 3; }
+    .aim-backdrop .aim-rev-videos.ytr--column .ytr-results { flex-direction: row; overflow-x: auto; }
+    .aim-backdrop .aim-rev-videos.ytr--column .ytr-item { min-width: 220px; }
+}
+@media (max-width: 960px) { .aim-backdrop .aim-rev { grid-template-columns: minmax(0, 1fr); } }
+.aim-backdrop .aim-rev-left {
+    display: flex; flex-direction: column; min-height: 0;
+    background: var(--card-bg, #fff); border-radius: var(--radius-card, 12px); overflow: hidden;
+}
+.aim-backdrop .aim-pv { flex: 1 1 auto; min-height: 320px; overflow: auto; padding: 10px; text-align: center; background: var(--nested-bg, #F7F7FA); }
+.aim-backdrop .aim-pv img { max-width: 100%; border-radius: 4px; box-shadow: 0 1px 4px rgba(0,0,0,.15); background: #fff; }
+.aim-backdrop .aim-pv.is-busy img { opacity: .4; }
+.aim-backdrop .aim-pvbar { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; padding: 8px 10px; border-top: 1px solid var(--hairline, rgba(0,0,0,.08)); }
+.aim-backdrop .aim-pvbar .aim-pageinfo { font-size: .8rem; color: var(--slate, #475569); min-width: 64px; text-align: center; }
+.aim-backdrop .aim-pvbar .aim-sep { flex: 1 1 auto; }
+/* Notenvorschau zum Scrollen (pieces-editor.js scorePreviewHtml/mountScorePreview, Stile .cbe-v* aus
+   completion.css) — Review in „Add to archive". Leiste oben, darunter die Seiten.
+   Die linke Spalte bleibt beim Scrollen des Formulars stehen und ist genau so hoch wie der sichtbare
+   Bereich; gescrollt werden die Seiten darin. 100cqh = Inhaltshoehe von .aim-body (ohne Innenabstand). */
+.aim-backdrop .aim-modal--review .aim-body { container-type: size; }
+.aim-backdrop .aim-rev-left:has(> .aim-score) { position: sticky; top: 0; align-self: start; height: 100cqh; }
+.aim-backdrop .aim-score { flex: 1 1 auto; min-height: 0; }
+.aim-backdrop .aim-score .cbe-viewer { flex: 1 1 auto; min-width: 0; border-left: none; }
+.aim-backdrop .aim-score .cbe-vpage { cursor: default; }
+/* Die (hier leere) Stueck-Anzeige ist nur Abstandhalter zwischen Blaettern und Werkzeugen — darf auf 0 schrumpfen,
+   sonst bricht die Leiste unnoetig in zwei Zeilen um. */
+:where(.aim-backdrop) .aim-score .cbe-vbar .cbe-vpiece { flex: 1 1 0; min-width: 0; padding: 0; }
+.aim-backdrop .aim-score.is-busy .cbe-vpages { opacity: .4; pointer-events: none; }
+.aim-backdrop .aim-score .cbe-vbtn:disabled { opacity: .5; cursor: default; }
+@media (max-width: 960px) {
+    .aim-backdrop .aim-rev-left:has(> .aim-score) { position: static; height: 70cqh; }
+}
+.aim-backdrop .aim-rev-right { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.aim-backdrop .aim-rev-right > .ip-card { padding: 14px; }
+.aim-backdrop .aim-mode.subnav { margin-bottom: 0; }
+.aim-backdrop .aim-mode-area:empty { display: none; }
+.aim-backdrop .aim-mode-area { display: flex; flex-direction: column; gap: 8px; }
+.aim-backdrop .aim-mode-row { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+.aim-backdrop .aim-sec {
+    display: grid; grid-template-columns: auto minmax(0, 1fr) minmax(0, 160px) auto; gap: 8px; align-items: center;
+    padding: 6px 8px; border: 1px solid var(--hairline, rgba(0,0,0,.08)); border-radius: var(--radius-chip, 8px); background: var(--card-bg, #fff);
+}
+.aim-backdrop .aim-sec.is-excluded { opacity: .45; }
+.aim-backdrop .aim-sec .field-input,
+.aim-backdrop .aim-sec .field-select { width: 100%; min-width: 0; padding: 4px 8px; font-size: .8rem; border-width: 1px; background-image: none; }
+
+/* ---- Vergleich / Seiten ---- */
+.aim-backdrop .aim-compare { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.aim-backdrop .aim-compare-col { background: var(--card-bg, #fff); border-radius: var(--radius-card, 12px); overflow: hidden; display: flex; flex-direction: column; }
+.aim-backdrop .aim-compare-col h5 { margin: 0; padding: 8px 12px; font-size: .8rem; border-bottom: 1px solid var(--hairline, rgba(0,0,0,.08)); }
+.aim-backdrop .aim-compare-col.is-new h5 { color: var(--green, #059669); }
+.aim-backdrop .aim-compare-col.is-existing h5 { color: var(--red, #DC2626); }
+.aim-backdrop .aim-compare .aim-pv { max-height: 56vh; min-height: 200px; }
+/* Vergleich: beide Noten nebeneinander, jede Spalte scrollt fuer sich (scorePreviewHtml). */
+.aim-backdrop .aim-modal--compare { width: min(1320px, 100%); height: 100%; }
+.aim-backdrop .aim-modal--compare .aim-body { display: flex; flex-direction: column; }
+.aim-backdrop .aim-modal--compare .aim-compare { flex: 1 1 auto; min-height: 0; grid-template-rows: minmax(0, 1fr); }
+.aim-backdrop .aim-compare-col { min-height: 0; }
+.aim-backdrop .aim-compare-col .aim-score { flex: 1 1 auto; min-height: 0; }
+@media (max-width: 760px) {
+    .aim-backdrop .aim-modal--compare .aim-compare { grid-template-columns: minmax(0, 1fr); grid-template-rows: repeat(2, minmax(0, 1fr)); }
+}
+.aim-backdrop .aim-pages-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 10px; }
+.aim-backdrop .aim-page {
+    position: relative; border: 2px solid transparent; border-radius: var(--radius-chip, 8px);
+    background: var(--card-bg, #fff); padding: 4px; cursor: pointer; text-align: center;
+}
+.aim-backdrop .aim-page img { width: 100%; aspect-ratio: 3 / 4; object-fit: contain; display: block; background: var(--nested-bg, #F7F7FA); }
+.aim-backdrop .aim-page span { font-size: 11px; color: var(--slate, #475569); }
+.aim-backdrop .aim-page.is-marked { border-color: var(--red, #DC2626); }
+.aim-backdrop .aim-page.is-marked img { opacity: .3; }
+
+/* ---- „Add to archive": Startbildschirm, Solo-Fortschritt, ohne Datei (frueher NewWorkWizard.css) ---- */
+.aim-backdrop .aim-solo { max-width: 680px; margin: 0 auto; }
+.aim-backdrop .aim-solo-card { display: flex; flex-direction: column; gap: 8px; padding: 16px 18px; }
+.aim-backdrop .aim-solo-card .aim-dup { margin: 6px 0 0; }
+.aim-backdrop .aim-solo-file { display: flex; align-items: baseline; gap: 10px; min-width: 0; }
+.aim-backdrop .aim-solo-name { font-weight: 600; color: var(--navy, #1E3A5F); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+.aim-backdrop .aim-solo-sub { margin: 0 0 6px; font-weight: 400; color: var(--color-text, #1E293B); }
+.aim-backdrop .aim-solo-list { margin: 0; padding-left: 18px; color: var(--color-text, #1E293B); }
+.aim-backdrop .aim-solo-card .ip-progress { height: 8px; }
+.aim-backdrop .ip-progress.is-indeterminate .ip-progress-fill { animation: aim-pulse 1.2s ease-in-out infinite; }
+@keyframes aim-pulse { 0%, 100% { opacity: .35; } 50% { opacity: 1; } }
+.aim-backdrop .aim-phases { list-style: none; margin: 6px 0 0; padding: 0; display: flex; flex-direction: column; gap: 4px; font-size: .85rem; color: var(--color-text-muted, #94A3B8); }
+.aim-backdrop .aim-phases li { display: flex; align-items: center; gap: 8px; }
+.aim-backdrop .aim-phases .aim-ph-icon { width: 16px; text-align: center; }
+.aim-backdrop .aim-phases li.is-active { color: var(--navy, #1E3A5F); font-weight: 600; }
+.aim-backdrop .aim-phases li.is-done { color: var(--green, #059669); }
+.aim-backdrop .aim-phases li.is-error { color: var(--red, #DC2626); font-weight: 600; }
+
+.aim-backdrop .aim-modal.is-creating .aim-body { pointer-events: none; opacity: .75; }
+.aim-backdrop [data-dupbox]:empty { display: none; }
+
+/* HymnTune-Titelvorschlaege unter dem Titelfeld */
+.aim-backdrop .aim-formcard { position: relative; }
+.aim-backdrop .aim-suggest {
+    position: absolute; z-index: 20; max-height: 300px; overflow-y: auto;
+    background: var(--card-bg, #fff); border: 1px solid var(--color-border, rgba(0,0,0,.12));
+    border-radius: var(--radius-chip, 8px); box-shadow: var(--shadow-lg, 0 8px 24px rgba(0,0,0,.12));
+}
+.aim-backdrop .aim-suggest-head { padding: 6px 12px; font-size: 11px; color: var(--color-text-muted, #94A3B8); border-bottom: 1px solid var(--hairline, rgba(0,0,0,.08)); }
+.aim-backdrop .aim-suggest-item {
+    display: flex; align-items: baseline; justify-content: space-between; gap: 12px;
+    padding: 7px 12px; cursor: pointer; border-bottom: 1px solid var(--hairline, rgba(0,0,0,.06));
+}
+.aim-backdrop .aim-suggest-item:last-child { border-bottom: none; }
+.aim-backdrop .aim-suggest-item:hover,
+.aim-backdrop .aim-suggest-item.is-active { background: var(--brand-gold-12, rgb(var(--brand-rgb) / .12)); }
+.aim-backdrop .aim-suggest-title { font-weight: 600; color: var(--color-text, #1E293B); min-width: 0; }
+.aim-backdrop .aim-suggest-meta { font-size: 12px; color: var(--slate, #475569); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* Server-Ordner (Datei-Eingang des Moduls „Uploads") als zweiter Einstieg unter der Dropzone */
+.aim-backdrop .aim-server { display: flex; align-items: center; gap: 12px; margin-top: 14px; flex-wrap: wrap; }
+.aim-backdrop .aim-server .btn { white-space: nowrap; }
+
+/* Tastenhinweis in der Review-Fußzeile (← löschen · → importieren) */
+.aim-backdrop .aim-keyhint { font-size: 12px; white-space: nowrap; margin-right: auto; opacity: .75; }
+
+/* Solange der Import offen ist, liegen die schwebenden Knoepfe der Hauptseite (E-Mail, KI) dahinter
+   statt ueber dem Review. */
+body:has(.aim-backdrop) #admin-email-btn,
+body:has(.aim-backdrop) .ai-toggle { z-index: 1 !important; }
+
+/* Kategorie-Auswahl beim Import aus dem Server-Ordner */
+.aim-backdrop .aim-server .aim-server-cat { width: auto; min-width: 220px; max-width: 320px; }

@@ -1,0 +1,56 @@
+/* modules/Settings/ScoreImport/ScoreImport.css — Score Import. Gescopt auf #score-import-module (Overlay liegt darin). */
+#score-import-module .si-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+#score-import-module .si-drop { flex: 1 1 420px; display: flex; align-items: center; gap: 12px; padding: 10px 12px; border: 2px dashed #cbd5e1; border-radius: 10px; background: #f8fafc; }
+#score-import-module .si-drop.is-over { border-color: var(--brand-gold); background: var(--brand-softer, #fdf8e7); }
+#score-import-module .si-drop-hint { font-size: 0.82rem; color: #64748b; }
+#score-import-module .si-template { font-size: 0.8rem; color: #475569; display: flex; align-items: center; gap: 8px; }
+#score-import-module .si-template .si-link { background: none; border: none; color: #0369a1; cursor: pointer; font: inherit; text-decoration: underline; padding: 0; }
+#score-import-module .si-warn { color: #b45309; font-weight: 600; }
+
+#score-import-module .si-list { display: flex; flex-direction: column; gap: 8px; margin-top: 4px; }
+#score-import-module .si-empty { padding: 30px; text-align: center; color: #94a3b8; }
+#score-import-module .si-card { display: flex; gap: 12px; align-items: center; background: #fff; border: 1px solid #e2e8f0; border-left: 4px solid var(--brand-gold, #c9a227); border-radius: 10px; padding: 10px 14px; cursor: pointer; }
+#score-import-module .si-card:hover { background: #fffdf7; }
+#score-import-module .si-card.is-error { border-left-color: #dc2626; }
+#score-import-module .si-card.is-running { border-left-color: #0ea5e9; }
+#score-import-module .si-thumb { width: 46px; height: 60px; object-fit: cover; object-position: top; border: 1px solid #e2e8f0; border-radius: 4px; background: #f8fafc; flex-shrink: 0; }
+#score-import-module .si-card-main { flex: 1; min-width: 0; }
+#score-import-module .si-card-title { font-weight: 700; color: #0f172a; font-size: 0.95rem; }
+#score-import-module .si-card-meta { font-size: 0.8rem; color: #64748b; margin-top: 2px; }
+#score-import-module .si-badge { font-size: 0.7rem; font-weight: 700; border-radius: 6px; padding: 1px 7px; margin-left: 6px; vertical-align: middle; }
+#score-import-module .si-badge.run { background: #e0f2fe; color: #0369a1; }
+#score-import-module .si-badge.err { background: #fee2e2; color: #b91c1c; }
+#score-import-module .si-badge.satb { background: #ede9fe; color: #6d28d9; }
+#score-import-module .si-template { flex-direction: column; align-items: flex-start; gap: 2px; }
+#score-import-module .si-badge.warn { background: #fef3c7; color: #b45309; }
+#score-import-module .si-card-actions { display: flex; gap: 6px; flex-shrink: 0; }
+#score-import-module .si-card-actions .btn { padding: 4px 10px; font-size: 0.8rem; }
+#score-import-module .si-spin { display: inline-block; width: 12px; height: 12px; border: 2px solid #bae6fd; border-top-color: #0369a1; border-radius: 50%; animation: si-spin 0.8s linear infinite; vertical-align: -1px; margin-right: 5px; }
+@keyframes si-spin { to { transform: rotate(360deg); } }
+
+#score-import-module .si-overlay { position: fixed; inset: 0; background: rgb(15 23 42 / .45); z-index: 1000; display: flex; align-items: flex-start; justify-content: center; padding: 4vh 16px; }
+#score-import-module .si-overlay[hidden] { display: none; }
+#score-import-module .si-modal { background: #fff; border-radius: 12px; width: min(1400px, 100%); max-height: 92vh; display: flex; flex-direction: column; box-shadow: 0 20px 50px rgb(0 0 0 / .25); }
+#score-import-module .si-modal-hd { display: flex; justify-content: space-between; align-items: center; padding: 12px 16px; border-bottom: 1px solid #e2e8f0; font-weight: 700; font-size: 1.05rem; }
+#score-import-module .si-modal-close { background: none; border: none; font-size: 1.5rem; cursor: pointer; color: #64748b; line-height: 1; }
+#score-import-module .si-modal-bd { padding: 12px 16px; overflow: auto; flex: 1; }
+#score-import-module .si-modal-ft { display: flex; gap: 8px; align-items: center; padding: 10px 16px; border-top: 1px solid #e2e8f0; flex-wrap: wrap; }
+#score-import-module .si-spacer { flex: 1; }
+#score-import-module .si-status-line { font-size: 0.85rem; color: #475569; margin-bottom: 10px; }
+#score-import-module .si-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 14px; margin-bottom: 10px; }
+#score-import-module .si-field { display: flex; flex-direction: column; gap: 3px; font-size: 0.78rem; color: #475569; font-weight: 600; }
+#score-import-module .si-field small { font-weight: 400; color: #94a3b8; }
+#score-import-module .si-field input { padding: 7px 10px; border: 1px solid #cbd5e1; border-radius: 8px; font: inherit; font-size: 0.9rem; font-weight: 400; color: #0f172a; }
+#score-import-module .si-notes:empty { display: none; }
+#score-import-module .si-notes { background: #fffbeb; border: 1px solid #fde68a; border-radius: 8px; padding: 8px 12px; font-size: 0.82rem; color: #92400e; margin-bottom: 10px; }
+#score-import-module .si-notes ul { margin: 4px 0 0 18px; padding: 0; }
+#score-import-module .si-compare { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px; }
+#score-import-module .si-pane { border: 1px solid #e2e8f0; border-radius: 10px; overflow: hidden; display: flex; flex-direction: column; }
+#score-import-module .si-pane-hd { background: #f8fafc; padding: 6px 10px; font-size: 0.8rem; font-weight: 700; color: #334155; border-bottom: 1px solid #e2e8f0; }
+#score-import-module .si-pane-hd small { font-weight: 400; color: #94a3b8; }
+#score-import-module .si-pane-bd { padding: 8px; overflow: auto; max-height: 62vh; background: #fff; }
+#score-import-module .si-pane-bd img { width: 100%; display: block; margin-bottom: 8px; border: 1px solid #f1f5f9; }
+#score-import-module .si-pane-bd svg { width: 100%; height: auto; display: block; }
+@media (max-width: 900px) {
+    #score-import-module .si-compare, #score-import-module .si-fields { grid-template-columns: 1fr; }
+}

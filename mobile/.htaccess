@@ -1,0 +1,7 @@
+# Handy-App (05.11.2026): Skripte/Styles immer beim Server nachfragen (ETag → meist 304).
+# Ohne Cache-Anweisung hielt Safari alte Module fest; die Hauptapp nutzt dafuer ?v= per Import-Map.
+<IfModule mod_headers.c>
+  <FilesMatch "\.(js|css|php|html)$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+</IfModule>

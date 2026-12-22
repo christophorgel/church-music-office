@@ -1,0 +1,645 @@
+/**
+ * /modules/AbsencesChoir/AbsencesChoir.css
+ * Light Theme - Clean Design with Week Grouping
+ */
+
+/* Seitenrand/Breite: styles/module-layout.css (.module-container) */
+
+/* ============================================
+   ADMIN: PENDING REQUESTS PANEL
+   ============================================ */
+.pending-requests-panel {
+    background: #fff;
+    border: 2px solid #f59e0b;
+    border-radius: 12px;
+    margin-bottom: 2rem;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(245, 158, 11, 0.12);
+}
+
+.pending-requests-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 16px 20px;
+    background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+    border-bottom: 1px solid #fde68a;
+}
+
+.pending-requests-header h2 {
+    margin: 0;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #92400e;
+}
+
+.pending-count-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 24px;
+    height: 24px;
+    padding: 0 8px;
+    border-radius: 12px;
+    background: #f59e0b;
+    color: #fff;
+    font-size: 0.8rem;
+    font-weight: 700;
+}
+
+.pending-requests-list {
+    padding: 8px 12px;
+    max-height: 400px;
+    overflow-y: auto;
+}
+
+.empty-pending {
+    text-align: center;
+    color: #94a3b8;
+    padding: 1rem;
+    margin: 0;
+    font-size: 0.9rem;
+}
+
+.pending-request-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 12px 8px;
+    border-bottom: 1px solid #f1f5f9;
+    transition: background 0.15s;
+}
+
+.pending-request-row:last-child {
+    border-bottom: none;
+}
+
+.pending-request-row:hover {
+    background: #fefce8;
+}
+
+.pending-request-info {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    min-width: 0;
+}
+
+.pending-user-name {
+    font-weight: 700;
+    color: #1e293b;
+    font-size: 0.95rem;
+    white-space: nowrap;
+}
+
+.pending-service-detail {
+    color: #64748b;
+    font-size: 0.85rem;
+    white-space: nowrap;
+}
+
+.pending-event-type {
+    color: #7c3aed;
+    font-size: 0.8rem;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.pending-request-actions {
+    display: flex;
+    gap: 8px;
+    flex-shrink: 0;
+}
+
+.pending-approve-btn,
+.pending-deny-btn {
+    padding: 6px 14px;
+    border-radius: 8px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    border: none;
+    cursor: pointer;
+    transition: all 0.2s;
+    white-space: nowrap;
+}
+
+.pending-approve-btn {
+    background: #10b981;
+    color: #fff;
+}
+
+.pending-approve-btn:hover {
+    background: #059669;
+    box-shadow: 0 2px 8px rgba(16, 185, 129, 0.3);
+}
+
+.pending-deny-btn {
+    background: #ef4444;
+    color: #fff;
+}
+
+.pending-deny-btn:hover {
+    background: #dc2626;
+    box-shadow: 0 2px 8px rgba(239, 68, 68, 0.3);
+}
+
+.pending-reason {
+    display: block;
+    width: 100%;
+    color: #92400e;
+    font-size: 0.85rem;
+    font-style: italic;
+    margin-top: 2px;
+}
+
+/* ============================================
+   REASON PROMPT OVERLAY
+   ============================================ */
+.reason-prompt-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 10000;
+    animation: fadeIn 0.15s ease-out;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.reason-prompt-box {
+    background: #fff;
+    border-radius: 16px;
+    padding: 24px 28px;
+    width: 420px;
+    max-width: 90vw;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+}
+
+.reason-prompt-box h3 {
+    margin: 0 0 8px 0;
+    font-size: 1.2rem;
+    color: #1e293b;
+    font-weight: 700;
+}
+
+.reason-prompt-box p {
+    margin: 0 0 16px 0;
+    color: #64748b;
+    font-size: 0.9rem;
+}
+
+.reason-prompt-input {
+    width: 100%;
+    padding: 12px 14px;
+    border: 2px solid #e2e8f0;
+    border-radius: 10px;
+    font-size: 0.95rem;
+    font-family: inherit;
+    color: #1e293b;
+    outline: none;
+    transition: border-color 0.2s;
+    box-sizing: border-box;
+}
+
+.reason-prompt-input:focus {
+    border-color: #f59e0b;
+    box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.15);
+}
+
+.reason-prompt-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 16px;
+}
+
+.reason-prompt-btn {
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    border: none;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.reason-prompt-btn.cancel {
+    background: #f1f5f9;
+    color: #64748b;
+}
+
+.reason-prompt-btn.cancel:hover {
+    background: #e2e8f0;
+    color: #475569;
+}
+
+.reason-prompt-btn.submit {
+    background: #f59e0b;
+    color: #fff;
+}
+
+.reason-prompt-btn.submit:hover {
+    background: #d97706;
+    box-shadow: 0 2px 8px rgba(245, 158, 11, 0.3);
+}
+
+/* ============================================
+   TOOLBAR — Karte: .toolbar-card (styles/module-layout.css)
+   ============================================ */
+
+.member-selection {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.member-selection label {
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: #64748b;
+}
+
+.field-select {
+    width: 100%;
+    max-width: 400px;
+    padding: 14px 16px;
+    border: 2px solid #e2e8f0;
+    border-radius: 10px;
+    font-size: 1rem;
+    background: #fff;
+    font-family: inherit;
+    color: #1e293b;
+    cursor: pointer;
+    transition: border-color 0.2s;
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%2364748b' stroke-width='2'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' d='M19 9l-7 7-7-7' /%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 12px center;
+    background-size: 18px;
+}
+
+.field-select:focus {
+    outline: none;
+    border-color: #3b82f6;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+.member-name-label {
+    font-size: 1.1rem;
+    color: #1e293b;
+    padding: 4px 0;
+}
+
+/* Back-Leiste (Schritt 2: zurück zu den Namen) */
+.abs-back-bar { display: flex; align-items: center; gap: 14px; margin-bottom: 18px; }
+.abs-back-btn {
+    padding: 10px 18px;
+    border: 2px solid #e2e8f0;
+    border-radius: 10px;
+    background: #fff;
+    color: #1e293b;
+    font-family: inherit;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: border-color 0.15s, color 0.15s;
+}
+.abs-back-btn:hover { border-color: var(--brand-gold); color: var(--brand-gold); }
+.abs-selected-name { font-size: 1.25rem; font-weight: 700; color: #1e3a5f; }
+
+/* Große, tippbare Namens-Kacheln (seniorenfreundlich) */
+.member-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 12px;
+    margin-top: 4px;
+}
+.member-grid-loading,
+.member-grid-empty { color: #94a3b8; font-size: 0.95rem; margin: 8px 0; }
+
+.member-tile {
+    padding: 18px 16px;
+    border: 2px solid #e2e8f0;
+    border-radius: 12px;
+    background: #fff;
+    color: #1e293b;
+    font-family: inherit;
+    font-size: 1.15rem;
+    font-weight: 600;
+    text-align: center;
+    cursor: pointer;
+    transition: border-color 0.15s, background 0.15s, box-shadow 0.15s;
+    min-height: 60px;
+}
+.member-tile:hover {
+    border-color: var(--brand-gold);
+    background: rgb(var(--brand-rgb) / .06);
+}
+.member-tile.selected {
+    border-color: var(--brand-gold);
+    background: var(--brand-gold);
+    color: #fff;
+    box-shadow: 0 4px 14px rgb(var(--brand-rgb) / .28);
+}
+
+/* ============================================
+   EMPTY STATE / PROMPT
+   ============================================ */
+.empty-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 5rem 2rem;
+    background: #f8fafc;
+    border: 2px dashed #e2e8f0;
+    border-radius: 24px;
+    color: #94a3b8;
+    text-align: center;
+}
+
+.empty-icon {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+}
+
+.empty-state p {
+    font-size: 1rem;
+    margin: 0;
+}
+
+/* ============================================
+   WEEK SECTIONS
+   ============================================ */
+.week-section {
+    margin-bottom: 2rem;
+}
+
+.week-header {
+    margin-bottom: 1rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 2px solid #e2e8f0;
+}
+
+.week-label {
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: #7c3aed;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.week-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 16px;
+}
+
+/* ============================================
+   ABSENCE CARD
+   ============================================ */
+.absence-card {
+    background: #fff;
+    border: 2px solid #e2e8f0;
+    border-radius: 16px;
+    padding: 1.25rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    position: relative;
+}
+
+.absence-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 20px -5px rgba(0,0,0,0.08);
+}
+
+/* Present State (Green) */
+.absence-card.is-present {
+    border-color: #10b981;
+    background: linear-gradient(135deg, #f0fdf4 0%, #fff 100%);
+}
+
+.absence-card.is-present:hover {
+    border-color: #059669;
+}
+
+/* Pending State (Orange/Amber) */
+.absence-card.is-pending {
+    border-color: #f59e0b;
+    background: linear-gradient(135deg, #fffbeb 0%, #fff 100%);
+}
+
+.absence-card.is-pending:hover {
+    border-color: #d97706;
+}
+
+/* Absent State (Red) */
+.absence-card.is-absent {
+    border-color: #ef4444;
+    background: linear-gradient(135deg, #fef2f2 0%, #fff 100%);
+}
+
+.absence-card.is-absent:hover {
+    border-color: #dc2626;
+}
+
+/* Denied State (Gray) */
+.absence-card.is-denied {
+    border-color: #94a3b8;
+    background: linear-gradient(135deg, #f1f5f9 0%, #fff 100%);
+    opacity: 0.75;
+}
+
+.absence-card.is-denied:hover {
+    border-color: #64748b;
+    opacity: 1;
+}
+
+/* ============================================
+   EVENT TYPE VARIANTS
+   ============================================ */
+.absence-card.type-rehearsal .event-type-label {
+    color: #7c3aed;
+}
+
+.absence-card.type-service .event-type-label {
+    color: #0369a1;
+}
+
+.absence-card.type-special .event-type-label {
+    color: #ea580c;
+}
+
+/* ============================================
+   CARD HEADER
+   ============================================ */
+.absence-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+}
+
+.event-type-label {
+    font-weight: 700;
+    font-size: 0.9rem;
+    line-height: 1.3;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+/* Status Indicator (Dot) */
+.status-indicator {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #10b981;
+    transition: all 0.2s ease;
+    flex-shrink: 0;
+}
+
+.absence-card.is-present .status-indicator {
+    background: #10b981;
+    box-shadow: 0 0 8px rgba(16, 185, 129, 0.4);
+}
+
+.absence-card.is-pending .status-indicator {
+    background: #f59e0b;
+    box-shadow: 0 0 8px rgba(245, 158, 11, 0.4);
+}
+
+.absence-card.is-absent .status-indicator {
+    background: #ef4444;
+    box-shadow: 0 0 8px rgba(239, 68, 68, 0.4);
+}
+
+.absence-card.is-denied .status-indicator {
+    background: #94a3b8;
+    box-shadow: 0 0 8px rgba(148, 163, 184, 0.4);
+}
+
+/* ============================================
+   CARD BODY
+   ============================================ */
+.absence-card-body {
+    text-align: center;
+    padding: 0.25rem 0;
+}
+
+.day-label {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: #64748b;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 2px;
+}
+
+.date-big {
+    font-size: 1.4rem;
+    font-weight: 800;
+    color: #1e3a5f;
+    line-height: 1.2;
+}
+
+.time-label {
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: #7c3aed;
+    margin-top: 2px;
+}
+
+/* ============================================
+   CARD FOOTER
+   ============================================ */
+.absence-card-footer {
+    margin-top: auto;
+    padding-top: 0.75rem;
+    border-top: 1px solid #f1f5f9;
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-align: center;
+}
+
+/* Status-Icons zusätzlich zur Farbe (WCAG-AA: Status nicht nur durch Farbe). */
+.absence-card-footer::before {
+    display: inline-block;
+    margin-right: 0.4em;
+    font-weight: 700;
+}
+
+.absence-card.is-present .absence-card-footer {
+    color: #059669;
+}
+.absence-card.is-present .absence-card-footer::before { content: '✓'; }
+
+.absence-card.is-pending .absence-card-footer {
+    color: #d97706;
+}
+.absence-card.is-pending .absence-card-footer::before { content: '⏳'; }
+
+.absence-card.is-absent .absence-card-footer {
+    color: #dc2626;
+}
+.absence-card.is-absent .absence-card-footer::before { content: '✗'; }
+
+.absence-card.is-denied .absence-card-footer {
+    color: #64748b;
+}
+.absence-card.is-denied .absence-card-footer::before { content: '⊘'; }
+
+/* ============================================
+   RESPONSIVE
+   ============================================ */
+@media (max-width: 768px) {
+
+    .week-cards {
+        grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+        gap: 12px;
+    }
+
+    .absence-card {
+        padding: 1rem;
+    }
+
+    .date-big {
+        font-size: 1.2rem;
+    }
+
+    .event-type-label {
+        font-size: 0.8rem;
+    }
+
+    .pending-request-row {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+    }
+
+    .pending-request-actions {
+        align-self: flex-end;
+    }
+}
+
+@media (max-width: 500px) {
+    .week-cards {
+        grid-template-columns: 1fr 1fr;
+    }
+}

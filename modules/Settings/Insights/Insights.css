@@ -1,0 +1,490 @@
+/**
+ * /modules/Settings/Insights/Insights.css
+ * Insights — Reports · Repertoire · AI Usage.
+ *
+ * Seitenrahmen, .subnav/.subtab, .toolbar-card, .filter-btn, .field-*, .data-table kommen aus
+ * styles/module-layout.css; KPI-Karten, Pills, Fortschrittsbalken aus styles/components.css.
+ * Hier nur Ergänzungen — ausschließlich Tokens aus styles/theme.css / main.css.
+ *
+ * Scoping: alle Regeln unter :where(#insights-module) (Spezifität bleibt niedrig).
+ */
+
+:where(#insights-module) [hidden] { display: none !important; }
+
+/* ============================================
+   TOOLBAR
+   ============================================ */
+:where(#insights-module) .insights-range-label {
+    font-size: var(--fs-caption);
+    color: var(--color-text-muted);
+    font-variant-numeric: tabular-nums;
+    align-self: center;
+}
+
+:where(#insights-module) .insights-custom .field-input {
+    width: 8.5rem;
+}
+
+/* ============================================
+   ZUSTÄNDE
+   ============================================ */
+:where(#insights-module) .insights-loading,
+:where(#insights-module) .insights-error {
+    padding: var(--space-xl) var(--space-md);
+    text-align: center;
+    color: var(--color-text-muted);
+    background: var(--color-bg-elevated);
+    border: 1px solid var(--color-border-light);
+    border-radius: var(--radius-lg);
+}
+
+:where(#insights-module) .insights-error {
+    color: var(--color-error);
+    background: var(--color-error-bg);
+}
+
+:where(#insights-module) .insights-empty {
+    margin: 0;
+    padding: var(--space-md);
+    text-align: center;
+    color: var(--color-text-muted);
+    font-size: var(--fs-caption);
+}
+
+:where(#insights-module) .insights-hint {
+    margin: var(--space-sm) 0 0;
+    font-size: var(--fs-caption);
+    color: var(--color-text-muted);
+}
+
+:where(#insights-module) .insights-muted {
+    color: var(--color-text-muted);
+    font-size: var(--fs-caption);
+}
+
+/* ============================================
+   KOPF EINER ANSICHT
+   ============================================ */
+:where(#insights-module) .insights-view-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: var(--space-md);
+    margin-bottom: var(--space-md);
+}
+
+:where(#insights-module) .insights-view-head h2 {
+    margin: 0;
+    font-size: var(--fs-headline);
+    font-weight: var(--fw-headline);
+    color: var(--navy);
+}
+
+:where(#insights-module) .insights-desc {
+    margin: 2px 0 0;
+    font-size: var(--fs-caption);
+    color: var(--color-text-muted);
+}
+
+:where(#insights-module) .insights-view-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: var(--space-sm);
+}
+
+/* ============================================
+   KPI-KARTEN
+   ============================================ */
+:where(#insights-module) .insights-summary {
+    margin-bottom: var(--space-md);
+}
+
+:where(#insights-module) .insights-kpi { border-left-width: 3px; }
+:where(#insights-module) .insights-kpi.tint-blue   { border-left-color: var(--blue); }
+:where(#insights-module) .insights-kpi.tint-green  { border-left-color: var(--green); }
+:where(#insights-module) .insights-kpi.tint-amber  { border-left-color: var(--amber); }
+:where(#insights-module) .insights-kpi.tint-purple { border-left-color: var(--purple); }
+:where(#insights-module) .insights-kpi.tint-red    { border-left-color: var(--red); }
+:where(#insights-module) .insights-kpi.tint-slate  { border-left-color: var(--slate); }
+
+:where(#insights-module) .insights-kpi-sub {
+    font-size: var(--fs-caption);
+    color: var(--color-text-muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* ============================================
+   KARTEN + RASTER
+   ============================================ */
+:where(#insights-module) .insights-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-md);
+}
+
+:where(#insights-module) .insights-card {
+    background: var(--card-bg);
+    border: 1px solid var(--hairline);
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow-sm);
+    padding: var(--space-md);
+    min-width: 0;
+}
+
+:where(#insights-module) .insights-card + .insights-card,
+:where(#insights-module) .insights-summary + .insights-card {
+    margin-top: var(--space-md);
+}
+
+:where(#insights-module) .insights-grid > .insights-card { margin-top: 0; }
+:where(#insights-module) .insights-card.is-wide { grid-column: 1 / -1; }
+:where(#insights-module) .insights-card.is-muted { opacity: 0.8; }
+
+:where(#insights-module) .insights-card h3 {
+    margin: 0 0 var(--space-sm);
+    font-size: var(--fs-subheadline);
+    font-weight: 600;
+    color: var(--navy);
+}
+
+:where(#insights-module) .insights-card-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-sm);
+    margin-bottom: var(--space-sm);
+}
+
+:where(#insights-module) .insights-card-head h3 { margin: 0; }
+
+@media (max-width: 1024px) {
+    :where(#insights-module) .insights-grid { grid-template-columns: 1fr; }
+}
+
+/* ============================================
+   BALKEN (CSS)
+   ============================================ */
+:where(#insights-module) .insights-bars {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+:where(#insights-module) .insights-bar-row {
+    display: grid;
+    grid-template-columns: minmax(6rem, 10rem) 1fr 3rem;
+    align-items: center;
+    gap: var(--space-sm);
+}
+
+:where(#insights-module) .insights-bar-label {
+    font-size: var(--fs-caption);
+    color: var(--color-text-secondary);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+:where(#insights-module) .insights-bar-track {
+    display: block;
+    height: 14px;
+    background: var(--color-bg-subtle);
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+}
+
+:where(#insights-module) .insights-bar {
+    display: block;
+    height: 100%;
+    background: var(--blue);
+    border-radius: var(--radius-sm);
+}
+
+:where(#insights-module) .insights-bar.is-high { background: var(--amber); }
+:where(#insights-module) .insights-bar.is-low { background: var(--slate); }
+
+:where(#insights-module) .insights-bar-value {
+    text-align: right;
+    font-size: var(--fs-caption);
+    font-weight: 600;
+    color: var(--navy);
+    font-variant-numeric: tabular-nums;
+}
+
+:where(#insights-module) .insights-stats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-lg);
+    margin-top: var(--space-md);
+    padding-top: var(--space-sm);
+    border-top: 1px solid var(--color-border-light);
+}
+
+:where(#insights-module) .insights-stat {
+    display: flex;
+    flex-direction: column;
+}
+
+:where(#insights-module) .insights-stat-value {
+    font-size: var(--fs-headline);
+    font-weight: 700;
+    color: var(--navy);
+    font-variant-numeric: tabular-nums;
+}
+
+:where(#insights-module) .insights-stat.is-warning .insights-stat-value { color: var(--red); }
+
+:where(#insights-module) .insights-stat-label {
+    font-size: var(--fs-caption2);
+    font-weight: var(--fw-caption2);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--color-text-muted);
+}
+
+/* ============================================
+   TABELLEN
+   ============================================ */
+:where(#insights-module) .insights-table-wrap {
+    overflow-x: auto;
+    border: 1px solid var(--color-border-light);
+    border-radius: var(--radius-md);
+}
+
+:where(#insights-module) .insights-table-wrap .data-table th.num,
+:where(#insights-module) .insights-table-wrap .data-table td.num {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+}
+
+:where(#insights-module) .data-table tr.is-empty td { color: var(--color-error); background: var(--color-error-bg); }
+:where(#insights-module) .data-table tr.is-unused td { opacity: 0.6; }
+
+:where(#insights-module) .data-table code,
+:where(#insights-module) .insights-model-name code {
+    font-size: var(--fs-caption);
+    color: var(--color-text-muted);
+    background: var(--color-bg-subtle);
+    padding: 0 4px;
+    border-radius: var(--radius-sm);
+}
+
+:where(#insights-module) .insights-link {
+    padding: 0;
+    border: none;
+    background: none;
+    color: var(--color-primary);
+    font: inherit;
+    font-weight: 500;
+    text-align: left;
+    cursor: pointer;
+}
+
+:where(#insights-module) .insights-link:hover { text-decoration: underline; }
+:where(#insights-module) .insights-link:disabled { cursor: progress; opacity: 0.6; }
+
+:where(#insights-module) .insights-feature-name {
+    font-weight: 600;
+    color: var(--navy);
+}
+
+:where(#insights-module) .nowrap { white-space: nowrap; }
+
+/* Aktions-Knöpfe in Ansichten: gleiche Höhe wie in der Toolbar-Karte */
+:where(#insights-module) .insights-view-actions .btn,
+:where(#insights-module) .insights-budget-edit .btn,
+:where(#insights-module) .insights-actions .btn {
+    display: inline-flex;
+    align-items: center;
+    height: 32px;
+    padding: 0 0.75rem;
+    font-size: 0.75rem;
+}
+
+:where(#insights-module) .insights-split {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-md);
+    align-items: start;
+}
+
+@media (max-width: 1024px) {
+    :where(#insights-module) .insights-split { grid-template-columns: 1fr; }
+}
+
+/* ============================================
+   DIAGRAMME (Chart.js)
+   ============================================ */
+:where(#insights-module) .insights-chart {
+    position: relative;
+    height: 280px;
+    margin-bottom: var(--space-md);
+}
+
+/* ============================================
+   REPERTOIRE: TRACKING-EINSTELLUNGEN
+   ============================================ */
+:where(#insights-module) .insights-check-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: var(--space-sm);
+}
+
+:where(#insights-module) .insights-check {
+    padding: var(--space-sm) var(--space-md);
+    border: 1px solid var(--color-border-light);
+    border-radius: var(--radius-md);
+    background: var(--color-bg-elevated);
+}
+
+:where(#insights-module) .insights-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: var(--space-sm);
+    margin-top: var(--space-md);
+}
+
+/* ============================================
+   AI USAGE
+   ============================================ */
+:where(#insights-module) .insights-budget { margin-bottom: var(--space-md); }
+:where(#insights-module) .insights-budget.is-warning { border-color: var(--amber); }
+:where(#insights-module) .insights-budget.is-over { border-color: var(--red); }
+
+:where(#insights-module) .insights-budget-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: var(--space-md);
+    margin-bottom: var(--space-sm);
+}
+
+:where(#insights-module) .insights-budget-figures {
+    display: flex;
+    align-items: baseline;
+    gap: var(--space-sm);
+}
+
+:where(#insights-module) .insights-budget-cost {
+    font-size: var(--fs-title);
+    font-weight: var(--fw-title);
+    color: var(--navy);
+    font-variant-numeric: tabular-nums;
+}
+
+:where(#insights-module) .insights-budget-edit {
+    display: flex;
+    align-items: flex-end;
+    gap: var(--space-sm);
+}
+
+:where(#insights-module) .insights-budget-edit .field-input { width: 8rem; }
+
+:where(#insights-module) .insights-model-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: var(--space-sm);
+}
+
+:where(#insights-module) .insights-model {
+    padding: var(--space-sm) var(--space-md);
+    border: 1px solid var(--color-border-light);
+    border-radius: var(--radius-md);
+    background: var(--color-bg-subtle);
+}
+
+:where(#insights-module) .insights-model p { margin: 4px 0 var(--space-sm); }
+
+:where(#insights-module) .insights-model-name {
+    font-weight: 600;
+    color: var(--navy);
+}
+
+:where(#insights-module) .insights-model-price {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-md);
+    font-size: var(--fs-caption);
+    color: var(--color-text-secondary);
+}
+
+:where(#insights-module) .insights-ai-table td { vertical-align: top; }
+
+@media (max-width: 640px) {
+    :where(#insights-module) .insights-bar-row { grid-template-columns: 6rem 1fr 2.5rem; }
+    :where(#insights-module) .insights-chart { height: 220px; }
+}
+
+/* ============================================
+   LICENSING (weekly license report)
+   ============================================ */
+:where(#insights-module) .lic-week-nav { align-items: center; }
+
+:where(#insights-module) .lic-week-label {
+    min-width: 170px;
+    text-align: center;
+    font-weight: 600;
+    color: var(--navy);
+}
+
+:where(#insights-module) .lic-status {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-sm);
+    margin-bottom: var(--space-md);
+    padding: var(--space-sm) var(--space-md);
+    border: 1px solid var(--color-border-light);
+    border-radius: var(--radius-md);
+    background: var(--amber-bg);
+}
+
+:where(#insights-module) .lic-status.lic-status-done { background: var(--color-success-bg); }
+:where(#insights-module) .lic-status.lic-status-empty { background: var(--color-bg-subtle); }
+
+:where(#insights-module) .lic-note { margin-top: 2px; }
+
+:where(#insights-module) .lic-livestream { gap: var(--space-xs); }
+
+:where(#insights-module) .lic-source-filter {
+    flex-direction: row;
+    align-items: center;
+    gap: var(--space-sm);
+}
+
+:where(#insights-module) .lic-pieces tr.lic-unknown td { background: var(--amber-bg); }
+
+:where(#insights-module) .lic-edit,
+:where(#insights-module) .lic-license {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-xs);
+}
+
+:where(#insights-module) .lic-edit { flex-wrap: nowrap; }
+:where(#insights-module) .lic-edit .field-select { width: 170px; flex: none; }
+:where(#insights-module) .lic-edit .field-input { width: 100px; flex: none; }
+:where(#insights-module) .lic-edit .btn { flex: none; }
+
+:where(#insights-module) .lic-used-in {
+    font-size: var(--fs-caption);
+    color: var(--color-text-muted);
+}
+
+:where(#insights-module) .lic-free-text {
+    margin: 0;
+    padding-left: var(--space-lg);
+}
+
+/* OLQA: Zeitraum-Download (Insights → Licensing) */
+:where(#insights-module) .lic-period { display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-end; padding: 4px 0; }
+:where(#insights-module) .lic-period label { display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: var(--text-muted, #6b7280); }
+:where(#insights-module) .lic-period input[type="date"] { padding: 6px 8px; border: 1px solid #d1d5db; border-radius: 6px; font: inherit; color: inherit; }

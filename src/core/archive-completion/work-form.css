@@ -1,0 +1,98 @@
+/* /src/core/archive-completion/work-form.css
+   Werk-Formular (work-form.js). Alles unter .wf gescoped; Basis-Optik kommt aus
+   styles/module-layout.css (.field-group / .field-input / .field-select). Die globale
+   Formularregel aus main.css (input[type=…], select: padding 14px, 2px-Rahmen) ist
+   spezifischer als eine einzelne Klasse — deshalb hier immer mit zwei Klassen. */
+
+.wf { display: flex; flex-direction: column; gap: var(--gap-row, 10px); min-width: 0; }
+
+.wf .wf-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--gap-row, 10px) var(--gap-grid, 12px);
+}
+.wf .wf-wide { grid-column: 1 / -1; }
+@media (max-width: 640px) {
+    .wf .wf-grid { grid-template-columns: minmax(0, 1fr); }
+}
+
+.wf .wf-field { min-width: 0; }
+.wf .wf-field > label { display: flex; align-items: baseline; gap: 4px; flex-wrap: wrap; }
+.wf .wf-req { color: var(--red, #DC2626); font-weight: 700; }
+.wf .wf-hint { text-transform: none; letter-spacing: 0; font-weight: 400; color: var(--color-text-muted, #94A3B8); }
+
+.wf .wf-input {
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+    padding: 0.45rem 0.6rem;
+    font-size: 0.85rem;
+    border: 1px solid var(--color-border, rgba(0,0,0,.08));
+    border-radius: var(--radius-chip, 8px);
+    background-color: var(--card-bg, #fff);
+    box-shadow: none;
+}
+.wf select.wf-input { padding-right: 1.8rem; background-position: right .6rem center; }
+.wf .wf-input:hover { border-color: var(--color-border-focus, var(--brand-gold)); }
+.wf .wf-input:focus { outline: none; border-color: var(--color-primary, #1E3A5F); box-shadow: 0 0 0 3px rgba(30, 58, 95, .12); }
+
+/* KI-Vorbefuellung: hellblau, bis der Nutzer den Wert anfasst */
+.wf .wf-input.is-suggested { border-color: #93c5fd; background-color: var(--blue-bg, rgba(59,130,246,.10)); }
+
+/* Pflichtfeld leer: roter Rahmen, Label rot */
+.wf .wf-field.is-missing .wf-input { border-color: var(--red, #DC2626); background-color: var(--color-error-bg, rgba(220,38,38,.10)); }
+.wf .wf-field.is-missing > label { color: var(--red, #DC2626); }
+
+.wf .wf-missing {
+    padding: 8px 12px;
+    border-radius: var(--radius-chip, 8px);
+    background: var(--color-error-bg, rgba(220,38,38,.10));
+    color: var(--red, #DC2626);
+    font-size: var(--fs-caption, 12px);
+    font-weight: 600;
+}
+
+.wf .wf-toggles { display: flex; flex-wrap: wrap; gap: 6px 16px; padding-top: 2px; }
+.wf .wf-toggle { font-size: 0.85rem; }
+.wf .wf-fav:has(input:checked) { color: var(--brand-gold); }
+.wf .wf-bad:has(input:checked) { color: var(--red, #DC2626); }
+
+/* Co-Komponisten-Zeile unter dem Komponisten-Feld */
+.wf .cmp-cocomp { margin-top: 6px; }
+.wf .cmp-cocomp .cmp-cocomp-add { width: auto; min-width: 0; padding: 3px 8px; font-size: .78rem; border-width: 1px; background-image: none; }
+
+/* Liturgische Sonntage (Entwurf) */
+.wf .wf-occ {
+    border: 1px solid var(--color-border, rgba(0,0,0,.08));
+    border-radius: var(--radius-nested, 10px);
+    padding: 10px 12px;
+    background: var(--nested-bg, #F7F7FA);
+}
+/* Aufnahmen (YouTube) */
+.wf .wf-yt:empty { display: none; }
+
+.wf .wf-occ .cmp-occ-row input[type="checkbox"] { width: 16px; height: 16px; }
+.wf .wf-occ-text {
+    white-space: pre-wrap;
+    font-family: inherit;
+    font-size: .8rem;
+    max-height: 220px;
+    overflow: auto;
+    margin: 8px 0 0;
+    padding: 8px;
+    background: var(--card-bg, #fff);
+    border-radius: var(--radius-chip, 8px);
+}
+
+/* Alleluia-Refrain: Aufklappliste mit Notenvorschau neben dem Fenster (02.10.2026) */
+.wf .wf-rp { position: relative; }
+.wf .wf-rp-btn { width: 100%; text-align: left; cursor: pointer; }
+.wf .wf-rp-cur { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.wf .wf-rp-list { position: absolute; left: 0; width: min(100%, 440px); top: calc(100% + 2px); z-index: 50; max-height: 340px; overflow-y: auto; background: var(--color-bg-elevated, #fff); border: 1px solid var(--color-border, #e2e8f0); border-radius: 8px; box-shadow: 0 10px 28px rgba(0,0,0,.18); padding: 4px 0; }
+.wf .wf-rp-opt { padding: 6px 12px; font-size: 13.5px; cursor: pointer; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.wf .wf-rp-opt.is-hi { background: var(--color-primary, #1e3a5f); color: #fff; }
+.wf .wf-rp-opt.is-on:not(.is-hi) { font-weight: 600; }
+.wf-rp-preview { position: fixed; z-index: 100000; overflow: auto; background: #fff; border: 1px solid #cbd5e1; border-radius: 10px; box-shadow: 0 18px 50px rgba(0,0,0,.28); padding: 10px; pointer-events: none; }
+.wf-rp-preview img { width: 100%; height: auto; display: block; }
+.wf-rp-preview .wf-rp-pt { font-size: 13px; font-weight: 600; color: #1e293b; margin-bottom: 6px; }
+.wf-rp-preview .wf-rp-wait { font-size: 12px; color: #64748b; padding: 8px 0; }

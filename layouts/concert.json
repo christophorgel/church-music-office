@@ -1,0 +1,401 @@
+{
+    "version": 1,
+    "name": "concert",
+    "modalTitle": "Concert",
+    "prefix": "concert",
+    "serviceTypeCode": 9,
+    "options": {
+        "showChoirMultiselect": true
+    },
+    "sections": [
+        {
+            "id": "sec_music",
+            "title": "Music Selection",
+            "columns": 2,
+            "collapsible": false,
+            "fields": [
+                {
+                    "id": "Piece1",
+                    "type": "music-select",
+                    "registryKey": "Piece1",
+                    "label": "Piece 1",
+                    "dbKey": "ChoirPiece1",
+                    "column": 0,
+                    "overrides": {
+                        "categories": [
+                            "choir",
+                            "organ",
+                            "ensemble",
+                            "hymntune",
+                            "liturgy"
+                        ]
+                    }
+                },
+                {
+                    "id": "Piece2",
+                    "type": "music-select",
+                    "registryKey": "Piece2",
+                    "label": "Piece 2",
+                    "dbKey": "ChoirPiece2",
+                    "column": 1,
+                    "overrides": {
+                        "categories": [
+                            "choir",
+                            "organ",
+                            "ensemble",
+                            "hymntune",
+                            "liturgy"
+                        ]
+                    }
+                },
+                {
+                    "id": "Piece3",
+                    "type": "music-select",
+                    "registryKey": "Piece3",
+                    "label": "Piece 3",
+                    "dbKey": "ChoirPiece3",
+                    "column": 0,
+                    "overrides": {
+                        "categories": [
+                            "choir",
+                            "organ",
+                            "ensemble",
+                            "hymntune",
+                            "liturgy"
+                        ]
+                    }
+                },
+                {
+                    "id": "Piece4",
+                    "type": "music-select",
+                    "registryKey": "Piece4",
+                    "label": "Piece 4",
+                    "dbKey": "ChoirPiece4",
+                    "column": 1,
+                    "overrides": {
+                        "categories": [
+                            "choir",
+                            "organ",
+                            "ensemble",
+                            "hymntune",
+                            "liturgy"
+                        ]
+                    }
+                },
+                {
+                    "id": "Piece5",
+                    "type": "music-select",
+                    "registryKey": "Piece5",
+                    "label": "Piece 5",
+                    "dbKey": "ChoirPiece5",
+                    "column": 0,
+                    "overrides": {
+                        "categories": [
+                            "choir",
+                            "organ",
+                            "ensemble",
+                            "hymntune",
+                            "liturgy"
+                        ]
+                    }
+                },
+                {
+                    "id": "Piece6",
+                    "type": "music-select",
+                    "registryKey": "Piece6",
+                    "label": "Piece 6",
+                    "dbKey": "ChoirPiece6",
+                    "column": 1,
+                    "overrides": {
+                        "categories": [
+                            "choir",
+                            "organ",
+                            "ensemble",
+                            "hymntune",
+                            "liturgy"
+                        ]
+                    }
+                },
+                {
+                    "id": "Piece7",
+                    "type": "music-select",
+                    "registryKey": "Piece7",
+                    "label": "Piece 7",
+                    "dbKey": "ChoirPiece7",
+                    "column": 0,
+                    "overrides": {
+                        "categories": [
+                            "choir",
+                            "organ",
+                            "ensemble",
+                            "hymntune",
+                            "liturgy"
+                        ]
+                    }
+                },
+                {
+                    "id": "Piece8",
+                    "type": "music-select",
+                    "registryKey": "Piece8",
+                    "label": "Piece 8",
+                    "dbKey": "ChoirPiece8",
+                    "column": 1,
+                    "overrides": {
+                        "categories": [
+                            "choir",
+                            "organ",
+                            "ensemble",
+                            "hymntune",
+                            "liturgy"
+                        ]
+                    }
+                },
+                {
+                    "id": "Piece9",
+                    "type": "music-select",
+                    "registryKey": "Piece9",
+                    "label": "Piece 9",
+                    "dbKey": "ChoirPiece9",
+                    "column": 0,
+                    "overrides": {
+                        "categories": [
+                            "choir",
+                            "organ",
+                            "ensemble",
+                            "hymntune",
+                            "liturgy"
+                        ]
+                    }
+                },
+                {
+                    "id": "Piece10",
+                    "type": "music-select",
+                    "registryKey": "Piece10",
+                    "label": "Piece 10",
+                    "dbKey": "ChoirPiece10",
+                    "column": 1,
+                    "overrides": {
+                        "categories": [
+                            "choir",
+                            "organ",
+                            "ensemble",
+                            "hymntune",
+                            "liturgy"
+                        ]
+                    }
+                },
+                {
+                    "id": "Piece11",
+                    "type": "music-select",
+                    "registryKey": "Piece11",
+                    "label": "Piece 11",
+                    "dbKey": "ChoirPiece11",
+                    "column": 0,
+                    "overrides": {
+                        "categories": [
+                            "choir",
+                            "organ",
+                            "ensemble",
+                            "hymntune",
+                            "liturgy"
+                        ]
+                    }
+                },
+                {
+                    "id": "Piece12",
+                    "type": "music-select",
+                    "registryKey": "Piece12",
+                    "label": "Piece 12",
+                    "dbKey": "ChoirPiece12",
+                    "column": 1,
+                    "overrides": {
+                        "categories": [
+                            "choir",
+                            "organ",
+                            "ensemble",
+                            "hymntune",
+                            "liturgy"
+                        ]
+                    }
+                },
+                {
+                    "id": "Piece13",
+                    "type": "music-select",
+                    "registryKey": "Piece13",
+                    "label": "Piece 13",
+                    "dbKey": "ChoirPiece13",
+                    "column": 0,
+                    "overrides": {
+                        "categories": [
+                            "choir",
+                            "organ",
+                            "ensemble",
+                            "hymntune",
+                            "liturgy"
+                        ]
+                    }
+                },
+                {
+                    "id": "Piece14",
+                    "type": "music-select",
+                    "registryKey": "Piece14",
+                    "label": "Piece 14",
+                    "dbKey": "ChoirPiece14",
+                    "column": 1,
+                    "overrides": {
+                        "categories": [
+                            "choir",
+                            "organ",
+                            "ensemble",
+                            "hymntune",
+                            "liturgy"
+                        ]
+                    }
+                },
+                {
+                    "id": "Piece15",
+                    "type": "music-select",
+                    "registryKey": "Piece15",
+                    "label": "Piece 15",
+                    "dbKey": "ChoirPiece15",
+                    "column": 0,
+                    "overrides": {
+                        "categories": [
+                            "choir",
+                            "organ",
+                            "ensemble",
+                            "hymntune",
+                            "liturgy"
+                        ]
+                    }
+                },
+                {
+                    "id": "Piece16",
+                    "type": "music-select",
+                    "registryKey": "Piece16",
+                    "label": "Piece 16",
+                    "dbKey": "ChoirPiece16",
+                    "column": 1,
+                    "overrides": {
+                        "categories": [
+                            "choir",
+                            "organ",
+                            "ensemble",
+                            "hymntune",
+                            "liturgy"
+                        ]
+                    }
+                },
+                {
+                    "id": "Piece17",
+                    "type": "music-select",
+                    "registryKey": "Piece17",
+                    "label": "Piece 17",
+                    "dbKey": "ChoirPiece17",
+                    "column": 0,
+                    "overrides": {
+                        "categories": [
+                            "choir",
+                            "organ",
+                            "ensemble",
+                            "hymntune",
+                            "liturgy"
+                        ]
+                    }
+                },
+                {
+                    "id": "Piece18",
+                    "type": "music-select",
+                    "registryKey": "Piece18",
+                    "label": "Piece 18",
+                    "dbKey": "ChoirPiece18",
+                    "column": 1,
+                    "overrides": {
+                        "categories": [
+                            "choir",
+                            "organ",
+                            "ensemble",
+                            "hymntune",
+                            "liturgy"
+                        ]
+                    }
+                },
+                {
+                    "id": "Piece19",
+                    "type": "music-select",
+                    "registryKey": "Piece19",
+                    "label": "Piece 19",
+                    "dbKey": "ChoirPiece19",
+                    "column": 0,
+                    "overrides": {
+                        "categories": [
+                            "choir",
+                            "organ",
+                            "ensemble",
+                            "hymntune",
+                            "liturgy"
+                        ]
+                    }
+                },
+                {
+                    "id": "Piece20",
+                    "type": "music-select",
+                    "registryKey": "Piece20",
+                    "label": "Piece 20",
+                    "dbKey": "ChoirPiece20",
+                    "column": 1,
+                    "overrides": {
+                        "categories": [
+                            "choir",
+                            "organ",
+                            "ensemble",
+                            "hymntune",
+                            "liturgy"
+                        ]
+                    }
+                }
+            ]
+        },
+        {
+            "id": "sec_notes",
+            "title": "Notes",
+            "columns": 1,
+            "collapsible": false,
+            "fields": [
+                {
+                    "id": "Bemerkung",
+                    "type": "textarea",
+                    "label": "Notes",
+                    "dbKey": "Bemerkung",
+                    "column": 0,
+                    "height": 80
+                },
+                {
+                    "id": "PieceDurations",
+                    "type": "textarea",
+                    "label": "Piece durations",
+                    "dbKey": "PieceDurations",
+                    "column": 0
+                }
+            ]
+        }
+    ],
+    "behaviors": [
+        {
+            "name": "choir-multiselect",
+            "position": "header",
+            "adminOnly": true
+        },
+        {
+            "name": "download-all",
+            "position": "footer"
+        },
+        {
+            "name": "concert-duration"
+        },
+        {
+            "name": "concert-more-pieces"
+        }
+    ],
+    "defaults": []
+}

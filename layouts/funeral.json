@@ -1,0 +1,341 @@
+{
+    "version": 3,
+    "name": "funeral",
+    "modalTitle": "Funeral Service",
+    "prefix": "funeral",
+    "serviceTypeCode": 7,
+    "suppressMusicWarnings": true,
+    "options": [],
+    "sections": [
+        {
+            "id": "sec_music",
+            "title": "Music Selection",
+            "columns": 2,
+            "collapsible": false,
+            "fields": [
+                {
+                    "id": "Processional",
+                    "type": "music-select",
+                    "registryKey": "Processional",
+                    "label": "Procession",
+                    "dbKey": "Processional",
+                    "column": 0,
+                    "ownRow": true,
+                    "overrides": {
+                        "instrumentalOption": true,
+                        "categories": [
+                            "organ",
+                            "organ +",
+                            "piano",
+                            "piano +",
+                            "hymntune",
+                            "choir",
+                            "ensemble"
+                        ]
+                    }
+                },
+                {
+                    "id": "HymnOpen",
+                    "type": "music-select",
+                    "registryKey": "HymnOpen",
+                    "label": "Opening Hymn",
+                    "dbKey": "Opening Hymn",
+                    "column": 0,
+                    "overrides": {
+                        "requireTag": true,
+                        "tagFilter": "funeral",
+                        "categories": [
+                            "hymntune",
+                            "choir",
+                            "ensemble"
+                        ],
+                        "onlyWorks": [
+                            228,
+                            1298,
+                            326,
+                            211
+                        ]
+                    }
+                },
+                {
+                    "id": "Alleluia",
+                    "type": "music-select",
+                    "registryKey": "Alleluia",
+                    "label": "Gospel Acclamation",
+                    "dbKey": "Gospel",
+                    "column": 0,
+                    "overrides": {
+                        "requireTag": true,
+                        "tagFilter": "funeral"
+                    }
+                },
+                {
+                    "id": "Holy",
+                    "type": "music-select",
+                    "registryKey": "Holy",
+                    "label": "Holy",
+                    "dbKey": "Holy",
+                    "column": 0,
+                    "overrides": {
+                        "acclamation": true
+                    }
+                },
+                {
+                    "id": "Amen",
+                    "type": "music-select",
+                    "registryKey": "Amen",
+                    "label": "Amen",
+                    "dbKey": "Amen",
+                    "column": 0,
+                    "overrides": {
+                        "acclamation": true
+                    }
+                },
+                {
+                    "id": "HymnCommunion",
+                    "type": "music-select",
+                    "registryKey": "HymnCommunion",
+                    "label": "Communion Hymn",
+                    "dbKey": "Communion",
+                    "column": 0,
+                    "overrides": {
+                        "requireTag": true,
+                        "tagFilter": "funeral",
+                        "categories": [
+                            "hymntune",
+                            "piano",
+                            "piano +"
+                        ],
+                        "onlyWorks": [
+                            340,
+                            240,
+                            409,
+                            800,
+                            18284
+                        ],
+                        "noImprovisation": true
+                    }
+                },
+                {
+                    "id": "HymnClose",
+                    "type": "music-select",
+                    "registryKey": "HymnClose",
+                    "label": "Closing Hymn",
+                    "dbKey": "Closing",
+                    "column": 0,
+                    "overrides": {
+                        "requireTag": true,
+                        "tagFilter": "funeral",
+                        "categories": [
+                            "hymntune",
+                            "choir",
+                            "ensemble"
+                        ]
+                    }
+                },
+                {
+                    "id": "Psalm",
+                    "type": "music-select",
+                    "registryKey": "Psalm",
+                    "label": "Psalm",
+                    "dbKey": "PsalmNumber",
+                    "column": 1,
+                    "overrides": {
+                        "requireTag": true,
+                        "tagFilter": "funeral"
+                    }
+                },
+                {
+                    "id": "HymnOffertory",
+                    "type": "music-select",
+                    "registryKey": "HymnOffertory",
+                    "label": "Offertory Hymn",
+                    "dbKey": "Offertory",
+                    "column": 1,
+                    "overrides": {
+                        "requireTag": true,
+                        "tagFilter": "funeral",
+                        "categories": [
+                            "hymntune",
+                            "other",
+                            "piano",
+                            "piano +"
+                        ],
+                        "onlyWorks": [
+                            805,
+                            801,
+                            211
+                        ],
+                        "instrumentalOption": true,
+                        "noImprovisation": true
+                    }
+                },
+                {
+                    "id": "MysteryOfFaith",
+                    "type": "music-select",
+                    "registryKey": "MysteryOfFaith",
+                    "label": "Mystery of Faith",
+                    "dbKey": "Mystery",
+                    "column": 1,
+                    "overrides": {
+                        "acclamation": true
+                    }
+                },
+                {
+                    "id": "Agnus",
+                    "type": "music-select",
+                    "registryKey": "Agnus",
+                    "label": "Lamb of God",
+                    "dbKey": "Agnus",
+                    "column": 1,
+                    "overrides": {
+                        "acclamation": true
+                    }
+                },
+                {
+                    "id": "SongOfFarewell",
+                    "type": "music-select",
+                    "registryKey": "SongOfFarewell",
+                    "label": "Song of Farewell",
+                    "dbKey": "Song of Farewell",
+                    "column": 1,
+                    "overrides": {
+                        "requireTag": true,
+                        "tagFilter": "funeral",
+                        "categories": [
+                            "hymntune",
+                            "choir",
+                            "ensemble"
+                        ]
+                    }
+                }
+            ]
+        },
+        {
+            "id": "sec_readings",
+            "title": "Readings",
+            "columns": 1,
+            "collapsible": false,
+            "isReadingsSidebar": true,
+            "hideLectionary": true,
+            "fields": [
+                {
+                    "id": "Reading1",
+                    "type": "text",
+                    "label": "First Reading",
+                    "dbKey": "Lesung 1",
+                    "placeholder": "e.g. Wisdom 3:1-9",
+                    "column": 0
+                },
+                {
+                    "id": "Reading2",
+                    "type": "text",
+                    "label": "Second Reading",
+                    "dbKey": "Lesung 2",
+                    "placeholder": "e.g. Romans 6:3-9",
+                    "column": 0
+                },
+                {
+                    "id": "GospelReading",
+                    "type": "text",
+                    "label": "Gospel",
+                    "dbKey": "Evangelium",
+                    "placeholder": "e.g. John 14:1-6",
+                    "column": 0
+                },
+                {
+                    "id": "FuneralVerse",
+                    "type": "text",
+                    "label": "Gospel Verse (sung by the cantor)",
+                    "dbKey": "Gospel Verse",
+                    "placeholder": "Filled in from the Gospel Acclamation",
+                    "column": 0
+                },
+                {
+                    "id": "fld_worship_aid_btn",
+                    "type": "behavior-button",
+                    "label": "Worship Aid",
+                    "behaviorName": "worship-aid",
+                    "column": 0
+                }
+            ],
+            "sidebarBesideFirst": true
+        },
+        {
+            "id": "sec_notes",
+            "title": "Notes",
+            "columns": 2,
+            "collapsible": false,
+            "fields": [
+                {
+                    "id": "Deceased",
+                    "type": "text",
+                    "label": "Name of the deceased (for the worship aid)",
+                    "dbKey": "Deceased",
+                    "placeholder": "e.g. John Michael Smith",
+                    "column": 0,
+                    "ownRow": true
+                },
+                {
+                    "id": "ExpectedAttendance",
+                    "type": "text",
+                    "label": "Expected attendance (worship aids to print = highest number + 15)",
+                    "dbKey": "ExpectedAttendance",
+                    "placeholder": "e.g. 25-35",
+                    "column": 0,
+                    "ownRow": true
+                },
+                {
+                    "id": "Bemerkung",
+                    "type": "textarea",
+                    "label": "Notes",
+                    "dbKey": "Bemerkung",
+                    "column": 0,
+                    "height": 90
+                },
+                {
+                    "id": "CantorWelcome",
+                    "type": "textarea",
+                    "label": "Cantor welcome",
+                    "dbKey": "CantorWelcome",
+                    "column": 1,
+                    "placeholder": "Leave empty to use the standard text (Settings → General → Cantor welcome)",
+                    "height": 90
+                }
+            ]
+        }
+    ],
+    "behaviors": [
+        {
+            "name": "download-all",
+            "position": "footer"
+        },
+        {
+            "name": "worship-aid",
+            "position": "footer"
+        },
+        {
+            "name": "cantor-email",
+            "adminOnly": true
+        },
+        {
+            "name": "readings-section"
+        }
+    ],
+    "defaults": {
+        "Processional": -9,
+        "Holy": 29747,
+        "MysteryOfFaith": 29749,
+        "Amen": 29060,
+        "Agnus": 29753,
+        "SongOfFarewell": 810,
+        "HymnClose": 1677,
+        "Alleluia": 815
+    },
+    "defaultsOrder": [
+        "Holy",
+        "MysteryOfFaith",
+        "Amen",
+        "Agnus"
+    ]
+}

@@ -1,0 +1,346 @@
+/* /modale/styles/absence-modal.css — Abwesenheiten + Anwesenheit (Services → Attendance).
+   Standard-Modal (.mm-modal, styles/components.css), Farben aus styles/theme.css. */
+
+#absence-modal { --styles-loaded: 1; }
+
+.absence-modal { width: 540px; }
+.absence-modal [hidden] { display: none !important; }
+
+.absence-modal .abs-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 18px 20px 12px;
+    border-bottom: 1px solid var(--color-border);
+}
+/* Kopf: Eyebrow „Attendance“, darunter Messe + Datum */
+.absence-modal .abs-eyebrow { font-size: 0.68rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--brand-dark, var(--color-text-secondary)); }
+.absence-modal .abs-title { margin-top: 2px; font-size: 1.1rem; font-weight: 700; color: var(--color-primary); }
+.absence-modal .abs-sub { margin-top: 2px; font-size: 0.82rem; color: var(--color-text-secondary); }
+.absence-modal .abs-close {
+    flex-shrink: 0;
+    width: 32px;
+    height: 32px;
+    border: none;
+    border-radius: 50%;
+    background: var(--color-bg-subtle);
+    color: var(--color-text-secondary);
+    font-size: 1.2rem;
+    line-height: 1;
+    cursor: pointer;
+}
+.absence-modal .abs-close:hover { background: var(--color-bg-hover); color: var(--color-text); }
+
+.absence-modal .abs-body { flex: 1 1 auto; min-height: 0; overflow-y: auto; padding: 16px 20px 18px; }
+.absence-modal .abs-foot {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 8px;
+    padding: 12px 20px;
+    border-top: 1px solid var(--color-border);
+}
+.absence-modal .abs-foot .att-state { margin-right: auto; }
+
+.absence-modal .abs-section-title {
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+    margin: 0 0 8px;
+    font-size: 0.74rem;
+    font-weight: 700;
+    letter-spacing: .05em;
+    text-transform: uppercase;
+    color: var(--color-text-secondary);
+}
+.absence-modal .abs-hint { font-weight: 500; text-transform: none; letter-spacing: 0; color: var(--color-text-muted); }
+.absence-modal .abs-count:not(:empty) {
+    padding: 0 7px; border-radius: 999px; background: var(--color-error-bg); color: var(--color-error);
+    font-size: 0.7rem; letter-spacing: 0;
+}
+
+/* Initialen-Kreis (Anwesenheit + Abwesenheit) */
+.absence-modal .abs-avatar {
+    display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+    width: 30px; height: 30px; border-radius: 50%;
+    background: var(--color-bg-subtle); color: var(--color-text-secondary);
+    font-size: 0.7rem; font-weight: 700; letter-spacing: .03em;
+}
+
+/* --- Anwesenheit --- */
+.absence-modal .abs-attendance { margin-bottom: 20px; }
+.absence-modal .att-summary { margin-left: auto; font-size: 0.74rem; font-weight: 600; text-transform: none; letter-spacing: 0; color: var(--color-text-secondary); }
+.absence-modal .att-list { display: flex; flex-direction: column; gap: 6px; }
+.absence-modal .att-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 12px 8px 8px;
+    border: 1px solid var(--color-border);
+    border-radius: 10px;
+    background: var(--color-bg-elevated, #fff);
+    cursor: pointer;
+    transition: background .15s, border-color .15s;
+}
+.absence-modal .att-row:hover { border-color: var(--color-text-muted); }
+.absence-modal .att-row.is-present { border-color: color-mix(in srgb, var(--color-success) 45%, transparent); background: var(--color-success-bg); }
+.absence-modal .att-row.is-present .abs-avatar { background: var(--color-success); color: #fff; }
+.absence-modal .att-row.is-cantor { cursor: default; }
+.absence-modal .att-main { display: flex; flex-direction: column; min-width: 0; flex: 1; }
+.absence-modal .att-name { font-size: 0.9rem; font-weight: 600; color: var(--color-text); }
+.absence-modal .att-pay { font-size: 0.74rem; color: var(--color-text-secondary); }
+.absence-modal .att-check { width: 20px; height: 20px; flex-shrink: 0; margin: 0; accent-color: var(--color-success); cursor: pointer; }
+.absence-modal .att-check:disabled { cursor: default; }
+.absence-modal .att-lock { flex-shrink: 0; padding: 2px 8px; border-radius: 999px; font-size: 0.7rem; font-weight: 700; background: var(--color-success); color: #fff; }
+/* Aushilfe für einen Stammplatz */
+.absence-modal .att-item { display: flex; flex-direction: column; gap: 4px; }
+.absence-modal .att-item.is-replaced .att-row { background: var(--color-bg-subtle); border-style: dashed; }
+.absence-modal .att-item.is-replaced .att-name { color: var(--color-text-secondary); }
+.absence-modal .att-sub { display: flex; align-items: center; gap: 8px; padding-left: 16px; }
+.absence-modal .att-sub.is-set {
+    padding: 6px 8px 6px 16px; border: 1px solid color-mix(in srgb, var(--color-success) 45%, transparent);
+    border-radius: 10px; background: var(--color-success-bg);
+}
+.absence-modal .att-sub.is-set .abs-avatar { background: var(--color-success); color: #fff; }
+.absence-modal .att-sub-arrow { color: var(--color-text-muted); font-size: 0.9rem; }
+.absence-modal .att-sub-add {
+    border: none; background: none; padding: 2px 4px; cursor: pointer;
+    font-size: 0.76rem; font-weight: 600; color: var(--color-text-secondary);
+}
+.absence-modal .att-sub-add:hover { color: var(--color-primary); text-decoration: underline; }
+.absence-modal .att-sub-select {
+    flex: 1; min-width: 0; height: 32px; padding: 0 8px;
+    border: 1px solid var(--color-border); border-radius: 8px; background: var(--color-bg-elevated, #fff);
+    color: var(--color-text); font-size: 0.85rem; font-weight: 600;
+}
+.absence-modal .att-sub .searchable-select-wrapper { flex: 1; min-width: 0; }
+.absence-modal .att-sub .searchable-select-input { height: 32px; padding: 4px 34px 4px 10px; font-size: 0.85rem; font-weight: 600; }
+.absence-modal .att-sub .searchable-select-input:focus { border-color: var(--color-primary) !important; }
+.absence-modal .att-sub .searchable-select-clear { display: none !important; }   /* eigenes × daneben */
+.absence-modal .att-sub-clear {
+    width: 26px; height: 26px; border: none; border-radius: 50%; background: transparent;
+    color: var(--color-text-secondary); font-size: 1rem; cursor: pointer;
+}
+.absence-modal .att-sub-clear:hover { background: rgba(0, 0, 0, .07); color: var(--color-text); }
+/* Section Leader abwesend gemeldet: ausgegraut, Haken gesperrt (Aushilfe bleibt möglich) */
+.absence-modal .att-section + .att-section { margin-top: 16px; }
+.absence-modal .att-item.is-absent .att-row { background: var(--color-bg-subtle); border-style: dashed; cursor: default; }
+.absence-modal .att-item.is-absent .att-name { color: var(--color-text-muted); }
+.absence-modal .att-item.is-absent .abs-avatar { opacity: .55; }
+.absence-modal .abs-tag--absent { background: var(--color-error-bg); color: var(--color-error); }
+.absence-modal .att-name .abs-tag { margin-left: 6px; vertical-align: 1px; }
+.absence-modal .att-decide { display: flex; gap: 2px; flex-shrink: 0; }
+
+/* Zusätzliche Musiker */
+.absence-modal .att-extras-title { margin-top: 16px; }
+.absence-modal .abs-attendance > .att-extras-title:first-child,
+.absence-modal .att-list:empty + .att-extras-title { margin-top: 0; }
+.absence-modal .att-list:empty { display: none; }
+.absence-modal .att-extra-remove,
+.absence-modal .att-undo-absence {
+    width: 26px; height: 26px; border: none; border-radius: 50%; background: transparent; flex-shrink: 0;
+    color: var(--color-text-muted); font-size: 1rem; cursor: pointer;
+}
+.absence-modal .att-undo-absence:hover,
+.absence-modal .att-extra-remove:hover { background: rgba(0, 0, 0, .07); color: var(--color-error); }
+.absence-modal .att-extra-add { display: flex; gap: 8px; margin-top: 8px; align-items: center; }
+.absence-modal .att-extra-add .searchable-select-wrapper { flex: 1.4; min-width: 0; }
+.absence-modal .att-extra-add .searchable-select-input { height: 36px; padding: 4px 34px 4px 10px; font-size: 0.88rem; }
+.absence-modal .att-extra-add .att-extra-role { flex: 1; }
+.absence-modal .att-state { font-size: 0.8rem; font-weight: 600; }
+.absence-modal .att-state--ok { color: var(--color-success); }
+.absence-modal .att-state--open { color: #b45309; }
+
+/* --- Abwesenheiten --- */
+.absence-modal .absence-list { display: flex; flex-direction: column; gap: 6px; margin-bottom: 12px; }
+.absence-modal .empty-message { padding: 4px 2px; color: var(--color-text-muted); font-size: 0.85rem; }
+.absence-modal .absence-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 7px 8px;
+    border-radius: 10px;
+    background: var(--color-error-bg);
+}
+.absence-modal .absence-row .abs-avatar { background: color-mix(in srgb, var(--color-error) 18%, #fff); color: var(--color-error); }
+.absence-modal .absence-row.is-pending { background: var(--color-warning-bg); }
+.absence-modal .absence-row.is-pending .abs-avatar { background: #fde68a; color: #92400e; }
+.absence-modal .absence-row.is-denied { background: var(--color-bg-subtle); }
+.absence-modal .absence-row.is-denied .absence-name-text { color: var(--color-text-muted); text-decoration: line-through; }
+.absence-modal .absence-row.is-denied .abs-avatar { background: var(--color-bg-hover); color: var(--color-text-muted); }
+.absence-modal .absence-main { display: flex; flex-direction: column; min-width: 0; flex: 1; }
+.absence-modal .absence-name { display: flex; align-items: center; gap: 6px; font-size: 0.88rem; font-weight: 600; color: var(--color-text); }
+.absence-modal .absence-reason { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 0.76rem; color: var(--color-text-secondary); }
+.absence-modal .abs-tag {
+    padding: 0 6px; border-radius: 999px; font-size: 0.62rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase;
+    background: rgba(0, 0, 0, .06); color: var(--color-text-secondary);
+}
+.absence-modal .abs-tag--pending { background: #fde68a; color: #92400e; }
+.absence-modal .abs-tag--denied { background: var(--color-bg-hover); color: var(--color-text-muted); }
+.absence-modal .absence-actions { display: flex; gap: 2px; flex-shrink: 0; }
+
+.absence-modal .absence-action-btn,
+.absence-modal .remove-absence-btn {
+    width: 28px;
+    height: 28px;
+    border: none;
+    border-radius: 50%;
+    background: transparent;
+    color: var(--color-text-secondary);
+    font-size: 1rem;
+    line-height: 1;
+    cursor: pointer;
+}
+.absence-modal .absence-action-btn:hover,
+.absence-modal .remove-absence-btn:hover { background: rgba(0, 0, 0, .07); color: var(--color-text); }
+.absence-modal .absence-action-btn.approve-btn { color: var(--color-success); }
+.absence-modal .absence-action-btn.deny-btn { color: var(--color-error); }
+
+.absence-modal .add-absence-form { display: flex; flex-direction: column; gap: 8px; }
+.absence-modal .add-absence-row { display: flex; gap: 8px; }
+.absence-modal .add-absence-reason.reason-inline { display: flex; gap: 8px; }
+.absence-modal .absence-request-label { font-size: 0.85rem; color: var(--color-text-secondary); }
+.absence-modal .form-control {
+    flex: 1;
+    min-width: 0;
+    height: 36px;
+    padding: 0 10px;
+    border: 1px solid var(--color-border);
+    border-radius: 8px;
+    background: var(--color-input-bg, var(--color-bg-elevated));
+    color: var(--color-text);
+    font-size: 0.88rem;
+}
+.absence-modal .form-control:focus { outline: none; border-color: var(--color-border-focus, var(--color-primary)); }
+.absence-modal .btn { height: 36px; padding: 0 1rem; font-size: 0.88rem; white-space: nowrap; }
+
+@media (max-width: 560px) {
+    .absence-modal .abs-foot { flex-wrap: wrap; }
+    .absence-modal .abs-foot .att-state { flex-basis: 100%; }
+}
+
+/* Plätze mit Gage direkt in den Tabs (EnsembleModal.js) — ruhige Optik seit 20.10.2026: eine Zeile je Platz */
+.absence-modal .ens-warn { color: var(--color-warning, #b45309); font-weight: 600; }
+.absence-modal .ens-sec-sum { margin-left: auto; font-size: 0.78rem; font-weight: 500; text-transform: none; letter-spacing: 0; color: var(--color-text-secondary); }
+.absence-modal .ens-sec-sum:empty { display: none; }
+.absence-modal .ens-sec-sum { white-space: nowrap; }
+.absence-modal .ens-inline .abs-section-title { flex-wrap: nowrap; }
+.absence-modal .ens-sec-sum b { color: var(--color-text); }
+.absence-modal .ens-tpl { flex: 0 0 auto; width: auto; max-width: 200px; height: 26px; padding: 0 6px; border: 1px solid var(--color-border); border-radius: 999px; background: transparent;
+    font-size: 0.74rem; font-weight: 600; text-transform: none; letter-spacing: 0; color: var(--color-text-secondary); cursor: pointer; }
+.absence-modal .ens-sec-sum:empty + .ens-tpl { margin-left: auto; }
+.absence-modal .ens-tpl:hover { border-color: var(--color-primary); color: var(--color-primary); }
+.absence-modal .ens-nofee .ens-row { grid-template-columns: 140px minmax(200px, 1fr) 124px 28px 56px; }
+.absence-modal .ens-row { display: grid; grid-template-columns: 140px minmax(200px, 1fr) 124px 104px 28px 56px; gap: 8px; align-items: center;
+    padding: 5px 6px 5px 8px; border-radius: 8px; border-left: 3px solid transparent; }
+.absence-modal .ens-row:not(.ens-head) + .ens-row { border-top: 1px solid var(--color-border-light, rgba(0,0,0,.05)); border-top-left-radius: 0; border-top-right-radius: 0; }
+.absence-modal .ens-head { font-size: 0.66rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--color-text-muted); padding: 0 6px 2px 11px; }
+.absence-modal .ens-row .form-control { height: 32px; font-size: 0.86rem; padding: 4px 8px; border-color: transparent; background: var(--color-bg-subtle); }
+.absence-modal .ens-row .form-control:hover { border-color: var(--color-border); }
+.absence-modal .ens-row .form-control:focus { border-color: var(--color-primary); background: var(--color-bg-elevated, #fff); }
+.absence-modal .ens-row .ens-role { font-weight: 600; }
+.absence-modal .ens-row .searchable-select-input { height: 32px; padding: 4px 32px 4px 10px; font-size: 0.86rem; border-color: transparent; background: var(--color-bg-subtle); }
+.absence-modal .ens-row .ens-note { grid-column: 2 / -1; height: 28px; font-size: 0.8rem; font-style: italic; }
+.absence-modal .ens-fee { display: flex; align-items: center; gap: 4px; }
+.absence-modal .ens-fee span { color: var(--color-text-muted); font-size: 0.85rem; }
+.absence-modal .ens-fee-rate { color: var(--color-text-muted); padding-left: 14px; cursor: default; }
+.absence-modal .ens-check { display: flex; justify-content: center; }
+.absence-modal .ens-acts { display: flex; justify-content: flex-end; gap: 2px; }
+.absence-modal .ens-person { display: flex; align-items: center; gap: 6px; min-width: 0; }
+.absence-modal .ens-person > :first-child { flex: 1; min-width: 0; }
+.absence-modal .ens-w9-warn { flex: none; border: 1px solid #f59e0b; background: #fef3c7; color: #92400e; border-radius: 6px;
+    font-size: 0.72rem; font-weight: 700; padding: 3px 6px; line-height: 1.1; cursor: pointer; white-space: nowrap; }
+.absence-modal .ens-w9-warn:hover { background: #fde68a; }
+.ensemble-modal.ens-w9 { width: min(460px, 94vw); }
+.absence-modal .ens-icon { width: 26px; height: 26px; border: none; border-radius: 50%; background: transparent; cursor: pointer;
+    color: var(--color-text-muted); font-size: 0.95rem; line-height: 1; opacity: 0; transition: opacity .12s; }
+.absence-modal .ens-row:hover .ens-icon, .absence-modal .ens-icon:focus-visible, .absence-modal .ens-icon.has-note { opacity: 1; }
+.absence-modal .ens-icon:hover { background: rgba(0, 0, 0, .06); color: var(--color-text); }
+.absence-modal .ens-icon.has-note { color: var(--color-primary); }
+.absence-modal .ens-del:hover { color: var(--color-error); }
+.absence-modal .ens-st-confirmed { border-left-color: var(--color-success, #16a34a); }
+.absence-modal .ens-st-asked { border-left-color: var(--color-warning, #d97706); }
+.absence-modal .ens-st-declined { border-left-color: var(--color-border); opacity: .55; }
+.absence-modal .ens-st-open { border-left-color: var(--color-border); }
+.absence-modal .ens-st-confirmed .ens-status { color: var(--color-success, #16a34a); font-weight: 600; }
+.absence-modal .ens-st-asked .ens-status { color: #b45309; font-weight: 600; }
+.absence-modal .ens-add { display: block; width: 100%; margin-top: 6px; padding: 8px; border: 1px dashed var(--color-border); border-radius: 8px;
+    background: transparent; color: var(--color-text-secondary); font-size: 0.84rem; font-weight: 600; text-align: left; cursor: pointer; }
+.absence-modal .ens-add:hover { border-color: var(--color-primary); color: var(--color-primary); background: color-mix(in srgb, var(--color-primary) 4%, transparent); }
+.ensemble-modal.ens-new { width: min(520px, calc(100vw - 24px)); }
+.ensemble-modal .ens-form { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.ensemble-modal .ens-form label { display: flex; flex-direction: column; gap: 4px; font-size: 0.8rem; font-weight: 600; }
+.ensemble-modal .ens-form .ens-wide { grid-column: 1 / -1; }
+
+/* Tabs Singers / Instrumentalists (20.10.2026): feste Breite, Abwesenheiten nur im Sänger-Tab */
+.absence-modal.has-tabs { width: min(920px, calc(100vw - 24px)); }
+.absence-modal .att-tabs { display: flex; gap: 4px; padding: 0 24px; border-bottom: 1px solid var(--color-border); }
+.absence-modal .att-tab { display: inline-flex; align-items: center; gap: 8px; padding: 12px 6px 11px; margin-right: 18px; border: none; border-bottom: 2px solid transparent;
+    background: transparent; color: var(--color-text-secondary); font-weight: 600; font-size: 0.92rem; cursor: pointer; margin-bottom: -1px; transition: color .15s, border-color .15s; }
+.absence-modal .att-tab:hover { color: var(--color-primary); }
+.absence-modal .att-tab.is-active { color: var(--color-primary); border-bottom-color: var(--brand-dark, var(--color-primary)); }
+.absence-modal .att-tab-icon { font-size: 1rem; }
+.absence-modal .att-tab-n { min-width: 20px; padding: 1px 7px; border-radius: 999px; background: var(--color-bg-subtle, #eef2f7); font-size: 0.72rem; text-align: center; }
+.absence-modal .att-tab.is-active .att-tab-n { background: color-mix(in srgb, var(--color-primary) 12%, transparent); }
+.absence-modal.has-tabs .abs-head, .absence-modal.has-tabs .abs-body, .absence-modal.has-tabs .abs-foot { padding-left: 24px; padding-right: 24px; }
+.absence-modal.has-tabs .abs-head { border-bottom: none; padding-bottom: 6px; }
+.absence-modal.has-tabs .abs-body { min-height: 380px; padding-top: 20px; }
+.absence-modal.has-tabs[data-tab="instrumental"] #absSection { display: none !important; }
+.absence-modal .att-extras-block + .att-extras-block { margin-top: 14px; }
+
+/* Personen als ruhige Karten in zwei Spalten (20.10.2026) — Haken rechts, Aushilfe per ⇄ */
+.absence-modal .att-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.absence-modal .att-grid .att-row { padding: 7px 10px 7px 8px; background: var(--color-bg-elevated, #fff); }
+.absence-modal .att-row.is-present { border-color: var(--color-border); background: var(--color-bg-elevated, #fff); }
+.absence-modal .att-row.is-present:hover { border-color: var(--color-text-muted); }
+.absence-modal .att-name { display: flex; align-items: center; gap: 6px; min-width: 0; }
+.absence-modal .att-name-text { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.absence-modal .att-voice { flex-shrink: 0; padding: 0 6px; border-radius: 4px; background: var(--color-bg-subtle); color: var(--color-text-secondary); font-size: 0.7rem; font-weight: 700; }
+.absence-modal .att-name .abs-tag { margin-left: 0; }
+.absence-modal .att-pay { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.absence-modal .att-sub-btn { flex-shrink: 0; width: 28px; height: 28px; border: none; border-radius: 50%; background: transparent; cursor: pointer;
+    color: var(--color-text-muted); font-size: 0.95rem; opacity: 0; transition: opacity .12s; }
+.absence-modal .att-row:hover .att-sub-btn, .absence-modal .att-sub-btn:focus-visible, .absence-modal .att-sub-btn.is-needed { opacity: 1; }
+.absence-modal .att-sub-btn:hover { background: rgba(0, 0, 0, .06); color: var(--color-primary); }
+.absence-modal .att-sub-btn.is-needed { color: var(--color-primary); }
+.absence-modal .att-sub { padding-left: 12px; }
+.absence-modal .att-section + .att-section { margin-top: 22px; }
+.absence-modal .abs-section-title { align-items: center; margin-bottom: 10px; }
+.absence-modal .ens-inline + .ens-inline, .absence-modal .att-section + .ens-inline { margin-top: 22px; }
+
+@media (hover: none) { .absence-modal .att-sub-btn, .absence-modal .ens-icon { opacity: 1; } }
+@media (max-width: 760px) {
+  .absence-modal .att-grid { grid-template-columns: 1fr; }
+  .absence-modal .ens-head { display: none; }
+  .absence-modal .ens-row, .absence-modal .ens-nofee .ens-row { grid-template-columns: 1fr 1fr 28px 56px; }
+  .absence-modal .ens-row .ens-person { grid-column: 1 / -1; grid-row: 2; }
+  .absence-modal .ens-row .ens-note { grid-column: 1 / -1; }
+}
+
+/* Anfragen an Zusatzsänger (17.11.2026) */
+.absence-modal .sreq-inline .abs-section-title { display: flex; align-items: center; gap: 8px; }
+.absence-modal .sreq-in-sum { font-size: 0.75rem; font-weight: 600; color: var(--color-text-secondary); display: inline-flex; gap: 8px; }
+.absence-modal .sreq-in-sum .sreq-y { color: #15803d; }
+.absence-modal .sreq-in-sum .sreq-a { color: #b45309; }
+.absence-modal .sreq-in-sum .sreq-d { color: #b91c1c; }
+.absence-modal .sreq-mail { margin-left: auto; opacity: 1; }
+.absence-modal .sreq-in-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 6px; margin-top: 8px; }
+.absence-modal .sreq-in-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 5px 8px;
+    border: 1px solid var(--color-border); border-radius: 8px; background: var(--color-bg-elevated, #fff); }
+.absence-modal .sreq-in-row.st-accepted { border-color: #86efac; background: #f0fdf4; }
+.absence-modal .sreq-in-row.st-declined { background: var(--color-bg-subtle); }
+.absence-modal .sreq-in-name { overflow: hidden; }
+.absence-modal .sreq-in-name .att-name-text { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.absence-modal .sreq-in-row.st-declined .att-name-text { color: var(--color-text-secondary); text-decoration: line-through; }
+.absence-modal .sreq-in-name { display: inline-flex; align-items: center; gap: 6px; min-width: 0; }
+.absence-modal .sreq-via { font-size: 0.75rem; color: var(--color-text-secondary); }
+.absence-modal .sreq-in-btns { display: inline-flex; gap: 2px; flex-shrink: 0; }
+.absence-modal .sreq-in-btns button { width: 28px; height: 26px; border: 1px solid var(--color-border); border-radius: 6px; background: transparent; cursor: pointer; opacity: .55; }
+.absence-modal .sreq-in-btns button:hover { opacity: 1; }
+.absence-modal .sreq-in-btns button.on { opacity: 1; font-weight: 700; }
+.absence-modal .sreq-in-btns button.on[data-sreq-set="accepted"] { background: #dcfce7; border-color: #86efac; }
+.absence-modal .sreq-in-btns button.on[data-sreq-set="asked"] { background: #fef3c7; border-color: #fcd34d; }
+.absence-modal .sreq-in-btns button.on[data-sreq-set="declined"] { background: #fee2e2; border-color: #fca5a5; }
+.absence-modal .sreq-in-btns .sreq-del { border-color: transparent; }
+.absence-modal .sreq-in-add { margin-top: 4px; max-width: 420px; }

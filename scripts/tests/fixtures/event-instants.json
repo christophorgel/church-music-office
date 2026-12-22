@@ -1,0 +1,13 @@
+{
+    "_comment": "A service's day and time and the moment it happens, read by test-parish-time.mjs (eventInstant) and test-church-time.php (church_event_instant), so the browser and the server agree, DST nights included.",
+    "cases": [
+        { "zone": "America/Chicago", "day": "2026-10-18", "time": "09:30", "utc": "2026-10-18T14:30:00Z", "why": "a Sunday Mass in summer time" },
+        { "zone": "America/Chicago", "day": "2026-12-24", "time": "23:00", "utc": "2026-12-25T05:00:00Z", "why": "a late Christmas Mass in winter time" },
+        { "zone": "America/Chicago", "day": "2026-03-08", "time": "02:30", "utc": "2026-03-08T08:30:00Z", "why": "skipped in spring: moves forward to 3:30 CDT" },
+        { "zone": "America/Chicago", "day": "2026-03-08", "time": "03:30", "utc": "2026-03-08T08:30:00Z", "why": "the first hour after the spring change" },
+        { "zone": "America/Chicago", "day": "2026-11-01", "time": "01:30", "utc": "2026-11-01T06:30:00Z", "why": "happens twice in fall: the first one (CDT)" },
+        { "zone": "America/Chicago", "day": "2026-11-01", "time": "02:00", "utc": "2026-11-01T08:00:00Z", "why": "after the fall change" },
+        { "zone": "America/Los_Angeles", "day": "2026-10-18", "time": "09:30", "utc": "2026-10-18T16:30:00Z", "why": "another parish's zone" },
+        { "zone": "America/Los_Angeles", "day": "2026-03-08", "time": "02:15", "utc": "2026-03-08T10:15:00Z", "why": "skipped in spring there too" }
+    ]
+}

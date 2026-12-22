@@ -1,0 +1,187 @@
+{
+    "version": 2,
+    "mode": "archive",
+    "name": "archive-choir",
+    "modalTitle": "Choir",
+    "badge": "Choir",
+    "categoryId": 1,
+    "headerGradient": "#4a1e5f, #6d2d87",
+    "accentColor": "#6d2d87",
+    "modalWidth": "1100px",
+    "modalMaxHeight": "96vh",
+    "previewColumn": true,
+    "hasPreferred": true,
+    "defaultFileTypeId": 2,
+    "allowedFileTypes": [
+        "Full Score",
+        "Octavo",
+        "Piano/Organ",
+        "Instrumental Part",
+        "Other",
+        "Dorico",
+        "Melody",
+        "Recording",
+        "Rehearsal Track",
+        "Midi"
+    ],
+    "extraFileTypesByTag": {
+        "communion": [
+            "Melody"
+        ]
+    },
+    "hasTags": false,
+    "hasLiturgicalYear": false,
+    "hasLinks": true,
+    "hasDuration": true,
+    "sections": [
+        {
+            "id": "sec_main",
+            "fields": [
+                {
+                    "id": "Title",
+                    "type": "archive-title",
+                    "row": 0,
+                    "rowColumns": 2,
+                    "columnInRow": 0,
+                    "dbKey": "Title"
+                },
+                {
+                    "id": "ComposerID",
+                    "type": "archive-composer",
+                    "row": 0,
+                    "rowColumns": 2,
+                    "columnInRow": 1,
+                    "dbKey": "ComposerID"
+                },
+                {
+                    "id": "Opus",
+                    "type": "archive-opus",
+                    "row": 1,
+                    "rowColumns": 1,
+                    "columnInRow": 0,
+                    "dbKey": "Opus"
+                },
+                {
+                    "id": "div_1",
+                    "type": "archive-divider",
+                    "row": 2,
+                    "rowColumns": 1,
+                    "columnInRow": 0,
+                    "label": "Music Details"
+                },
+                {
+                    "id": "LanguageID",
+                    "type": "archive-language",
+                    "row": 3,
+                    "rowColumns": 2,
+                    "columnInRow": 0,
+                    "dbKey": "LanguageID",
+                    "label": "Language"
+                },
+                {
+                    "id": "Key",
+                    "type": "archive-key",
+                    "row": 3,
+                    "rowColumns": 2,
+                    "columnInRow": 1,
+                    "dbKey": "Key"
+                },
+                {
+                    "id": "Difficulty",
+                    "type": "archive-difficulty",
+                    "row": 4,
+                    "rowColumns": 2,
+                    "columnInRow": 0,
+                    "dbKey": "Difficulty"
+                },
+                {
+                    "id": "Duration",
+                    "type": "archive-duration",
+                    "row": 4,
+                    "rowColumns": 2,
+                    "columnInRow": 1,
+                    "dbKey": "Duration"
+                },
+                {
+                    "id": "Voicing",
+                    "type": "archive-instrumentation",
+                    "row": 5,
+                    "rowColumns": 2,
+                    "columnInRow": 0,
+                    "dbKey": "Voicing",
+                    "label": "Voicing",
+                    "placeholder": "e.g. SATB"
+                },
+                {
+                    "id": "RehearsalsNeeded",
+                    "type": "archive-rehearsals-needed",
+                    "row": 5,
+                    "rowColumns": 2,
+                    "columnInRow": 1,
+                    "dbKey": "RehearsalsNeeded"
+                }
+            ]
+        }
+    ],
+    "behaviors": [
+        {
+            "name": "archive-edit-toggle",
+            "position": "header"
+        },
+        {
+            "name": "archive-print-label",
+            "position": "header"
+        },
+        {
+            "name": "archive-delete",
+            "position": "header"
+        },
+        {
+            "name": "archive-documents",
+            "params": {
+                "defaultFileTypeId": 2,
+                "allowedFileTypes": [
+                    "Full Score",
+                    "Octavo",
+                    "Piano/Organ",
+                    "Instrumental Part",
+                    "Other",
+                    "Dorico",
+                    "Melody",
+                    "Recording",
+                    "Rehearsal Track",
+                    "Midi"
+                ]
+            }
+        },
+        "archive-preferred",
+        "archive-liturgical-occasions",
+        "archive-links",
+        {
+            "name": "archive-promote-collection"
+        },
+        {
+            "name": "archive-pdf-preview",
+            "params": {
+                "fileTypes": [
+                    "Octavo",
+                    "Full Score"
+                ],
+                "target": "column"
+            }
+        }
+    ],
+    "hasArchive": false,
+    "hasOneAndDone": true,
+    "statusPosition": "links",
+    "preferredPosition": "links",
+    "licensePosition": "links",
+    "licenseHideLineFor": [
+        "not-required",
+        "public-domain"
+    ],
+    "licensePublisher": false,
+    "licenseNumber": false,
+    "licenseHint": "",
+    "licenseLabel": "License"
+}

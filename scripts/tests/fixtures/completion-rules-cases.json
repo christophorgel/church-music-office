@@ -1,0 +1,1021 @@
+{
+  "_comment": "Gemeinsame Faelle fuer src/core/archive-completion/rules.js und api/completion-rules-lib.php. Kategorien = Stand DB 13.09.2026. ctx.categories ueberschreibt die Liste je Fall; expect prueft nur die angegebenen Schluessel.",
+  "categories": [
+    {
+      "id": 1,
+      "Category": "Choir"
+    },
+    {
+      "id": 2,
+      "Category": "Organ"
+    },
+    {
+      "id": 3,
+      "Category": "Orchestra"
+    },
+    {
+      "id": 4,
+      "Category": "HymnTune"
+    },
+    {
+      "id": 5,
+      "Category": "Liturgy (Responsorial Psalm)"
+    },
+    {
+      "id": 6,
+      "Category": "Liturgy"
+    },
+    {
+      "id": 9,
+      "Category": "Liturgy (Alleluia Verse)"
+    },
+    {
+      "id": 10,
+      "Category": "Text"
+    },
+    {
+      "id": 12,
+      "Category": "Organ (4 Hands & Feet)"
+    },
+    {
+      "id": 13,
+      "Category": "Organ +"
+    },
+    {
+      "id": 14,
+      "Category": "Other"
+    },
+    {
+      "id": 17,
+      "Category": "Liturgy (Gregorian Chant)"
+    },
+    {
+      "id": 18,
+      "Category": "Piano"
+    },
+    {
+      "id": 19,
+      "Category": "Piano +"
+    },
+    {
+      "id": 20,
+      "Category": "Liturgy (Music)"
+    },
+    {
+      "id": 21,
+      "Category": "Liturgy (Text)"
+    },
+    {
+      "id": 22,
+      "Category": "Liturgy (Mass Settings)"
+    },
+    {
+      "id": 23,
+      "Category": "Liturgy (Alleluia Refrain)"
+    },
+    {
+      "id": 24,
+      "Category": "Liturgy (Introit)"
+    },
+    {
+      "id": 25,
+      "Category": "Liturgy (Gradual)"
+    },
+    {
+      "id": 26,
+      "Category": "Liturgy (Alleluia (Gregorian))"
+    },
+    {
+      "id": 27,
+      "Category": "Liturgy (Offertory)"
+    },
+    {
+      "id": 28,
+      "Category": "Liturgy (Communion)"
+    },
+    {
+      "id": 29,
+      "Category": "Liturgy (Sequence)"
+    },
+    {
+      "id": 30,
+      "Category": "Organ (Literature)"
+    },
+    {
+      "id": 31,
+      "Category": "Organ (Improvisation)"
+    },
+    {
+      "id": 32,
+      "Category": "Organ (Hymn Tune Playing)"
+    },
+    {
+      "id": 33,
+      "Category": "Organ (Organ School)"
+    },
+    {
+      "id": 34,
+      "Category": "Liturgy (Other)"
+    }
+  ],
+  "cases": [
+    {
+      "name": "Choir, alle Standard-Pflichtfelder gefuellt",
+      "work": {
+        "CategoryID": 1,
+        "Title": "Ave verum",
+        "ComposerID": 5,
+        "LanguageID": 2,
+        "Voicing": "SATB",
+        "Key": "D",
+        "Difficulty": "2"
+      },
+      "ctx": {},
+      "expect": {
+        "ruleKeys": [
+          "choir"
+        ],
+        "required": [
+          "Title",
+          "ComposerID",
+          "LanguageID",
+          "Voicing",
+          "Key",
+          "Difficulty"
+        ],
+        "optional": [
+          "Duration",
+          "RehearsalsNeeded"
+        ],
+        "hidden": [],
+        "albumWide": [],
+        "missing": [],
+        "complete": true,
+        "isAlbum": false
+      }
+    },
+    {
+      "name": "Choir, leere/Leerzeichen-Felder fehlen",
+      "work": {
+        "CategoryID": 1,
+        "Title": "Ave verum",
+        "ComposerID": 5,
+        "Voicing": "  ",
+        "Key": "",
+        "Difficulty": null
+      },
+      "ctx": {},
+      "expect": {
+        "missing": [
+          "LanguageID",
+          "Voicing",
+          "Key",
+          "Difficulty"
+        ],
+        "complete": false
+      }
+    },
+    {
+      "name": "CategoryID als String trifft numerische id",
+      "work": {
+        "CategoryID": "30",
+        "Title": "Toccata",
+        "ComposerID": "7"
+      },
+      "ctx": {},
+      "expect": {
+        "ruleKeys": [
+          "organ (literature)",
+          "organ"
+        ],
+        "required": [
+          "Title",
+          "ComposerID"
+        ],
+        "optional": [
+          "Duration",
+          "TunesID"
+        ],
+        "hidden": [
+          "LanguageID",
+          "Voicing",
+          "RehearsalsNeeded",
+          "Difficulty"
+        ],
+        "missing": [],
+        "complete": true
+      }
+    },
+    {
+      "name": "Organ + mit eigener Regel (Key/Difficulty Pflicht, Instruments band-weit)",
+      "work": {
+        "CategoryID": 13,
+        "Title": "Trumpet Voluntary",
+        "ComposerID": 9,
+        "Key": "D"
+      },
+      "ctx": {},
+      "expect": {
+        "ruleKeys": [
+          "organ +",
+          "organ"
+        ],
+        "required": [
+          "Title",
+          "ComposerID",
+          "Key",
+          "Difficulty",
+          "Instruments"
+        ],
+        "optional": [
+          "Duration",
+          "RehearsalsNeeded",
+          "Instruments",
+          "TunesID"
+        ],
+        "hidden": [
+          "LanguageID",
+          "Voicing"
+        ],
+        "albumWide": [
+          "Instruments"
+        ],
+        "missing": [
+          "Difficulty",
+          "Instruments"
+        ],
+        "complete": false,
+        "shows": {
+          "Instruments": true,
+          "TunesID": true,
+          "Voicing": false,
+          "AlleluiaRefrain": false
+        }
+      }
+    },
+    {
+      "name": "Organ (4 Hands & Feet) erbt Optional von organ",
+      "work": {
+        "CategoryID": 12,
+        "Title": "Duo",
+        "ComposerID": 9,
+        "Key": "C",
+        "Difficulty": "3"
+      },
+      "ctx": {},
+      "expect": {
+        "ruleKeys": [
+          "organ (4 hands & feet)",
+          "organ"
+        ],
+        "required": [
+          "Title",
+          "ComposerID",
+          "Key",
+          "Difficulty"
+        ],
+        "optional": [
+          "Duration",
+          "RehearsalsNeeded",
+          "TunesID"
+        ],
+        "hidden": [
+          "LanguageID",
+          "Voicing"
+        ],
+        "albumWide": [],
+        "complete": true
+      }
+    },
+    {
+      "name": "Organ (Hymn Tune Playing) blendet Duration aus",
+      "work": {
+        "CategoryID": 32,
+        "Title": "Descant",
+        "ComposerID": 11
+      },
+      "ctx": {},
+      "expect": {
+        "required": [
+          "Title",
+          "ComposerID"
+        ],
+        "optional": [
+          "TunesID"
+        ],
+        "hidden": [
+          "LanguageID",
+          "Voicing",
+          "RehearsalsNeeded",
+          "Difficulty",
+          "Duration"
+        ],
+        "complete": true
+      }
+    },
+    {
+      "name": "Piano + : Pflicht/Hidden von piano, Optional + Album-Feld eigen",
+      "work": {
+        "CategoryID": 19,
+        "Title": "Sonata",
+        "ComposerID": ""
+      },
+      "ctx": {},
+      "expect": {
+        "ruleKeys": [
+          "piano +",
+          "piano"
+        ],
+        "required": [
+          "Title",
+          "ComposerID",
+          "Instruments"
+        ],
+        "optional": [
+          "Duration",
+          "Instruments"
+        ],
+        "hidden": [
+          "LanguageID",
+          "Voicing",
+          "RehearsalsNeeded",
+          "OneAndDone",
+          "ChoirAnthem"
+        ],
+        "albumWide": [
+          "Instruments"
+        ],
+        "missing": [
+          "ComposerID",
+          "Instruments"
+        ],
+        "complete": false,
+        "hiddenChecks": {
+          "OneAndDone": true,
+          "ChoirAnthem": true,
+          "Key": false
+        }
+      }
+    },
+    {
+      "name": "Piano: Optional Standard minus Hidden",
+      "work": {
+        "CategoryID": 18,
+        "Title": "Prelude",
+        "ComposerID": 3
+      },
+      "ctx": {},
+      "expect": {
+        "ruleKeys": [
+          "piano"
+        ],
+        "optional": [
+          "Duration"
+        ],
+        "albumWide": [],
+        "complete": true
+      }
+    },
+    {
+      "name": "Liturgy (Alleluia Verse): Refrain 0 zaehlt als leer",
+      "work": {
+        "CategoryID": 9,
+        "Title": "Gospel Acclamation",
+        "ComposerID": 4,
+        "LanguageID": 1,
+        "Voicing": "Unison",
+        "Key": "F",
+        "Difficulty": "1",
+        "AlleluiaRefrain": 0
+      },
+      "ctx": {},
+      "expect": {
+        "ruleKeys": [
+          "liturgy (alleluia verse)",
+          "liturgy"
+        ],
+        "required": [
+          "Title",
+          "ComposerID",
+          "LanguageID",
+          "Voicing",
+          "Key",
+          "Difficulty",
+          "AlleluiaRefrain"
+        ],
+        "missing": [
+          "AlleluiaRefrain"
+        ],
+        "complete": false,
+        "shows": {
+          "AlleluiaRefrain": true
+        }
+      }
+    },
+    {
+      "name": "Liturgy (Alleluia Refrain): mit Refrain vollstaendig",
+      "work": {
+        "CategoryID": 9,
+        "Title": "Gospel Acclamation",
+        "ComposerID": 4,
+        "LanguageID": 1,
+        "Voicing": "Unison",
+        "Key": "F",
+        "Difficulty": "1",
+        "AlleluiaRefrain": "1234"
+      },
+      "ctx": {},
+      "expect": {
+        "missing": [],
+        "complete": true
+      }
+    },
+    {
+      "name": "Liturgy (Alleluia Refrain): Titel + Komponist, kein Refrain-Feld",
+      "work": {
+        "CategoryID": 23,
+        "Title": "Alleluia",
+        "ComposerID": 4,
+        "LanguageID": 1,
+        "Voicing": "Unison",
+        "Key": "F",
+        "Difficulty": "1"
+      },
+      "ctx": {},
+      "expect": {
+        "ruleKeys": [
+          "liturgy (alleluia refrain)",
+          "liturgy"
+        ],
+        "required": [
+          "Title",
+          "ComposerID"
+        ],
+        "complete": true,
+        "shows": {
+          "AlleluiaRefrain": false
+        }
+      }
+    },
+    {
+      "name": "Gregorian Chant: Titel, Komponist, Sprache",
+      "work": {
+        "CategoryID": 17,
+        "Title": "Graduale",
+        "ComposerID": 1
+      },
+      "ctx": {},
+      "expect": {
+        "ruleKeys": [
+          "liturgy (gregorian chant)",
+          "liturgy"
+        ],
+        "required": [
+          "Title",
+          "ComposerID",
+          "LanguageID"
+        ],
+        "optional": [],
+        "missing": [
+          "LanguageID"
+        ],
+        "complete": false
+      }
+    },
+    {
+      "name": "Liturgy (Introit) = Gregorianik-Regel",
+      "work": {
+        "CategoryID": 24,
+        "Title": "Puer natus",
+        "ComposerID": 1,
+        "LanguageID": 7
+      },
+      "ctx": {},
+      "expect": {
+        "ruleKeys": [
+          "liturgy (introit)",
+          "liturgy"
+        ],
+        "required": [
+          "Title",
+          "ComposerID",
+          "LanguageID"
+        ],
+        "hidden": [
+          "Voicing",
+          "Key",
+          "Difficulty",
+          "Duration",
+          "RehearsalsNeeded"
+        ],
+        "complete": true
+      }
+    },
+    {
+      "name": "Liturgy (Alleluia (Gregorian)) — verschachtelte Klammer",
+      "work": {
+        "CategoryID": 26,
+        "Title": "Alleluia. Dies sanctificatus",
+        "ComposerID": 1,
+        "LanguageID": 7
+      },
+      "ctx": {},
+      "expect": {
+        "ruleKeys": [
+          "liturgy (alleluia (gregorian))",
+          "liturgy"
+        ],
+        "required": [
+          "Title",
+          "ComposerID",
+          "LanguageID"
+        ],
+        "complete": true
+      }
+    },
+    {
+      "name": "Liturgy (Music): nur Titel + Komponist, Rest freiwillig",
+      "work": {
+        "CategoryID": 20,
+        "Title": "Psalm",
+        "ComposerID": 1
+      },
+      "ctx": {},
+      "expect": {
+        "ruleKeys": [
+          "liturgy (music)",
+          "liturgy"
+        ],
+        "required": [
+          "Title",
+          "ComposerID"
+        ],
+        "missing": [],
+        "optional": [
+          "LanguageID",
+          "Voicing",
+          "Key",
+          "Difficulty",
+          "Duration",
+          "RehearsalsNeeded"
+        ]
+      }
+    },
+    {
+      "name": "Unbekannte Kategorie → Standard",
+      "work": {
+        "CategoryID": 999,
+        "Title": "X"
+      },
+      "ctx": {},
+      "expect": {
+        "ruleKeys": [
+          "—"
+        ],
+        "required": [
+          "Title",
+          "ComposerID",
+          "LanguageID",
+          "Voicing",
+          "Key",
+          "Difficulty"
+        ],
+        "optional": [
+          "Duration",
+          "RehearsalsNeeded"
+        ],
+        "hidden": []
+      }
+    },
+    {
+      "name": "Kategorien mit CategoryID-Schluessel",
+      "work": {
+        "CategoryID": 13,
+        "Title": "Suite",
+        "ComposerID": 2,
+        "Key": "G",
+        "Difficulty": "2",
+        "Instruments": "Trumpet"
+      },
+      "ctx": {
+        "categories": [
+          {
+            "CategoryID": 13,
+            "Category": "Organ +"
+          }
+        ]
+      },
+      "expect": {
+        "ruleKeys": [
+          "organ +",
+          "organ"
+        ],
+        "complete": true
+      }
+    },
+    {
+      "name": "Sammelband per IsCollection: nur Karten-Pflichtfelder",
+      "work": {
+        "CategoryID": 13,
+        "IsCollection": 1,
+        "Title": "Wedding Album",
+        "ComposerID": 99
+      },
+      "ctx": {},
+      "expect": {
+        "isAlbum": true,
+        "cardRequired": [
+          "Title",
+          "ComposerID"
+        ],
+        "missing": [],
+        "complete": true
+      }
+    },
+    {
+      "name": "Sammelband per ctx.children (ohne Flag)",
+      "work": {
+        "CategoryID": 1,
+        "IsCollection": 0,
+        "Title": "Choirbook"
+      },
+      "ctx": {
+        "children": [
+          {
+            "id": 501
+          }
+        ]
+      },
+      "expect": {
+        "isAlbum": true,
+        "cardRequired": [
+          "Title",
+          "ComposerID"
+        ],
+        "missing": [
+          "ComposerID"
+        ],
+        "complete": false
+      }
+    },
+    {
+      "name": "Sammelband per ctx.isCollection",
+      "work": {
+        "CategoryID": 30,
+        "Title": "Orgelbuechlein",
+        "ComposerID": 12
+      },
+      "ctx": {
+        "isCollection": true
+      },
+      "expect": {
+        "isAlbum": true,
+        "cardRequired": [
+          "Title",
+          "ComposerID"
+        ],
+        "complete": true
+      }
+    },
+    {
+      "name": "Leere children-Liste macht keinen Sammelband",
+      "work": {
+        "CategoryID": 1,
+        "Title": "Single",
+        "ComposerID": 1
+      },
+      "ctx": {
+        "children": []
+      },
+      "expect": {
+        "isAlbum": false,
+        "missing": [
+          "LanguageID",
+          "Voicing",
+          "Key",
+          "Difficulty"
+        ]
+      }
+    },
+    {
+      "name": "Stueck mit IsCollection-Flag ist kein Sammelband",
+      "work": {
+        "CategoryID": 1,
+        "ParentWorkID": 77,
+        "IsCollection": 1,
+        "Title": "Piece",
+        "ComposerID": 1
+      },
+      "ctx": {},
+      "expect": {
+        "isAlbum": false,
+        "cardRequired": [
+          "Title",
+          "ComposerID",
+          "LanguageID",
+          "Voicing",
+          "Key",
+          "Difficulty"
+        ],
+        "missing": [
+          "LanguageID",
+          "Voicing",
+          "Key",
+          "Difficulty"
+        ]
+      }
+    },
+    {
+      "name": "Stueck erbt Sprache + Voicing vom Band",
+      "work": {
+        "CategoryID": 1,
+        "ParentWorkID": 50,
+        "Title": "No. 3",
+        "ComposerID": 5,
+        "Key": "G",
+        "Difficulty": "2"
+      },
+      "ctx": {
+        "parent": {
+          "id": 50,
+          "CategoryID": 1,
+          "LanguageID": 3,
+          "Voicing": "SATB",
+          "Difficulty": "3"
+        }
+      },
+      "expect": {
+        "missing": [],
+        "complete": true
+      }
+    },
+    {
+      "name": "Stueck: Band ohne Voicing → Voicing fehlt",
+      "work": {
+        "CategoryID": 1,
+        "ParentWorkID": 50,
+        "Title": "No. 3",
+        "ComposerID": 5,
+        "Key": "G",
+        "Difficulty": "2"
+      },
+      "ctx": {
+        "parent": {
+          "id": 50,
+          "CategoryID": 1,
+          "LanguageID": 3,
+          "Voicing": ""
+        }
+      },
+      "expect": {
+        "missing": [
+          "Voicing"
+        ],
+        "complete": false
+      }
+    },
+    {
+      "name": "Stueck ohne Band im ctx → keine Vererbung",
+      "work": {
+        "CategoryID": 1,
+        "ParentWorkID": 50,
+        "Title": "No. 3",
+        "ComposerID": 5,
+        "Key": "G",
+        "Difficulty": "2"
+      },
+      "ctx": {},
+      "expect": {
+        "missing": [
+          "LanguageID",
+          "Voicing"
+        ],
+        "complete": false
+      }
+    },
+    {
+      "name": "Difficulty wird nie vom Band geerbt",
+      "work": {
+        "CategoryID": 1,
+        "ParentWorkID": 50,
+        "Title": "No. 4",
+        "ComposerID": 5,
+        "Key": "G"
+      },
+      "ctx": {
+        "parent": {
+          "id": 50,
+          "LanguageID": 3,
+          "Voicing": "SATB",
+          "Difficulty": "3",
+          "Key": "C"
+        }
+      },
+      "expect": {
+        "missing": [
+          "Difficulty"
+        ],
+        "complete": false
+      }
+    },
+    {
+      "name": "Entwurfs-Stueck ohne ParentWorkID erbt ueber ctx.parent",
+      "work": {
+        "CategoryID": 1,
+        "Title": "Draft piece",
+        "ComposerID": 5,
+        "Key": "G",
+        "Difficulty": "1"
+      },
+      "ctx": {
+        "parent": {
+          "LanguageID": 3,
+          "Voicing": "SAB"
+        }
+      },
+      "expect": {
+        "isAlbum": false,
+        "missing": [],
+        "complete": true
+      }
+    },
+    {
+      "name": "fieldFilled-Grenzfaelle",
+      "work": {
+        "CategoryID": 1,
+        "Title": " x ",
+        "Duration": 0,
+        "AlleluiaRefrain": "0",
+        "Key": 0,
+        "RehearsalsNeeded": 0,
+        "Voicing": null,
+        "Instruments": "   "
+      },
+      "ctx": {},
+      "expect": {
+        "filled": {
+          "Title": true,
+          "Duration": false,
+          "AlleluiaRefrain": false,
+          "Key": true,
+          "RehearsalsNeeded": true,
+          "Voicing": false,
+          "Instruments": false,
+          "LanguageID": false
+        }
+      }
+    },
+    {
+      "name": "Duration als Text > 0 ist gefuellt",
+      "work": {
+        "CategoryID": 1,
+        "Duration": "180000"
+      },
+      "ctx": {},
+      "expect": {
+        "filled": {
+          "Duration": true
+        }
+      }
+    },
+    {
+      "name": "HymnTune: nur Titel und Komponist Pflicht, Tune freiwillig (08.10.2026)",
+      "work": {
+        "CategoryID": 4,
+        "Title": "Amazing Grace",
+        "ComposerID": 7
+      },
+      "ctx": {},
+      "expect": {
+        "required": [
+          "Title",
+          "ComposerID"
+        ],
+        "missing": [],
+        "complete": true,
+        "optional": [
+          "LanguageID",
+          "Key",
+          "TunesID"
+        ],
+        "hidden": [
+          "Voicing",
+          "Difficulty",
+          "Duration",
+          "RehearsalsNeeded"
+        ]
+      }
+    },
+    {
+      "name": "HymnTune mit Tune ist vollständig ohne Tonart/Sprache",
+      "work": {
+        "CategoryID": 4,
+        "Title": "Amazing Grace",
+        "ComposerID": 7,
+        "TunesID": 12
+      },
+      "ctx": {},
+      "expect": {
+        "missing": [],
+        "complete": true
+      }
+    },
+    {
+      "name": "Responsorial Psalm: Sprache + Voicing Pflicht, Tonart freiwillig",
+      "work": {
+        "CategoryID": 5,
+        "Title": "Psalm 23",
+        "ComposerID": 3,
+        "LanguageID": 1,
+        "Voicing": "Cantor"
+      },
+      "ctx": {},
+      "expect": {
+        "required": [
+          "Title",
+          "ComposerID",
+          "LanguageID",
+          "Voicing"
+        ],
+        "missing": [],
+        "complete": true
+      }
+    },
+    {
+      "name": "Liturgy (Communion) gregorianisch: Sprache Pflicht, Stimmen ausgeblendet",
+      "work": {
+        "CategoryID": 28,
+        "Title": "Gustate et videte",
+        "ComposerID": 9
+      },
+      "ctx": {},
+      "expect": {
+        "required": [
+          "Title",
+          "ComposerID",
+          "LanguageID"
+        ],
+        "missing": [
+          "LanguageID"
+        ],
+        "complete": false,
+        "shows": {
+          "Voicing": false
+        }
+      }
+    },
+    {
+      "name": "Gregorian Chant (Band): Titel, Komponist, Sprache",
+      "work": {
+        "CategoryID": 17,
+        "Title": "Dominica XXIV",
+        "ComposerID": 9,
+        "LanguageID": 2
+      },
+      "ctx": {},
+      "expect": {
+        "required": [
+          "Title",
+          "ComposerID",
+          "LanguageID"
+        ],
+        "missing": [],
+        "complete": true
+      }
+    },
+    {
+      "name": "Orchestra: nur Titel + Komponist",
+      "work": {
+        "CategoryID": 3,
+        "Title": "Concerto",
+        "ComposerID": 2
+      },
+      "ctx": {},
+      "expect": {
+        "required": [
+          "Title",
+          "ComposerID"
+        ],
+        "missing": [],
+        "complete": true
+      }
+    },
+    {
+      "name": "Other: nur Titel + Komponist",
+      "work": {
+        "CategoryID": 14,
+        "Title": "Trumpet Tune",
+        "ComposerID": 2
+      },
+      "ctx": {},
+      "expect": {
+        "required": [
+          "Title",
+          "ComposerID"
+        ],
+        "missing": [],
+        "complete": true
+      }
+    }
+  ]
+}

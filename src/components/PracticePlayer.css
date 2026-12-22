@@ -1,0 +1,221 @@
+/* src/components/PracticePlayer.css — choir practice-track player */
+
+.practice-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(20, 10, 30, 0.55);
+    backdrop-filter: blur(2px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 10000;
+    padding: 16px;
+}
+
+.practice-modal {
+    background: #fff;
+    border-radius: 14px;
+    width: 100%;
+    max-width: 520px;
+    max-height: 90vh;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
+}
+
+.practice-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 18px;
+    background: linear-gradient(135deg, #4a1e5f, #6d2d87);
+    color: #fff;
+}
+
+.practice-title {
+    font-weight: 600;
+    font-size: 1.05rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.practice-close {
+    background: rgba(255, 255, 255, 0.15);
+    border: none;
+    color: #fff;
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    flex-shrink: 0;
+}
+.practice-close:hover { background: rgba(255, 255, 255, 0.3); }
+
+.practice-body {
+    padding: 18px;
+    overflow-y: auto;
+}
+
+.practice-loading,
+.practice-error {
+    padding: 30px 10px;
+    text-align: center;
+    color: #555;
+}
+.practice-error { color: #c0392b; }
+
+/* Voices */
+.practice-voices {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 18px;
+}
+
+.practice-voice {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 10px;
+    border: 1px solid #eee;
+    border-radius: 10px;
+    background: #fafafa;
+}
+
+.practice-swatch {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+.practice-voice-name {
+    font-weight: 600;
+    color: #333;
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.practice-voice-info {
+    font-size: 0.78rem;
+    color: #999;
+    flex-shrink: 0;
+}
+
+.practice-btn {
+    border: 1px solid #ccc;
+    background: #fff;
+    color: #555;
+    border-radius: 7px;
+    padding: 5px 11px;
+    font-size: 0.82rem;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+.practice-btn:hover { border-color: #6d2d87; }
+.practice-solo.active { background: #2e9e5b; border-color: #2e9e5b; color: #fff; }
+.practice-mute.active { background: #c0392b; border-color: #c0392b; color: #fff; }
+
+/* Transport */
+.practice-transport {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 14px;
+}
+
+.practice-play,
+.practice-stop {
+    border: none;
+    border-radius: 9px;
+    padding: 9px 16px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+.practice-play { background: #6d2d87; color: #fff; }
+.practice-play:hover { background: #5a2470; }
+.practice-play.hidden { display: none; }
+.practice-stop { background: #eee; color: #444; }
+.practice-stop:disabled { opacity: 0.5; cursor: default; }
+
+.practice-skip {
+    border: none;
+    border-radius: 9px;
+    padding: 9px 10px;
+    font-size: 0.9rem;
+    cursor: pointer;
+    flex-shrink: 0;
+    background: #eee;
+    color: #444;
+}
+.practice-skip:hover { background: #e0e0e0; }
+
+.practice-progress {
+    flex: 1;
+    height: 8px;
+    background: #eee;
+    border-radius: 4px;
+    overflow: hidden;
+    cursor: pointer;
+}
+.practice-progress:hover { background: #e3e3e3; }
+.practice-progress-fill {
+    height: 100%;
+    width: 0;
+    background: #6d2d87;
+    transition: width 0.1s linear;
+}
+
+.practice-time {
+    font-size: 0.82rem;
+    color: #666;
+    flex-shrink: 0;
+    font-variant-numeric: tabular-nums;
+}
+
+/* Controls */
+.practice-controls {
+    display: flex;
+    gap: 18px;
+    flex-wrap: wrap;
+    align-items: center;
+}
+
+.practice-ctrl {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.85rem;
+    color: #555;
+}
+.practice-ctrl input[type="range"] { width: 130px; }
+.practice-ctrl select {
+    border: 1px solid #ccc;
+    border-radius: 7px;
+    padding: 5px 8px;
+}
+.practice-tempo-val { font-variant-numeric: tabular-nums; color: #6d2d87; font-weight: 600; }
+
+.practice-warn {
+    margin-top: 12px;
+    font-size: 0.8rem;
+    color: var(--brand-darker);
+    background: #fff8e6;
+    border-radius: 8px;
+    padding: 8px 10px;
+}
+
+.practice-status {
+    margin-top: 10px;
+    font-size: 0.82rem;
+    color: #6d2d87;
+    min-height: 1em;
+}

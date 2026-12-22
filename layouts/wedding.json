@@ -1,0 +1,371 @@
+{
+    "version": 5,
+    "name": "wedding",
+    "modalTitle": "Wedding Service",
+    "prefix": "wedding",
+    "serviceTypeCode": 8,
+    "suppressMusicWarnings": true,
+    "options": [],
+    "sections": [
+        {
+            "id": "sec_music",
+            "title": "Music Selection",
+            "columns": 2,
+            "collapsible": false,
+            "fields": [
+                {
+                    "id": "Processional",
+                    "type": "music-select",
+                    "registryKey": "Processional",
+                    "label": "Procession of the Bridal Party",
+                    "dbKey": "Processional",
+                    "column": 0,
+                    "overrides": {
+                        "requireTag": true,
+                        "tagFilter": "wedding",
+                        "categories": [
+                            "organ",
+                            "organ +",
+                            "piano",
+                            "piano +",
+                            "choir",
+                            "ensemble"
+                        ]
+                    }
+                },
+                {
+                    "id": "ProcessionBride",
+                    "type": "music-select",
+                    "registryKey": "ProcessionBride",
+                    "label": "Procession of the Bride",
+                    "dbKey": "Procession of the Bride",
+                    "column": 1,
+                    "overrides": {
+                        "requireTag": true,
+                        "tagFilter": "wedding",
+                        "categories": [
+                            "organ",
+                            "piano",
+                            "piano +"
+                        ]
+                    }
+                },
+                {
+                    "id": "Gloria",
+                    "type": "music-select",
+                    "registryKey": "Gloria",
+                    "label": "Gloria",
+                    "dbKey": "Gloria",
+                    "column": 0,
+                    "overrides": {
+                        "acclamation": true
+                    }
+                },
+                {
+                    "id": "Psalm",
+                    "type": "music-select",
+                    "registryKey": "Psalm",
+                    "label": "Psalm",
+                    "dbKey": "PsalmNumber",
+                    "column": 1,
+                    "overrides": {
+                        "requireTag": true,
+                        "tagFilter": "wedding",
+                        "categories": [
+                            "psalm",
+                            "hymntune",
+                            "choir",
+                            "ensemble"
+                        ]
+                    }
+                },
+                {
+                    "id": "Alleluia",
+                    "type": "music-select",
+                    "registryKey": "Alleluia",
+                    "label": "Gospel Acclamation",
+                    "dbKey": "Gospel",
+                    "column": 0,
+                    "overrides": {
+                        "requireTag": true,
+                        "tagFilter": "wedding"
+                    }
+                },
+                {
+                    "id": "HymnOffertory",
+                    "type": "music-select",
+                    "registryKey": "HymnOffertory",
+                    "label": "Offertory Hymn",
+                    "dbKey": "Offertory",
+                    "column": 1,
+                    "overrides": {
+                        "categories": [
+                            "hymntune",
+                            "organ",
+                            "other",
+                            "psalm",
+                            "choir",
+                            "ensemble"
+                        ],
+                        "requireTag": true,
+                        "tagFilter": "wedding"
+                    }
+                },
+                {
+                    "id": "Holy",
+                    "type": "music-select",
+                    "registryKey": "Holy",
+                    "label": "Holy",
+                    "dbKey": "Holy",
+                    "column": 0,
+                    "overrides": {
+                        "acclamation": true
+                    }
+                },
+                {
+                    "id": "MysteryOfFaith",
+                    "type": "music-select",
+                    "registryKey": "MysteryOfFaith",
+                    "label": "Mystery of Faith",
+                    "dbKey": "Mystery",
+                    "column": 1,
+                    "overrides": {
+                        "acclamation": true
+                    }
+                },
+                {
+                    "id": "Amen",
+                    "type": "music-select",
+                    "registryKey": "Amen",
+                    "label": "Amen",
+                    "dbKey": "Amen",
+                    "column": 0,
+                    "overrides": {
+                        "acclamation": true
+                    }
+                },
+                {
+                    "id": "Agnus",
+                    "type": "music-select",
+                    "registryKey": "Agnus",
+                    "label": "Lamb of God",
+                    "dbKey": "Agnus",
+                    "column": 1,
+                    "overrides": {
+                        "acclamation": true
+                    }
+                },
+                {
+                    "id": "HymnCommunion",
+                    "type": "music-select",
+                    "registryKey": "HymnCommunion",
+                    "label": "Communion Hymn",
+                    "dbKey": "Communion",
+                    "column": 0,
+                    "overrides": {
+                        "requireTag": true,
+                        "tagFilter": "wedding",
+                        "searchAllCategories": [
+                            "hymntune"
+                        ],
+                        "categories": [
+                            "hymntune",
+                            "choir",
+                            "ensemble"
+                        ]
+                    }
+                },
+                {
+                    "id": "PresentationFlowers",
+                    "type": "music-select",
+                    "registryKey": "PresentationFlowers",
+                    "label": "Marian Tribute",
+                    "dbKey": "Presentation of the Flowers",
+                    "column": 1,
+                    "overrides": {
+                        "requireTag": true,
+                        "tagFilter": "wedding",
+                        "categories": [
+                            "arrangement",
+                            "hymntune",
+                            "organ",
+                            "organ +",
+                            "other",
+                            "piano",
+                            "piano +",
+                            "choir",
+                            "ensemble"
+                        ]
+                    }
+                },
+                {
+                    "id": "Recessional",
+                    "type": "music-select",
+                    "registryKey": "Recessional",
+                    "label": "Recessional",
+                    "dbKey": "Recessional",
+                    "column": 0,
+                    "overrides": {
+                        "requireTag": true,
+                        "tagFilter": "wedding",
+                        "includeByTagsAll": [
+                            "wedding",
+                            "closing hymn"
+                        ],
+                        "categories": [
+                            "organ",
+                            "piano",
+                            "piano +"
+                        ]
+                    }
+                }
+            ]
+        },
+        {
+            "id": "sec_readings",
+            "title": "Readings",
+            "columns": 1,
+            "collapsible": false,
+            "isReadingsSidebar": true,
+            "hideLectionary": true,
+            "fields": [
+                {
+                    "id": "Reading1",
+                    "type": "text",
+                    "label": "First Reading",
+                    "dbKey": "Lesung 1",
+                    "placeholder": "e.g. Genesis 2:18-24",
+                    "column": 0
+                },
+                {
+                    "id": "Reading2",
+                    "type": "text",
+                    "label": "Second Reading",
+                    "dbKey": "Lesung 2",
+                    "placeholder": "e.g. 1 Corinthians 12:31-13:8a",
+                    "column": 0
+                },
+                {
+                    "id": "GospelReading",
+                    "type": "text",
+                    "label": "Gospel",
+                    "dbKey": "Evangelium",
+                    "placeholder": "e.g. John 15:9-12",
+                    "column": 0
+                },
+                {
+                    "id": "FuneralVerse",
+                    "type": "text",
+                    "label": "Gospel Verse (sung by the cantor)",
+                    "dbKey": "Gospel Verse",
+                    "placeholder": "Filled in from the Gospel Acclamation",
+                    "column": 0
+                },
+                {
+                    "id": "fld_worship_aid_btn",
+                    "type": "behavior-button",
+                    "label": "Worship Aid",
+                    "behaviorName": "worship-aid",
+                    "column": 0
+                }
+            ],
+            "sidebarBesideFirst": true
+        },
+        {
+            "id": "sec_notes",
+            "title": "Notes",
+            "columns": 2,
+            "collapsible": false,
+            "fields": [
+                {
+                    "id": "Bemerkung",
+                    "type": "textarea",
+                    "label": "Notes",
+                    "dbKey": "Bemerkung",
+                    "column": 0,
+                    "hideLabel": true
+                },
+                {
+                    "id": "CantorWelcome",
+                    "type": "textarea",
+                    "label": "Cantor welcome",
+                    "dbKey": "CantorWelcome",
+                    "column": 0,
+                    "placeholder": "Leave empty to use the standard text (Settings → General → Cantor welcome)",
+                    "height": 90
+                },
+                {
+                    "id": "Couple",
+                    "type": "text",
+                    "label": "Names of the couple (for the worship aid)",
+                    "dbKey": "Couple",
+                    "placeholder": "e.g. Mary Smith & John Miller",
+                    "column": 1
+                },
+                {
+                    "id": "ExpectedAttendance",
+                    "type": "text",
+                    "label": "Expected attendance (worship aids = highest number + 15)",
+                    "dbKey": "ExpectedAttendance",
+                    "placeholder": "e.g. 120-150",
+                    "column": 1
+                },
+                {
+                    "id": "Email",
+                    "type": "textarea",
+                    "label": "Email (Couple)",
+                    "dbKey": "Email",
+                    "column": 1,
+                    "placeholder": "email1@example.com, email2@example.com",
+                    "height": 50
+                },
+                {
+                    "id": "Paid",
+                    "type": "checkbox",
+                    "label": "Paid",
+                    "dbKey": "Paid",
+                    "column": 1
+                }
+            ],
+            "columnWidths": [
+                77.1,
+                22.9
+            ]
+        }
+    ],
+    "behaviors": [
+        {
+            "name": "download-all",
+            "position": "footer"
+        },
+        {
+            "name": "worship-aid",
+            "position": "footer"
+        },
+        {
+            "name": "cantor-email",
+            "adminOnly": true
+        },
+        {
+            "name": "couple-email",
+            "adminOnly": true
+        },
+        {
+            "name": "readings-section"
+        }
+    ],
+    "defaults": {
+        "Gloria": 29730,
+        "Holy": 29747,
+        "MysteryOfFaith": 29749,
+        "Amen": 29060,
+        "Agnus": 29753
+    },
+    "defaultsOrder": [
+        "Gloria",
+        "Holy",
+        "MysteryOfFaith",
+        "Amen",
+        "Agnus"
+    ]
+}

@@ -1,0 +1,169 @@
+/**
+ * /modules/Privat/Privat.css
+ * Private Income — nur modul-eigene Ergänzungen.
+ *
+ * Basis zentral: styles/module-layout.css (toolbar-card, field-*, data-table),
+ * styles/main.css (.btn), styles/components.css (ip-summary, ip-pill, ip-progress, Modal-Position).
+ * Farben nur über Tokens (theme.css).
+ */
+
+:where(#privat-module, .privat-modal) [hidden] { display: none !important; }
+/* Das Modal selbst setzt display:flex — ohne diese Regel überstimmt es sein eigenes hidden-Attribut */
+.privat-modal[hidden] { display: none !important; }
+
+/* Toolbar */
+#privat-module .toolbar-card .btn.privat-year-btn {
+    width: 32px;
+    padding: 0;
+    font-size: 1.1rem;
+    line-height: 1;
+    flex-shrink: 0;
+}
+/* Suchfeld kompakt: die globale input[type=search]-Regel aus main.css ist spezifischer als .field-input */
+#privat-module .toolbar-card .field-input {
+    width: 220px;
+    height: 32px;
+    box-sizing: border-box;
+    padding: 0 0.6rem;
+    font-size: 0.8rem;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+}
+
+/* Summen */
+:where(#privat-module) .privat-summary { margin-bottom: 1rem; }
+:where(#privat-module) .ip-summary-value.pos { color: var(--color-success); }
+:where(#privat-module) .ip-summary-value.neg { color: var(--color-error); }
+
+/* Aufschlüsselung */
+:where(#privat-module) .privat-breakdown {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 12px;
+    margin-bottom: 1rem;
+}
+:where(#privat-module) .privat-breakdown-card {
+    padding: 12px 16px;
+    background: var(--color-bg-elevated);
+    border: 1px solid var(--color-border-light);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+}
+:where(#privat-module) .privat-breakdown-card h3 {
+    margin: 0 0 8px;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--color-text-muted);
+}
+:where(#privat-module) .privat-breakdown-table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+:where(#privat-module) .privat-breakdown-table td { padding: 5px 0; vertical-align: middle; }
+:where(#privat-module) .privat-breakdown-table td + td { padding-left: 10px; }
+:where(#privat-module) .privat-breakdown-table .privat-share { width: 40%; }
+
+/* Tabelle */
+:where(#privat-module) .privat-table-wrap {
+    overflow-x: auto;
+    background: var(--color-bg-elevated);
+    border: 1px solid var(--color-border-light);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+}
+:where(#privat-module) .privat-table { width: 100%; }
+:where(#privat-module) .privat-table .num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+:where(#privat-module) .privat-col-date { width: 150px; white-space: nowrap; }
+:where(#privat-module) .privat-col-type,
+:where(#privat-module) .privat-col-source { width: 140px; }
+:where(#privat-module) .privat-col-amount { width: 120px; }
+:where(#privat-module) .privat-col-action { width: 44px; text-align: right; }
+:where(#privat-module) .privat-col-note { color: var(--color-text-secondary); overflow-wrap: anywhere; }
+:where(#privat-module) .privat-weekday { display: inline-block; min-width: 2.2em; color: var(--color-text-muted); font-weight: 600; }
+:where(#privat-module) .privat-strong { font-weight: 600; color: var(--color-text); }
+:where(#privat-module) .privat-muted { color: var(--color-text-muted); }
+
+:where(#privat-module) .privat-row { cursor: pointer; }
+:where(#privat-module) .privat-row:hover td { background: var(--color-bg-hover); }
+:where(#privat-module) .privat-month td {
+    padding-top: 8px;
+    padding-bottom: 8px;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--color-text-secondary);
+    background: var(--color-bg-subtle);
+}
+:where(#privat-module) .privat-table tfoot td {
+    font-weight: 700;
+    background: var(--color-bg-subtle);
+    border-top: 2px solid var(--color-border);
+}
+:where(#privat-module) .privat-total-label { text-align: right; color: var(--color-text-secondary); }
+:where(#privat-module) .privat-total-label span { font-weight: 400; color: var(--color-text-muted); }
+:where(#privat-module) .privat-empty { padding: 2.5rem 1rem; text-align: center; color: var(--color-text-muted); }
+
+:where(#privat-module) .privat-icon-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    padding: 0;
+    color: var(--color-text-muted);
+    background: transparent;
+    border: none;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+}
+:where(#privat-module) .privat-icon-btn:hover { color: var(--color-primary); background: var(--color-bg-hover); }
+
+/* Modal (Position/Abdunklung: components.css + modal-manager) */
+.privat-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: flex;
+    justify-content: center;
+}
+.privat-modal > .modal-container {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    max-width: 480px;
+    max-height: 100%;
+    overflow: hidden;
+    color: var(--color-text);
+    background: var(--color-bg-elevated);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-xl);
+}
+.privat-modal .modal-header { display: flex; align-items: center; justify-content: space-between; }
+.privat-modal .modal-header::before { display: none; }
+.privat-modal .modal-header h2 { margin: 0; padding: 0; font-size: 1.05rem; color: var(--color-primary); }
+.privat-modal .modal-close { margin: 0; }
+.privat-modal .modal-footer { display: flex; justify-content: flex-end; gap: 8px; }
+.privat-modal .modal-footer .btn { flex: none; height: 34px; padding: 0 1rem; font-size: 0.85rem; }
+.privat-modal .modal-footer .privat-delete { margin-right: auto; }
+
+.privat-modal .privat-form { display: flex; flex-direction: column; gap: 0.8rem; }
+.privat-modal .privat-form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.8rem; }
+/* Kompakte Felder: die globale input[type=…]-Regel aus main.css ist spezifischer als .field-input */
+.privat-modal .field-input,
+.privat-modal .field-select {
+    width: 100%;
+    min-width: 0;
+    height: 32px;
+    box-sizing: border-box;
+    padding: 0 0.6rem;
+    font-size: 0.85rem;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+}
+
+@media (max-width: 600px) {
+    .privat-modal .privat-form-row { grid-template-columns: 1fr; }
+    :where(#privat-module) .privat-col-source,
+    :where(#privat-module) .privat-table td:nth-child(3) { display: none; }
+}

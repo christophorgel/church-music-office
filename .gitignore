@@ -1,0 +1,40 @@
+# === Secrets — NIEMALS committen ===
+.env
+*.pem
+*token*.json
+
+# === Instanz-Seeds (personenbezogene Daten, nur lokal) ===
+seeds/tenant1-*
+
+# === Instanz-Daten (pro Installation, nie ins Repo) ===
+uploads/
+scores/
+backups/
+.backups/
+logs/
+
+# === Große / lokale Altlasten ===
+InternetDownloads/
+Archive.zip
+*.zip
+_archived/
+.trash/
+.git-archive-*/
+
+# === Lokale Notizen / Screenshots im Root ===
+Bildschirmfoto*.png
+Church-Choir-2026.pdf
+
+# === Abhängigkeiten (via composer/npm installierbar) ===
+vendor/
+!src/vendor/
+node_modules/
+# WebAudioFont instruments (~3 MB) — copied from the live checkout, see README.md "Setup"
+assets/soundfonts/
+
+# === System / Editor ===
+.DS_Store
+*.log
+
+# Automatische Sicherungskopien des Modal Builders
+layouts/_history/

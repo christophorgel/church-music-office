@@ -1,0 +1,99 @@
+{
+  "normalize": [
+    "Op. 60 Nr. 5",
+    "op 47",
+    "Opus 108",
+    "Op. 15,7",
+    "op.15/7",
+    "WoO 34, Nr. 6",
+    "Nr. 18",
+    "GL 225",
+    "EG 90",
+    "Encore Series No. 1",
+    "bwv645",
+    "BuxWV 161",
+    "Opus 49 - No. 5",
+    "Op. 12a no 3",
+    "Op. 9 #2",
+    "kv 331",
+    "Hob. XVI:52",
+    "hob XVI:52",
+    "Op. posth.",
+    "Krebs-WV 505",
+    "SWV 306",
+    "Op. 162, 1890",
+    "",
+    "  op.  65  ",
+    "Op. 34 / Op. 47",
+    "op 34/op.47",
+    "WAB 99 / wab 100",
+    "BWV 552/1",
+    "BWV 64,2",
+    "BWV 1055, 1. Satz",
+    "H 87/Wq 70,6",
+    "D 872 Nr. 5",
+    "KV. 67",
+    "op. 75/21a"
+  ],
+  "split": [
+    "Abendlied, Op. 69, 3",
+    "BuxWV 158, Praeambulum ex a",
+    "Op. 65, Choralimprovisationen Heft 5",
+    "Opus 49 - No. 5, Trio 5",
+    "12 Monologues (Op. 162, 1890) pour orgue",
+    "BuxWV 174",
+    "BWV 140 - Wachet auf, ruft uns die Stimme",
+    "Orgelschule op. 20 in drei Bänden, Band 2",
+    "Drei Neue Stücke Op. 142 For Organ",
+    "BuxWV 137,",
+    "Nr. 10 Praeludium",
+    "Top 10 Hymns",
+    "Hope of the World",
+    "Sonata in D (Op. 5 No. 2)",
+    "Oper 3",
+    "Magnificat",
+    "Op. 34, Marche Triomphale und Op. 47 Grand Choeur Triomphale",
+    "Scherzo (WAB 99) und Andante (WAB 100)",
+    "Opus 35 und 87- Zwei Fantasien (vier Hände)",
+    "Chorale Preludes BWV 645 & 646",
+    "Sonata Op. 5 and 12 Variations"
+  ],
+  "merge": [
+    [
+      "Op. 49",
+      "Op. 49 No. 5"
+    ],
+    [
+      "Op. 49 No. 5",
+      "Op. 49"
+    ],
+    [
+      "",
+      "BWV 645"
+    ],
+    [
+      "Op. 12",
+      "Op. 13"
+    ],
+    [
+      "op 15,7",
+      "Op. 15 No. 7"
+    ],
+    [
+      "Op. 12",
+      "Op. 13"
+    ],
+    [
+      "Op. 34",
+      "Op. 34 / Op. 47"
+    ],
+    [
+      "Op. 34 / Op. 47",
+      "Op. 47"
+    ],
+    [
+      "K. 259",
+      "KV 259"
+    ]
+  ]
+}

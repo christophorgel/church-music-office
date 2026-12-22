@@ -1,0 +1,275 @@
+/* ============================================================
+   Settings → Email Templates (SettingsEmailTemplates.js)
+   Seite gescoped auf #settings-module, Modal-Inhalte auf .settings-modal.
+   Nur Tokens aus theme.css/main.css.
+   ============================================================ */
+
+:where(#settings-module) .et-page [hidden],
+:where(.settings-modal) .et-assign [hidden] { display: none !important; }
+
+:where(#settings-module) .et-page code {
+    padding: 1px 5px;
+    font-size: 0.8em;
+    background: var(--color-bg-subtle);
+    border-radius: var(--radius-sm);
+}
+
+/* Kompakte Felder: die globale input/select-Regel aus main.css (0,1,1) schlägt .field-input sonst */
+:where(#settings-module) .et-page .field-input,
+:where(#settings-module) .et-page .field-select,
+:where(.settings-modal) .et-modal-form .field-input,
+:where(.settings-modal) .et-modal-form .field-select,
+:where(.settings-modal) .et-assign .field-select {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 0.45rem 0.65rem;
+    font-size: 0.875rem;
+    border-width: 1px;
+    border-radius: var(--radius-sm);
+}
+:where(#settings-module) .et-page .et-search { width: min(320px, 100%); }
+:where(#settings-module) .et-page .toolbar-card .field-input { padding: 0 0.6rem; }
+
+:where(#settings-module) .et-count { margin-left: 2px; opacity: 0.7; font-variant-numeric: tabular-nums; }
+:where(#settings-module) .et-muted { margin: 0; font-size: var(--fs-caption); font-weight: 400; color: var(--color-text-muted); text-transform: none; letter-spacing: 0; }
+:where(#settings-module) .et-label {
+    display: flex;
+    align-items: baseline;
+    gap: var(--space-sm);
+    margin-bottom: 6px;
+    font-size: var(--fs-caption2);
+    font-weight: var(--fw-caption2);
+    text-transform: uppercase;
+    letter-spacing: .04em;
+    color: var(--color-text-muted);
+}
+:where(#settings-module) .et-notice {
+    margin-bottom: var(--space-md);
+    padding: 8px 12px;
+    font-size: 0.85rem;
+    color: var(--amber-text);
+    background: var(--color-warning-bg);
+    border-radius: var(--radius-md);
+}
+
+/* ---- Zwei Spalten: Liste | Editor ---- */
+:where(#settings-module) .et-layout {
+    display: grid;
+    grid-template-columns: minmax(240px, 300px) minmax(0, 1fr);
+    gap: var(--space-md);
+    align-items: start;
+}
+@media (max-width: 900px) {
+    :where(#settings-module) .et-layout { grid-template-columns: 1fr; }
+}
+
+/* ---- Liste ---- */
+:where(#settings-module) .et-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-md);
+    padding: 10px;
+    background: var(--color-bg-elevated);
+    border: 1px solid var(--color-border-light);
+    border-radius: var(--radius-lg);
+    position: sticky;
+    top: calc(var(--app-header-h, 0px) + 12px);
+    max-height: calc(100vh - var(--app-header-h, 0px) - 24px);
+    overflow-y: auto;
+}
+:where(#settings-module) .et-list-group { display: flex; flex-direction: column; gap: 2px; }
+:where(#settings-module) .et-list-group-title {
+    padding: 0 8px 4px;
+    font-size: var(--fs-caption2);
+    font-weight: var(--fw-caption2);
+    text-transform: uppercase;
+    letter-spacing: .04em;
+    color: var(--color-text-muted);
+}
+:where(#settings-module) .et-list-item {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    width: 100%;
+    padding: 8px 10px;
+    font: inherit;
+    text-align: left;
+    color: var(--color-text);
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: var(--radius-md);
+    cursor: pointer;
+}
+:where(#settings-module) .et-list-item:hover { background: var(--color-bg-hover); }
+:where(#settings-module) .et-list-item:focus-visible { outline: 2px solid var(--color-primary); outline-offset: 1px; }
+:where(#settings-module) .et-list-item.is-active { background: var(--color-bg-active); border-color: var(--color-border); }
+:where(#settings-module) .et-list-title { font-size: 0.875rem; font-weight: 600; color: var(--color-primary); }
+:where(#settings-module) .et-list-desc {
+    font-size: 0.75rem;
+    line-height: 1.35;
+    color: var(--color-text-secondary);
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+:where(#settings-module) .et-list-pills { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 3px; }
+:where(#settings-module) .et-list-pills .ip-pill { padding: 0 8px; font-size: 0.68rem; }
+
+/* ---- Editor ---- */
+:where(#settings-module) .et-editor {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-md);
+    min-width: 0;
+    padding: var(--space-md);
+    background: var(--color-bg-elevated);
+    border: 1px solid var(--color-border-light);
+    border-radius: var(--radius-lg);
+}
+:where(#settings-module) .et-editor-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: var(--space-sm) var(--space-md);
+}
+:where(#settings-module) .et-editor-titles { min-width: 0; flex: 1 1 260px; }
+:where(#settings-module) .et-editor-titles h3 { margin: 0; font-size: var(--fs-headline); font-weight: 700; color: var(--color-primary); }
+:where(#settings-module) .et-editor-titles p { margin: 2px 0 6px; font-size: 0.85rem; color: var(--color-text-secondary); }
+:where(#settings-module) .et-pills { display: flex; flex-wrap: wrap; gap: 6px; }
+:where(#settings-module) .et-editor-actions { display: flex; flex-wrap: wrap; gap: var(--space-sm); }
+:where(#settings-module) .et-editor-actions .btn { padding: 6px 12px; font-size: 0.8rem; }
+
+:where(#settings-module) .et-usedby {
+    padding: 10px 12px;
+    background: var(--color-bg-subtle);
+    border-radius: var(--radius-md);
+}
+:where(#settings-module) .et-usedby-list { display: flex; flex-direction: column; gap: 4px; margin: 0; padding: 0; list-style: none; }
+:where(#settings-module) .et-usedby-list li { display: flex; flex-wrap: wrap; gap: 2px 10px; font-size: 0.85rem; }
+:where(#settings-module) .et-usedby-label { font-weight: 600; color: var(--color-text); }
+:where(#settings-module) .et-usedby-where { color: var(--color-text-secondary); }
+:where(#settings-module) .et-usedby-where strong { color: var(--color-warning); }
+
+:where(#settings-module) .et-editor-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: var(--space-md);
+    align-items: start;
+}
+@media (max-width: 1280px) {
+    :where(#settings-module) .et-editor-grid { grid-template-columns: 1fr; }
+}
+:where(#settings-module) .et-edit-col,
+:where(#settings-module) .et-preview-col { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+
+/* Text-Editor */
+:where(#settings-module) .et-rte { border: 1px solid var(--color-border); border-radius: var(--radius-md); overflow: hidden; background: var(--color-bg-elevated); }
+:where(#settings-module) .et-rte:focus-within { border-color: var(--color-primary); }
+:where(#settings-module) .et-rte-toolbar {
+    display: flex;
+    gap: 4px;
+    padding: 4px 6px;
+    background: var(--color-bg-subtle);
+    border-bottom: 1px solid var(--color-border);
+}
+:where(#settings-module) .et-rte-btn {
+    min-width: 30px;
+    height: 28px;
+    padding: 0 8px;
+    font: inherit;
+    font-size: 0.8rem;
+    color: var(--color-text-secondary);
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+}
+:where(#settings-module) .et-rte-btn:hover { background: var(--color-bg-elevated); border-color: var(--color-border); color: var(--color-primary); }
+:where(#settings-module) .et-rte-body {
+    min-height: 220px;
+    max-height: 60vh;
+    overflow-y: auto;
+    padding: 12px 14px;
+    font-size: 0.9rem;
+    line-height: 1.55;
+    color: var(--color-text);
+    outline: none;
+    overflow-wrap: anywhere;
+}
+:where(#settings-module) .et-rte-body ul { padding-left: 1.4em; }
+
+/* Platzhalter-Chips */
+:where(#settings-module) .et-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+:where(#settings-module) .et-chip {
+    padding: 3px 9px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.75rem;
+    color: var(--color-primary);
+    background: var(--color-bg-subtle);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-full);
+    cursor: pointer;
+}
+:where(#settings-module) .et-chip:hover { background: var(--color-bg-active); border-color: var(--color-accent); }
+
+:where(#settings-module) .et-warning {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 10px 12px;
+    font-size: 0.85rem;
+    color: var(--amber-text);
+    background: var(--color-warning-bg);
+    border-radius: var(--radius-md);
+}
+:where(#settings-module) .et-warning span { color: var(--color-text-secondary); }
+
+:where(#settings-module) .et-recipients { padding-top: 4px; border-top: 1px solid var(--color-border-light); }
+:where(#settings-module) .et-choirs { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-bottom: 6px; }
+
+/* Vorschau */
+:where(#settings-module) .et-preview { border: 1px solid var(--color-border); border-radius: var(--radius-md); overflow: hidden; background: var(--color-bg-elevated); }
+:where(#settings-module) .et-preview-subject {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 8px;
+    padding: 10px 14px;
+    font-size: 0.9rem;
+    background: var(--color-bg-subtle);
+    border-bottom: 1px solid var(--color-border);
+    overflow-wrap: anywhere;
+}
+:where(#settings-module) .et-preview-frame { display: block; width: 100%; height: 320px; border: 0; background: var(--color-bg-elevated); }
+
+/* ---- Modale (liegen in .settings-modal) ---- */
+:where(.settings-modal) .et-modal-form { display: flex; flex-direction: column; gap: 12px; }
+:where(.settings-modal) .et-muted { margin: 0; font-size: var(--fs-caption); color: var(--color-text-muted); }
+:where(.settings-modal) .et-label {
+    margin: 0 0 6px;
+    font-size: var(--fs-caption2);
+    font-weight: var(--fw-caption2);
+    text-transform: uppercase;
+    letter-spacing: .04em;
+    color: var(--color-text-muted);
+}
+:where(.settings-modal) .et-assign { display: flex; flex-direction: column; gap: var(--space-md); }
+:where(.settings-modal) .et-assign-group { display: flex; flex-direction: column; }
+:where(.settings-modal) .et-assign-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(180px, 240px);
+    align-items: center;
+    gap: 12px;
+    padding: 8px 0;
+    border-bottom: 1px solid var(--color-border-light);
+}
+:where(.settings-modal) .et-assign-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+:where(.settings-modal) .et-assign-text label,
+:where(.settings-modal) .et-assign-fixed-label { font-size: 0.875rem; font-weight: 600; color: var(--color-text); }
+:where(.settings-modal) .et-assign-text span { font-size: 0.75rem; color: var(--color-text-secondary); }
+:where(.settings-modal) .et-assign-fixed-tpl { font-size: 0.85rem; color: var(--color-text-secondary); }
+@media (max-width: 600px) {
+    :where(.settings-modal) .et-assign-row { grid-template-columns: 1fr; }
+}

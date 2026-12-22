@@ -1,0 +1,497 @@
+/* /modules/Settings/CheckRequests/CheckRequests.css — Check Requests (seit 30.09.2026 eigener Menüpunkt).
+   Editor-Styles aus modules/Budget/Budget.css übernommen (dort hingen sie am Fenster .budget-modal);
+   Popups (.fx-popover, .crq-sign-modal) hängen am body. */
+:where(#check-requests-module, .fx-popover) [hidden] { display: none !important; }
+
+/* Seitenlayout: Liste links, Antrag rechts */
+#check-requests-module .crq-layout { display: flex; gap: 0; min-height: calc(100vh * var(--vhfix, 1) - 150px); background: var(--color-bg-card, #fff); border: 1px solid var(--color-border); border-radius: var(--radius-lg); overflow: hidden; }
+#check-requests-module .reimb-sidebar { flex: 0 0 260px; display: flex; flex-direction: column; gap: 8px; padding: 14px; overflow-y: auto; background: var(--color-bg-subtle); border-right: 1px solid var(--color-border); }
+#check-requests-module .crq-main { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+#check-requests-module .crq-head { display: flex; align-items: center; gap: 12px; padding: 14px 18px 0; }
+#check-requests-module .crq-head h2 { margin: 0; font-size: 1.1rem; color: var(--color-primary); }
+#check-requests-module .crq-notice { margin: 10px 18px 0; padding: 10px 12px; border-radius: var(--radius-md); font-size: 0.85rem; line-height: 1.45; }
+#check-requests-module .crq-notice--warn { color: #92400e; background: var(--color-warning-bg, #fef3c7); }
+#check-requests-module .crq-notice--info { color: var(--color-info, #1d4ed8); background: var(--color-info-bg, #e0ecff); }
+#check-requests-module .crq-footer { display: flex; align-items: center; justify-content: flex-end; gap: 8px; flex-wrap: wrap; padding: 12px 18px; margin-top: auto; border-top: 1px solid var(--color-border); }
+#check-requests-module .crq-footer .check-total { margin-right: auto; }
+#check-requests-module .crq-footer .btn { height: 34px; padding: 0 1rem; font-size: 0.85rem; }
+#check-requests-module .crq-status { display: inline-block; padding: 2px 10px; border-radius: 999px; font-size: 0.72rem; font-weight: 600; white-space: nowrap; }
+#check-requests-module .crq-status--draft     { color: var(--color-text-secondary); background: var(--color-bg-subtle); border: 1px solid var(--color-border); }
+#check-requests-module .crq-status--submitted { color: var(--color-info, #1d4ed8); background: var(--color-info-bg, #e0ecff); }
+#check-requests-module .crq-status--returned  { color: #92400e; background: var(--color-warning-bg, #fef3c7); }
+#check-requests-module .crq-status--approved,
+#check-requests-module .crq-status--finalized { color: var(--color-success, #15803d); background: var(--color-success-bg, #dcfce7); }
+#check-requests-module .reimb-sidebar-item .crq-status { margin-top: 4px; }
+#check-requests-module .reimb-sidebar-item.is-active .crq-status { background: rgba(255,255,255,.2); color: #fff; }
+#check-requests-module .crq-owner { font-size: 0.72rem; color: var(--color-text-secondary); }
+#check-requests-module .reimb-sidebar-item.is-active .crq-owner { color: rgba(255,255,255,.85); }
+#check-requests-module .crq-requester { font-size: 0.85rem; color: var(--color-text-secondary); }
+#check-requests-module .crq-requester strong { color: var(--color-text); }
+#check-requests-module .crq-address { display: flex; align-items: center; gap: 10px; font-size: 0.85rem; color: var(--color-text-secondary); }
+#check-requests-module .crq-address.is-missing { color: #92400e; }
+#check-requests-module .cr-col-delivery { flex: 0 0 190px; }
+#check-requests-module .crq-linkbtn { padding: 0; font-size: 0.8rem; color: var(--color-primary); background: none; border: 0; cursor: pointer; text-decoration: underline; }
+#check-requests-module .crq-sign { display: flex; align-items: center; gap: 12px; }
+#check-requests-module .crq-sign img { max-height: 48px; background: #fff; border: 1px solid var(--color-border-light); border-radius: 6px; padding: 2px 6px; }
+@media (max-width: 820px) {
+    #check-requests-module .crq-layout { flex-direction: column; }
+    #check-requests-module .reimb-sidebar { flex: 0 0 auto; max-height: 260px; border-right: 0; border-bottom: 1px solid var(--color-border); }
+}
+
+/* Unterschrift (hängt am body) */
+.crq-sign-modal { width: 560px; max-width: calc(100vw - 32px); padding: 20px; }
+.crq-sign-modal .crq-modal-title { margin-bottom: 6px; font-size: 1.05rem; font-weight: 700; color: var(--color-primary); }
+.crq-sign-modal .crq-modal-sub { margin: 0 0 12px; font-size: 0.85rem; line-height: 1.5; color: var(--color-text-secondary); }
+.crq-sign-modal .crq-sign-tabs { display: flex; gap: 6px; margin-bottom: 10px; }
+.crq-sign-modal .crq-sign-tabs button { padding: 5px 12px; font-size: 0.82rem; border: 1px solid var(--color-border); border-radius: 999px; background: #fff; cursor: pointer; }
+.crq-sign-modal .crq-sign-tabs button.is-active { color: #fff; background: var(--color-primary); border-color: var(--color-primary); }
+.crq-sign-modal .crq-sign-stored { display: flex; align-items: center; justify-content: center; min-height: 90px; margin-bottom: 12px; padding: 8px; background: #fff; border: 1px solid var(--color-border-light); border-radius: 10px; }
+.crq-sign-modal .crq-sign-stored img { max-width: 100%; max-height: 110px; }
+.crq-sign-modal .crq-sign-canvas { display: block; width: 100%; height: 170px; background: #fff; border: 1px dashed var(--color-text-muted); border-radius: 10px; cursor: crosshair; touch-action: none; }
+.crq-sign-modal .crq-sign-row { display: flex; align-items: center; justify-content: space-between; margin: 6px 0 8px; font-size: 0.78rem; color: var(--color-text-muted); }
+.crq-sign-modal textarea { width: 100%; min-height: 90px; padding: 8px 10px; font: inherit; font-size: 0.9rem; border: 1px solid var(--color-border); border-radius: 8px; box-sizing: border-box; }
+.crq-sign-modal .crq-modal-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 16px; }
+
+/* Icon-Aktionen (Löschen/Bearbeiten) — immer sichtbar (iPad), dezent */
+:where(#check-requests-module) .budget-icon-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    padding: 0;
+    color: var(--color-text-muted);
+    background: transparent;
+    border: none;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+}
+:where(#check-requests-module) .budget-icon-btn:hover { color: var(--color-primary); background: var(--color-bg-hover); }
+:where(#check-requests-module) .budget-icon-btn.is-delete:hover { color: var(--color-error); background: var(--color-error-bg); }
+
+#check-requests-module .budget-form { display: flex; flex-direction: column; gap: 0.8rem; }
+#check-requests-module .budget-form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.8rem; }
+/* Kompakte Felder: die globale input[type=…]-Regel aus main.css (14px/16px Padding, 2px Rahmen)
+   ist spezifischer als .field-input und würde die Felder in den Modalen sonst aufblähen. */
+#check-requests-module .field-input,
+#check-requests-module .field-select,
+.fx-popover .field-input,
+.fx-popover .field-select {
+    width: 100%;
+    min-width: 0;
+    height: 32px;
+    box-sizing: border-box;
+    padding: 0 0.6rem;
+    font-size: 0.85rem;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+}
+#check-requests-module .field-select,
+.fx-popover .field-select { padding-right: 1.6rem; }
+#check-requests-module textarea.field-input { height: auto; min-height: 60px; padding: 0.4rem 0.6rem; resize: vertical; font-family: inherit; }
+
+/* Items-Liste */
+#check-requests-module .budget-items-table .num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+#check-requests-module .budget-items-table .pos { color: var(--color-success); }
+#check-requests-module .budget-col-actions { width: 72px; text-align: right; white-space: nowrap; }
+#check-requests-module .budget-item-note { margin-top: 2px; font-size: 0.78rem; color: var(--color-text-muted); }
+#check-requests-module .budget-auto-hint {
+    display: inline-block;
+    padding: 1px 8px;
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: var(--color-text-secondary);
+    background: var(--color-bg-subtle);
+    border-radius: var(--radius-full);
+}
+#check-requests-module .budget-pill-row { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+
+/* SearchableSelect in Budget-Modalen hell (Dropdown hängt am body → eigene Klasse light-theme) */
+#check-requests-module .searchable-select-input {
+    height: 32px;
+    box-sizing: border-box;
+    padding: 0 0.6rem !important;
+    font-size: 0.85rem !important;
+    border-width: 1px !important;
+    border-radius: var(--radius-sm) !important;
+    background: var(--color-bg-elevated) !important;
+    background-image: none !important;
+    border-color: var(--color-border) !important;
+    color: var(--color-text) !important;
+}
+#check-requests-module .searchable-select-input:focus { border-color: var(--color-primary) !important; }
+.searchable-select-dropdown.light-theme {
+    background: var(--color-bg-elevated) !important;
+    border-color: var(--color-border) !important;
+    box-shadow: var(--shadow-xl);
+}
+.searchable-select-dropdown.light-theme .searchable-select-option {
+    color: var(--color-text) !important;
+    background: var(--color-bg-elevated) !important;
+    border-bottom-color: var(--color-border-light);
+}
+.searchable-select-dropdown.light-theme .searchable-select-option:hover,
+.searchable-select-dropdown.light-theme .searchable-select-option.highlighted { background: var(--color-bg-hover) !important; }
+.searchable-select-dropdown.light-theme .searchable-select-option.selected { background: var(--color-bg-active) !important; }
+
+/* ============================================================
+   CHECK REQUEST + REIMBURSEMENT (gemeinsame Formular-Bausteine)
+   ============================================================ */
+#check-requests-module .draft-meta-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 14px 16px;
+    margin-bottom: 16px;
+    background: var(--color-bg-subtle);
+    border: 1px solid var(--color-border-light);
+    border-radius: var(--radius-lg);
+}
+#check-requests-module .check-request-header > .field-group,
+#check-requests-module .draft-meta-row > .field-group { flex: 1 1 200px; }
+
+#check-requests-module .check-request-items h4,
+#check-requests-module .reimbursement-items h4 {
+    margin: 4px 0 10px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--color-text-muted);
+}
+
+#check-requests-module .check-request-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 10px;
+    padding: 10px 12px;
+    margin-bottom: 8px;
+    background: var(--color-bg-elevated);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+}
+#check-requests-module .check-request-row.row-error { background: var(--color-error-bg); border-color: var(--color-error); }
+
+#check-requests-module .cr-col-date { flex: 0 0 130px; }
+#check-requests-module .cr-col-desc { flex: 2 1 200px; }
+#check-requests-module .cr-col-amount { flex: 0 0 130px; }
+#check-requests-module .cr-col-sub { flex: 1 1 180px; }
+#check-requests-module .form-row { display: flex; flex-wrap: wrap; gap: 10px; }
+#check-requests-module .cr-col-name { flex: 2 1 200px; }
+#check-requests-module .cr-col-type { flex: 0 0 160px; }
+#check-requests-module .cr-add-payee { margin-top: 6px; align-self: flex-start; }
+
+#check-requests-module .new-payee-form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 12px 14px;
+    margin-bottom: 16px;
+    background: var(--color-bg-subtle);
+    border: 1px dashed var(--color-border);
+    border-radius: var(--radius-md);
+}
+#check-requests-module .new-payee-actions { display: flex; justify-content: flex-end; gap: 8px; }
+
+/* Betragsfeld mit $-Präfix */
+#check-requests-module .amount-field {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    height: 32px;
+    box-sizing: border-box;
+    padding: 0 4px 0 10px;
+    background: var(--color-bg);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+}
+#check-requests-module .amount-field:focus-within { border-color: var(--color-primary); }
+#check-requests-module .amount-field .cur { flex: 0 0 auto; font-size: 12px; color: var(--color-text-muted); }
+#check-requests-module .amount-field input {
+    flex: 1;
+    width: 100%;
+    min-width: 0;
+    height: 100%;
+    padding: 0 4px 0 0 !important;
+    border: none !important;
+    outline: none;
+    background: transparent;
+    box-shadow: none !important;
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+}
+#check-requests-module .amount-field input::-webkit-outer-spin-button,
+#check-requests-module .amount-field input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+#check-requests-module .amount-field input[type=number] { -moz-appearance: textfield; }
+
+#check-requests-module .check-total {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    margin-right: auto;
+    font-weight: 600;
+    color: var(--color-text-secondary);
+}
+#check-requests-module .check-total span { font-size: 1.25rem; font-weight: 700; color: var(--color-primary); font-variant-numeric: tabular-nums; }
+
+#check-requests-module .reimb-sidebar {
+    flex: 0 0 260px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 14px 12px;
+    overflow-y: auto;
+    background: var(--color-bg-subtle);
+    border-right: 1px solid var(--color-border);
+}
+#check-requests-module .reimb-sidebar-new { width: 100%; justify-content: center; }
+#check-requests-module .reimb-sidebar-label {
+    margin-top: 6px;
+    padding: 0 4px;
+    font-size: 0.72rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--color-text-muted);
+}
+#check-requests-module .reimb-sidebar-label--archive { margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--color-border); }
+#check-requests-module .reimb-sidebar-list { display: flex; flex-direction: column; gap: 4px; }
+#check-requests-module .reimb-sidebar-empty { padding: 8px 4px; font-size: 0.85rem; font-style: italic; color: var(--color-text-muted); }
+#check-requests-module .reimb-sidebar-item {
+    padding: 8px 10px;
+    cursor: pointer;
+    background: var(--color-bg-elevated);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+}
+#check-requests-module .reimb-sidebar-item:hover { border-color: var(--color-primary-light); background: var(--color-bg-hover); }
+#check-requests-module .reimb-sidebar-item.is-active { color: #fff; background: var(--color-primary); border-color: var(--color-primary); }
+#check-requests-module .reimb-sidebar-list--archive .reimb-sidebar-item { opacity: 0.85; }
+#check-requests-module .reimb-sidebar-list--archive .reimb-sidebar-item:hover,
+#check-requests-module .reimb-sidebar-list--archive .reimb-sidebar-item.is-active { opacity: 1; }
+#check-requests-module .reimb-sidebar-title { margin-bottom: 3px; overflow: hidden; font-size: 0.88rem; font-weight: 600; text-overflow: ellipsis; white-space: nowrap; }
+#check-requests-module .reimb-sidebar-meta { display: flex; gap: 10px; font-size: 0.75rem; color: var(--color-text-secondary); font-variant-numeric: tabular-nums; }
+#check-requests-module .reimb-archive-date { margin-top: 3px; font-size: 0.72rem; color: var(--color-text-secondary); }
+#check-requests-module .reimb-sidebar-item.is-active .reimb-sidebar-meta,
+#check-requests-module .reimb-sidebar-item.is-active .reimb-archive-date { color: rgba(255, 255, 255, 0.8); }
+
+#check-requests-module .reimb-main { flex: 1; min-width: 0; padding: 14px 18px; overflow-y: auto; }
+
+#check-requests-module .draft-meta-row { padding: 10px 12px; margin-bottom: 12px; }
+#check-requests-module .draft-meta-title { flex: 2 1 220px; }
+#check-requests-module .draft-meta-notes { flex: 1 1 180px; }
+
+/* Positionen: eine Zeile je Beleg, Spaltenköpfe einmal darüber */
+#check-requests-module #draftEditItemsContainer { container-type: inline-size; }
+#check-requests-module .draft-items-head,
+#check-requests-module .draft-item-row {
+    display: grid;
+    grid-template-columns: 118px minmax(0, 1.5fr) 124px minmax(0, 1.3fr) 32px;
+    grid-template-areas: "date vendor amount receipts del";
+    gap: 8px;
+    align-items: start;
+}
+#check-requests-module .draft-items-head {
+    padding: 0 0 6px;
+    font-size: 0.65rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--color-text-muted);
+    border-bottom: 1px solid var(--color-border);
+}
+#check-requests-module .draft-item-row {
+    padding: 8px 0;
+    border-bottom: 1px solid var(--color-border-light);
+}
+#check-requests-module .draft-item-row.row-error { margin: 0 -8px; padding-left: 8px; padding-right: 8px; background: var(--color-error-bg); border-radius: var(--radius-sm); }
+#check-requests-module .draft-cell { min-width: 0; }
+#check-requests-module .draft-col-date { grid-area: date; }
+#check-requests-module .draft-col-vendor { grid-area: vendor; }
+#check-requests-module .draft-col-amount { grid-area: amount; }
+#check-requests-module .draft-receipts-cell { grid-area: receipts; }
+#check-requests-module .draft-row-actions { grid-area: del; }
+#check-requests-module .draft-row-actions .budget-icon-btn { width: 32px; height: 32px; }
+#check-requests-module .draft-row-add { display: flex; align-items: center; gap: 10px; margin-top: 10px; }
+#check-requests-module .draft-row-add .btn { height: 32px; padding: 0 0.9rem; font-size: 0.8rem; }
+
+@container (max-width: 700px) {
+    #check-requests-module .draft-items-head { display: none; }
+    #check-requests-module .draft-item-row {
+        grid-template-columns: 118px minmax(0, 1fr) minmax(0, 1fr) 32px;
+        grid-template-areas:
+            "date vendor vendor del"
+            "amount amount receipts receipts";
+    }
+}
+
+#check-requests-module .reimb-editor-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    padding: 3rem 1rem;
+    text-align: center;
+    color: var(--color-text-muted);
+}
+#check-requests-module .reimb-editor-empty p { margin: 0; }
+
+/* Belege: Chips + „Add" in einer Zeile, Drop-Zone ist das ganze Feld */
+#check-requests-module .receipts-widget {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 32px;
+    box-sizing: border-box;
+    padding: 3px 4px 3px 6px;
+    background: var(--color-bg);
+    border: 1px dashed var(--color-border);
+    border-radius: var(--radius-sm);
+}
+#check-requests-module .receipts-widget.is-drag-over { border-style: solid; border-color: var(--color-primary); background: var(--color-bg-hover); }
+#check-requests-module .receipts-widget.is-drag-over * { pointer-events: none; }
+#check-requests-module .receipts-chips { display: flex; flex: 1; flex-wrap: wrap; gap: 4px; min-width: 0; }
+#check-requests-module .receipts-empty { font-size: 0.75rem; font-style: italic; white-space: nowrap; color: var(--color-text-muted); }
+#check-requests-module .receipt-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    max-width: 100%;
+    padding: 1px 4px 1px 8px;
+    font-size: 0.72rem;
+    color: var(--color-primary);
+    background: rgba(var(--color-primary-rgb), 0.08);
+    border-radius: var(--radius-full);
+}
+#check-requests-module .receipt-link { min-width: 0; max-width: 120px; overflow: hidden; color: inherit; text-decoration: none; text-overflow: ellipsis; white-space: nowrap; }
+#check-requests-module .receipt-link:hover { text-decoration: underline; }
+#check-requests-module .receipt-del { padding: 0 3px; font-size: 0.95rem; line-height: 1; color: inherit; background: none; border: none; cursor: pointer; }
+#check-requests-module .receipt-del:hover { color: var(--color-error); }
+
+/* Kleine Knöpfe im Feld (Beleg hinzufügen, EUR → USD) */
+#check-requests-module .btn-receipt-add,
+#check-requests-module .btn-fx-convert {
+    flex: none;
+    height: 24px;
+    padding: 0 8px;
+    font: inherit;
+    font-size: 0.72rem;
+    font-weight: 600;
+    line-height: 1;
+    color: var(--color-text-secondary);
+    background: var(--color-bg-subtle);
+    border: none;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+}
+#check-requests-module .btn-fx-convert { width: 24px; padding: 0; }
+#check-requests-module .btn-receipt-add:hover,
+#check-requests-module .btn-fx-convert:hover { color: var(--color-primary); background: var(--color-bg-hover); }
+
+#check-requests-module .draft-fx-badge {
+    margin-top: 3px;
+    overflow: hidden;
+    font-size: 0.68rem;
+    color: var(--color-accent-dark);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* Archiv eingereichter Anträge — ruhiger als der Editor */
+#check-requests-module .reimb-archive { display: flex; flex-direction: column; gap: 14px; }
+#check-requests-module .reimb-archive-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 12px; }
+#check-requests-module .reimb-archive-head h3 { margin: 0; font-size: 1.05rem; font-weight: 600; color: var(--color-primary); }
+#check-requests-module .reimb-archive-badge {
+    padding: 2px 10px;
+    font-size: 0.7rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    color: var(--color-text-secondary);
+    background: var(--color-bg-subtle);
+    border-radius: var(--radius-full);
+}
+#check-requests-module .reimb-archive-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 28px;
+    margin: 0;
+    padding: 12px 0;
+    border-top: 1px solid var(--color-border);
+    border-bottom: 1px solid var(--color-border);
+}
+#check-requests-module .ra-meta-cell dt { margin: 0 0 2px; font-size: 0.7rem; letter-spacing: 0.05em; text-transform: uppercase; color: var(--color-text-muted); }
+#check-requests-module .ra-meta-cell dd { margin: 0; font-size: 0.9rem; font-weight: 500; font-variant-numeric: tabular-nums; }
+#check-requests-module .reimb-archive-notes { margin: 0; font-style: italic; color: var(--color-text-secondary); }
+#check-requests-module .reimb-archive-table-wrap { overflow-x: auto; }
+#check-requests-module .reimb-archive-table { min-width: 560px; }
+#check-requests-module .reimb-archive-table .ra-date { white-space: nowrap; color: var(--color-text-secondary); }
+#check-requests-module .reimb-archive-table .ra-cat { color: var(--color-text-secondary); }
+#check-requests-module .reimb-archive-table .ra-amount { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+#check-requests-module .reimb-archive-table .ra-receipts { display: flex; flex-wrap: wrap; gap: 4px 8px; }
+#check-requests-module .reimb-archive-noreceipt { font-size: 0.78rem; color: var(--color-text-muted); }
+
+/* EUR → USD (Popover am body) */
+.fx-popover {
+    width: 280px;
+    font-size: 0.85rem;
+    color: var(--color-text);
+    background: var(--color-bg-elevated);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-xl);
+    z-index: 10000;
+}
+.fx-popover .fx-popover-head { display: flex; align-items: center; justify-content: space-between; padding: 10px 12px; border-bottom: 1px solid var(--color-border); }
+.fx-popover .fx-popover-close { padding: 0 4px; font-size: 1.2rem; line-height: 1; color: var(--color-text-muted); background: none; border: none; cursor: pointer; }
+.fx-popover .fx-popover-body { display: flex; flex-direction: column; gap: 10px; padding: 12px; }
+.fx-popover .fx-label { display: flex; flex-direction: column; gap: 4px; font-size: 0.75rem; font-weight: 500; color: var(--color-text-secondary); }
+.fx-popover .field-input { width: 100%; box-sizing: border-box; }
+.fx-popover .fx-result { display: flex; flex-direction: column; gap: 2px; padding: 8px 10px; background: var(--color-bg-subtle); border-radius: var(--radius-sm); }
+.fx-popover .fx-result-rate { font-size: 0.72rem; color: var(--color-text-muted); }
+.fx-popover .fx-result-usd { font-size: 1rem; font-weight: 600; }
+.fx-popover .fx-popover-foot { display: flex; justify-content: flex-end; gap: 8px; padding: 10px 12px; background: var(--color-bg-subtle); border-top: 1px solid var(--color-border); border-radius: 0 0 var(--radius-md) var(--radius-md); }
+.fx-popover .fx-popover-foot .btn { height: 30px; padding: 0 0.8rem; font-size: 0.8rem; }
+
+
+/* ============================================================
+   CHECK REQUEST — OLQA-Formular (CheckRequest.js, Stand 22.09.2026)
+   ============================================================ */
+#check-requests-module .cr-info { margin: 0 0 12px; font-size: 0.8rem; color: var(--color-text-muted); line-height: 1.45; }
+#check-requests-module .cr-h { margin: 14px 0 8px; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; color: var(--color-text-muted); }
+#check-requests-module .cr-box { display: flex; flex-direction: column; gap: 10px; padding: 12px 14px; background: var(--color-bg-subtle); border: 1px solid var(--color-border-light); border-radius: var(--radius-lg); }
+#check-requests-module .cr-grow { flex: 1 1 200px; }
+#check-requests-module .cr-city { flex: 1 1 150px; }
+#check-requests-module .cr-state { flex: 0 0 70px; }
+#check-requests-module .cr-zip { flex: 0 0 100px; }
+#check-requests-module .cr-col-acct { flex: 0 0 100px; }
+#check-requests-module .cr-col-class { flex: 0 0 150px; }
+#check-requests-module .check-request-row .cr-col-sub { flex: 1 1 170px; }
+#check-requests-module .cr-limit { margin-top: 8px; padding: 8px 12px; border-radius: var(--radius-md); background: #fef3c7; color: #92400e; font-size: 0.82rem; font-weight: 600; }
+
+/* Check Request (Reimbursement zusammengeführt): Kopf im Entwurf */
+#check-requests-module #draftCheckBox { margin-bottom: 4px; }
+#check-requests-module #draftCheckBox .cr-h:first-child { margin-top: 0; }
+#check-requests-module .ck-actions { display: flex; justify-content: flex-end; }
+
+/* Genehmiger: zusätzliche Spalte „Budget" (Budget-Unterkategorie je Position) */
+#check-requests-module .crq-with-budget .draft-items-head,
+#check-requests-module .crq-with-budget .draft-item-row {
+    grid-template-columns: 118px minmax(0, 1.3fr) minmax(0, 1.2fr) 124px minmax(0, 1fr) 32px;
+    grid-template-areas: "date vendor budget amount receipts del";
+}
+#check-requests-module .draft-col-budget { grid-area: budget; }
+@container (max-width: 700px) {
+    #check-requests-module .crq-with-budget .draft-item-row {
+        grid-template-columns: 118px minmax(0, 1fr) minmax(0, 1fr) 32px;
+        grid-template-areas: "date vendor vendor del" "budget budget amount amount" "receipts receipts receipts receipts";
+    }
+}
+#check-requests-module .ra-budget .field-select { min-width: 180px; height: 32px; font-size: 0.85rem; }
+#check-requests-module .crq-footer .crq-btn-delete { margin-right: 24px; }   /* Abstand zu Submit / Approve & sign */
+
+/* History kurz (15.12.2026): Suche + „Show all“ */
+#check-requests-module .crq-hist-search { width: 100%; box-sizing: border-box; margin: 2px 0 6px; padding: 5px 9px; border: 1px solid var(--color-border); border-radius: 8px; font: inherit; font-size: 13px; background: var(--color-bg, #fff); }
+#check-requests-module .crq-hist-more { align-self: flex-start; margin-top: 2px; border: 0; background: none; color: var(--color-primary, #2563eb); font: inherit; font-size: 12px; cursor: pointer; padding: 2px 4px; }
+#check-requests-module .crq-hist-more:hover { text-decoration: underline; }
+#check-requests-module .crq-hist-item { padding-top: 7px; padding-bottom: 7px; }

@@ -1,0 +1,10 @@
+{
+  "name": "church-pdftools",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Verlustfreies Drehen/Umsortieren von PDF-Seiten fuer die Noten-Vorab-Analyse (scripts/preanalyze-scores.php).",
+  "type": "module",
+  "dependencies": {
+    "pdf-lib": "^1.17.1"
+  }
+}

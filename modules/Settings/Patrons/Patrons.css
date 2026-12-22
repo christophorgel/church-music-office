@@ -1,0 +1,305 @@
+/* /modules/Settings/Patrons/Patrons.css — Seite unter :where(#patrons-module), Fenster unter .pat-modal (Basis 1:1 aus Concerts.css abgeleitet, con- → pat-) (hängen am body).
+ * Neugestaltung 09.10.2026. Basis kommt zentral (module-layout.css: .toolbar-card/.filter-btn/.data-table; components.css: .ip-pill,
+ * .ip-summary-*; main.css: .btn). Farben über Tokens (theme.css), Ampelfarben über --green/--amber/--red. */
+:where(#patrons-module, .pat-modal) [hidden] { display: none !important; }
+
+/* ---- Allgemeine Bausteine ---- */
+:where(#patrons-module, .pat-modal) .pat-empty { padding: 32px; text-align: center; color: var(--color-text-secondary); }
+:where(#patrons-module, .pat-modal) .pat-sub { font-size: 0.78rem; font-weight: 400; color: var(--color-text-secondary); }
+:where(#patrons-module, .pat-modal) .pat-muted { font-size: 0.82rem; color: var(--color-text-muted); }
+:where(#patrons-module, .pat-modal) .pat-ok { color: var(--green); font-weight: 600; }
+:where(#patrons-module, .pat-modal) .pat-money { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+:where(#patrons-module, .pat-modal) .pat-name { font-weight: 600; color: var(--color-text); }
+:where(#patrons-module, .pat-modal) .ip-pill.tint-gray { background: rgba(71,85,105,.12); color: var(--slate); }
+/* Ampel-Chips (Vertrag / Versicherung) */
+:where(#patrons-module, .pat-modal) .pat-chip { display: inline-flex; align-items: center; gap: 4px; padding: 1px 8px; border-radius: var(--radius-pill); font-size: 0.72rem; font-weight: 600; white-space: nowrap; line-height: 1.6; }
+:where(#patrons-module, .pat-modal) .pat-chip.is-ok { color: var(--green); background: var(--green-bg); }
+:where(#patrons-module, .pat-modal) .pat-chip.is-warn { color: var(--amber-text); background: var(--amber-bg); }
+:where(#patrons-module, .pat-modal) .pat-chip.is-muted { color: var(--color-text-secondary); background: rgba(71,85,105,.1); }
+:where(#patrons-module, .pat-modal) .pat-chips { display: flex; flex-direction: column; gap: 4px; align-items: flex-start; }
+/* Fortschrittsbalken (Checkliste) */
+:where(#patrons-module, .pat-modal) .pat-progress { display: flex; align-items: center; gap: 8px; min-width: 110px; }
+:where(#patrons-module, .pat-modal) .pat-progress-bar { flex: 1; height: 6px; border-radius: 3px; background: rgba(71,85,105,.14); overflow: hidden; }
+:where(#patrons-module, .pat-modal) .pat-progress-bar span { display: block; height: 100%; border-radius: 3px; background: var(--green); transition: width .2s; }
+/* Knöpfe ohne Rahmen (✕ ⬇ ↺) */
+:where(#patrons-module, .pat-modal) .pat-icon-btn { display: inline-flex; align-items: center; justify-content: center; width: 26px; height: 26px; border: 0; border-radius: 6px; background: none; color: var(--color-text-muted); font-size: 13px; cursor: pointer; text-decoration: none; }
+:where(#patrons-module, .pat-modal) .pat-icon-btn:hover { background: rgba(71,85,105,.1); color: var(--color-text); }
+:where(#patrons-module, .pat-modal) .pat-add { background: none; border: 1px dashed var(--color-border); border-radius: 6px; padding: 4px 10px; font-size: 0.78rem; color: var(--color-text-secondary); cursor: pointer; }
+:where(#patrons-module, .pat-modal) .pat-add:hover { border-color: var(--color-primary); color: var(--color-primary); }
+:where(#patrons-module, .pat-modal) .pat-auto { font-size: 0.62rem; font-weight: 800; letter-spacing: .04em; padding: 1px 6px; border-radius: 4px; background: var(--blue-bg); color: var(--blue); }
+
+/* ============================================================
+   SEITE
+   ============================================================ */
+/* Reiter als Unterstrich-Leiste */
+#patrons-module .pat-tabs { display: flex; gap: 2px; margin-bottom: 14px; border-bottom: 1px solid var(--color-border); }
+#patrons-module .pat-tab { display: inline-flex; align-items: center; gap: 7px; padding: 9px 14px 8px; margin-bottom: -1px; border: 0; border-bottom: 2px solid transparent; background: none; font: inherit; font-size: 0.9rem; font-weight: 600; color: var(--color-text-secondary); cursor: pointer; }
+#patrons-module .pat-tab:hover { color: var(--color-primary); }
+#patrons-module .pat-tab.active { color: var(--color-primary); border-bottom-color: var(--brand-gold); }
+#patrons-module .pat-tab-ic { font-size: 1rem; }
+/* Kennzahlen-Kacheln (klickbar) */
+#patrons-module .pat-summary { margin-bottom: 14px; }
+#patrons-module .pat-tile { text-align: left; font: inherit; cursor: pointer; transition: border-color .15s, box-shadow .15s; }
+#patrons-module .pat-tile:hover { border-color: var(--brand-mid2); }
+#patrons-module .pat-tile.active { border-color: var(--brand-gold); box-shadow: 0 0 0 2px var(--brand-gold-18); }
+#patrons-module .pat-tile.is-zero .ip-summary-value { color: var(--color-text-muted); }
+#patrons-module .pat-tile-sub { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 260px; }
+/* Werkzeugzeile */
+#patrons-module .toolbar-group { display: flex; flex-direction: row; align-items: center; gap: 8px; flex-wrap: wrap; }
+#patrons-module .filter-group { margin-right: 6px; }
+:where(#patrons-module) .toolbar-group .field-input, :where(#patrons-module) .toolbar-group .field-select { height: 34px; padding: 0 10px; font-size: 13px; box-sizing: border-box; }
+#patrons-module #patSearch { width: 280px; flex: 0 0 auto; }
+#patrons-module #patLevel, #patrons-module #patSeason { width: 170px; flex: 0 0 auto; }
+#patrons-module .pat-flag-btn span { opacity: .7; margin-left: 2px; }
+#patrons-module #patArchiveToggle.active { background: var(--color-primary); border-color: var(--color-primary); color: #fff; }
+/* Tabelle */
+:where(#patrons-module) .pat-row { cursor: pointer; }
+:where(#patrons-module) .pat-row.is-past td { opacity: .65; }
+:where(#patrons-module) .pat-table td { vertical-align: middle; }
+:where(#patrons-module) .pat-dates { white-space: nowrap; font-variant-numeric: tabular-nums; }
+:where(#patrons-module) .pat-day { font-weight: 600; color: var(--color-text); }
+:where(#patrons-module) .pat-fee-amt { font-weight: 600; }
+:where(#patrons-module) .pat-table tfoot th { text-align: left; border-top: 2px solid var(--color-border); font-size: 0.875rem; text-transform: none; letter-spacing: 0; color: var(--color-primary); font-weight: 700; }
+
+/* ============================================================
+   FENSTER (allgemein)
+   ============================================================ */
+.pat-modal { padding: 20px; }
+.pat-modal.pat-org { width: min(720px, calc(100vw - 32px)); max-height: 92vh; overflow-y: auto; }
+.pat-modal.pat-small { width: min(440px, calc(100vw - 32px)); }
+.pat-modal.pat-compose { width: min(680px, calc(100vw - 32px)); max-height: 92vh; overflow-y: auto; }
+.pat-modal.pat-pdfview { width: calc(100vw - var(--sidebar-w, 0px) - 32px); max-width: 1200px; height: 92vh; display: flex; flex-direction: column; }
+:where(.pat-modal) .pat-hd { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 12px; flex-wrap: wrap; }
+:where(.pat-modal) .pat-hd-main { min-width: 0; }
+:where(.pat-modal) .pat-hd-actions { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+:where(.pat-modal) .pat-hd-sep { width: 1px; height: 24px; background: var(--color-border); margin: 0 2px; }
+:where(.pat-modal) .pat-hd-btn { height: 34px; padding: 0 14px; font-size: 13px; border-radius: 8px; }
+.pat-modal .pat-x { width: 32px; height: 32px; margin-left: 4px; border: 0; border-radius: 50%; background: rgba(71,85,105,.1); color: var(--color-text-secondary); font-size: 20px; line-height: 1; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; }
+.pat-modal .pat-x:hover { background: rgba(71,85,105,.18); color: var(--color-text); }
+:where(.pat-modal) .pat-title { font-size: 1.15rem; font-weight: 700; color: var(--color-primary); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+:where(.pat-modal) .pat-deceased { display: inline-flex; align-items: center; gap: 6px; font-size: 0.8rem; font-weight: 600; color: var(--color-text-secondary); margin-right: 10px; white-space: nowrap; cursor: pointer; }
+:where(.pat-modal) .pat-status-wrap { display: inline-flex; align-items: center; gap: 6px; font-size: 0.78rem; font-weight: 600; color: var(--color-text-secondary); }
+:where(.pat-modal) .pat-status-wrap .field-select { height: 34px; min-width: 150px; padding: 0 10px; font-size: 13px; font-weight: 600; }
+/* Felder */
+:where(#patrons-module, .pat-modal) .pat-grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2px 14px; }
+:where(.pat-modal) .pat-grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2px 12px; }
+:where(#patrons-module, .pat-modal) .pat-field { display: flex; flex-direction: column; gap: 4px; font-size: 0.74rem; font-weight: 600; color: var(--color-text-secondary); margin-bottom: 8px; min-width: 0; }
+:where(#patrons-module, .pat-modal) .pat-field .field-input, :where(#patrons-module, .pat-modal) .pat-field .field-select { font-weight: 400; width: 100%; box-sizing: border-box; }
+:where(#patrons-module, .pat-modal) .pat-field input.field-input, :where(#patrons-module, .pat-modal) .pat-field select.field-select { height: 34px; padding: 0 10px; font-size: 13.5px; }
+:where(#patrons-module, .pat-modal) .pat-field textarea.field-input { font-family: inherit; font-size: 13px; line-height: 1.4; padding: 7px 10px; resize: vertical; }
+:where(.pat-modal.pat-detail) .pat-field textarea.field-input { resize: none; overflow: hidden; min-height: 36px; }
+:where(#patrons-module, .pat-modal) .pat-wide { grid-column: 1 / -1; }
+:where(#patrons-module, .pat-modal) .pat-inline { display: flex; gap: 8px; align-items: center; }
+:where(#patrons-module, .pat-modal) .pat-inline > .field-select, :where(#patrons-module, .pat-modal) .pat-inline > .field-input { flex: 1; min-width: 0; }
+:where(#patrons-module, .pat-modal) .pat-check { display: inline-flex; gap: 6px; align-items: center; font-size: 13px; font-weight: 400; color: var(--color-text); white-space: nowrap; cursor: pointer; }
+:where(.pat-modal) .pat-contact { display: flex; flex-direction: column; gap: 1px; justify-content: center; min-height: 34px; font-size: 0.85rem; font-weight: 400; color: var(--color-text); padding: 4px 10px; border-left: 3px solid var(--brand-gold); background: var(--color-bg-subtle); border-radius: 0 6px 6px 0; }
+:where(.pat-modal) .pat-contact-name { font-weight: 600; }
+:where(.pat-modal) .pat-foot { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; align-items: center; }
+:where(.pat-modal) .pat-foot .btn, :where(.pat-modal) .btn-sm { height: 32px; padding: 0 12px; font-size: 13px; }
+:where(.pat-modal) .pat-purposes { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+:where(.pat-modal) .pat-pdf { flex: 1; width: 100%; border: 1px solid var(--color-border); border-radius: 8px; min-height: 400px; }
+
+/* ============================================================
+   KONZERT-FENSTER: Kopf · Fortschritt · zwei Spalten · Fuß
+   ============================================================ */
+.pat-modal.pat-detail { width: calc(100vw - var(--sidebar-w, 0px) - 32px); max-width: 1560px; height: 92vh; display: flex; flex-direction: column; padding: 0; }
+.pat-modal.pat-detail .pat-hd { margin: 0; padding: 14px 22px 10px; }
+.pat-modal.pat-detail .pat-steps { display: flex; gap: 4px; padding: 0 22px 12px; border-bottom: 1px solid var(--color-border); overflow-x: auto; }
+.pat-modal.pat-detail .pat-step { display: flex; align-items: center; gap: 8px; flex: 1 1 0; min-width: 0; padding: 6px 10px; border-radius: 8px; background: var(--color-bg-subtle); }
+.pat-modal.pat-detail .pat-step-dot { flex: 0 0 auto; width: 22px; height: 22px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700; background: rgba(71,85,105,.14); color: var(--color-text-secondary); }
+.pat-modal.pat-detail .pat-step-txt { display: flex; flex-direction: column; min-width: 0; line-height: 1.25; }
+.pat-modal.pat-detail .pat-step-label { font-size: 0.8rem; font-weight: 600; color: var(--color-text-secondary); white-space: nowrap; }
+.pat-modal.pat-detail .pat-step .pat-sub { font-size: 0.7rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pat-modal.pat-detail .pat-step.is-done { background: var(--green-bg); }
+.pat-modal.pat-detail .pat-step.is-done .pat-step-dot { background: var(--green); color: #fff; }
+.pat-modal.pat-detail .pat-step.is-done .pat-step-label { color: var(--green); }
+.pat-modal.pat-detail .pat-step.is-next { background: var(--brand-soft); outline: 1px solid var(--brand-line); }
+.pat-modal.pat-detail .pat-step.is-next .pat-step-dot { background: var(--brand-gold); color: #fff; }
+.pat-modal.pat-detail .pat-step.is-next .pat-step-label { color: var(--brand-deep); }
+.pat-modal.pat-detail .pat-step.is-cancel { background: var(--color-error-bg); flex: 0 0 auto; }
+.pat-modal.pat-detail .pat-step.is-cancel .pat-step-dot { background: var(--red); color: #fff; }
+.pat-modal.pat-detail .pat-step.is-cancel .pat-step-label { color: var(--red); }
+.pat-modal.pat-detail .pat-body { display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(360px, 1fr); flex: 1; min-height: 0; }
+.pat-modal.pat-detail .pat-main { overflow-y: auto; padding: 16px 22px 20px; display: flex; flex-direction: column; gap: 18px; min-width: 0; }
+.pat-modal.pat-detail .pat-side { overflow-y: auto; padding: 16px 20px 20px; display: flex; flex-direction: column; gap: 18px; min-width: 0; border-left: 1px solid var(--color-border); background: var(--color-bg-subtle); }
+.pat-modal.pat-detail .pat-sec { display: flex; flex-direction: column; }
+.pat-modal.pat-detail .pat-sec-hd { display: flex; align-items: baseline; gap: 10px; margin-bottom: 8px; padding-bottom: 4px; border-bottom: 1px solid var(--color-border); }
+.pat-modal.pat-detail .pat-sec-hd h4 { margin: 0; font-size: 0.72rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--color-text-muted); }
+.pat-modal.pat-detail .pat-areas { margin-top: 4px; }
+.pat-modal.pat-detail .pat-ft { display: flex; gap: 8px; align-items: center; padding: 10px 22px; border-top: 1px solid var(--color-border); background: var(--card-bg); }
+.pat-modal.pat-detail .pat-ft .btn { height: 32px; padding: 0 12px; font-size: 13px; }
+.pat-modal.pat-detail .pat-ft-hint { margin-left: auto; }
+
+/* Termine: eine Zeile je Termin */
+:where(.pat-modal) .pat-date-list { display: flex; flex-direction: column; gap: 6px; }
+:where(.pat-modal) .pat-date { display: grid; grid-template-columns: 32px 134px 142px auto auto minmax(90px, 1fr) 26px; gap: 8px; align-items: center; padding: 6px 8px 6px 10px; border: 1px solid var(--color-border); border-left: 4px solid var(--slate); border-radius: 8px; background: var(--card-bg); }
+:where(.pat-modal) .pat-date.is-perf { border-left-color: var(--brand-gold); background: var(--brand-softer); }
+:where(.pat-modal) .pat-date.has-conflict { border-color: rgba(217,119,6,.45); border-left-color: var(--amber); }
+:where(.pat-modal) .pat-date-wd { font-size: 0.75rem; font-weight: 700; color: var(--color-text-secondary); }
+:where(.pat-modal) .pat-date-time { display: inline-flex; align-items: center; gap: 4px; }
+:where(.pat-modal) .pat-date-time .field-input { width: 92px; }
+:where(.pat-modal) .pat-date .field-input, :where(.pat-modal) .pat-date .field-select { height: 32px; padding: 0 6px; font-size: 13px; font-weight: 400; box-sizing: border-box; width: 100%; min-width: 0; }
+:where(.pat-modal) .pat-date .pat-check { font-size: 12.5px; }
+:where(.pat-modal) .pat-conflict { grid-column: 1 / -1; font-size: 0.78rem; color: var(--amber-text); padding: 2px 0 0; }
+:where(.pat-modal) .pat-dates-empty { padding: 4px 0; }
+:where(.pat-modal) .pat-date-add { gap: 6px; margin-top: 2px; }
+
+/* Gebühren als Raster */
+:where(.pat-modal) .pat-fees { display: flex; flex-direction: column; font-size: 0.86rem; }
+:where(.pat-modal) .pat-fee-row { display: grid; grid-template-columns: minmax(0, 1fr) 68px 30px 72px 84px 26px; gap: 6px; align-items: center; padding: 6px 0; border-bottom: 1px solid var(--color-border); }
+:where(.pat-modal) .pat-fee-head { padding: 0 0 4px; font-size: 0.68rem; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--color-text-muted); }
+:where(.pat-modal) .pat-fee-c { text-align: center; }
+:where(.pat-modal) .pat-fee-row.is-over .pat-fee-label { border-left: 3px solid var(--amber); padding-left: 8px; }
+:where(.pat-modal) .pat-fee-row .pat-fee-in { height: 30px; padding: 0 6px; font-size: 13px; width: 100%; min-width: 0; box-sizing: border-box; text-align: right; font-weight: 400; }
+:where(.pat-modal) .pat-fee-row .pat-fee-x { text-align: center; color: var(--color-text-muted); white-space: nowrap; font-size: 0.8rem; }
+:where(.pat-modal) .pat-fee-row.is-extra { grid-template-columns: minmax(0, 1fr) 30px 72px 84px 26px; }
+:where(.pat-modal) .pat-fee-row.is-extra .pat-fee-label { height: 30px; padding: 0 8px; font-size: 13px; width: 100%; min-width: 0; box-sizing: border-box; font-weight: 400; }
+:where(.pat-modal) .pat-fee-row.is-extra .pat-fee-in { grid-column: 3; }
+:where(.pat-modal) .pat-fee-row.is-extra > span:last-child { grid-column: 5; }
+:where(.pat-modal) .pat-fee-row.pat-fee-total { grid-template-columns: minmax(0, 1fr) auto 84px 26px; font-weight: 700; border-bottom: 0; border-top: 2px solid var(--color-border); padding-top: 8px; }
+:where(.pat-modal) .pat-fee-total .pat-money { font-size: 1rem; color: var(--color-primary); }
+
+/* Checkliste */
+:where(.pat-modal) .pat-cl-bar { margin-bottom: 10px; }
+:where(.pat-modal) .pat-cl-g { margin-bottom: 10px; }
+:where(.pat-modal) .pat-cl-gname { display: flex; justify-content: space-between; align-items: baseline; font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: var(--color-text-secondary); margin: 4px 0 2px; }
+:where(.pat-modal) .pat-cl-row { display: grid; grid-template-columns: minmax(0, 1fr) auto 124px; gap: 8px; align-items: center; padding: 2px 6px; margin: 0 -6px; border-radius: 6px; }
+:where(.pat-modal) .pat-cl-row:hover { background: rgba(71,85,105,.06); }
+:where(.pat-modal) .pat-cl-row .pat-check { white-space: normal; align-items: flex-start; line-height: 1.3; }
+:where(.pat-modal) .pat-cl-row .pat-check input { margin-top: 2px; }
+:where(.pat-modal) .pat-cl-row.is-done .pat-check > span { color: var(--color-text-muted); text-decoration: line-through; }
+/* Kommentar-Feld ruhig: nur sichtbar mit Inhalt, beim Überfahren oder im Fokus */
+:where(.pat-modal) .pat-cl-comment { height: 26px; padding: 0 8px; font-size: 12px; font-weight: 400; background: transparent; border-color: transparent; transition: opacity .12s, border-color .12s; }
+:where(.pat-modal) .pat-cl-row:not(.has-comment):not(:hover):not(:focus-within) .pat-cl-comment { opacity: 0; }
+:where(.pat-modal) .pat-cl-row:hover .pat-cl-comment, :where(.pat-modal) .pat-cl-row:focus-within .pat-cl-comment { background: var(--card-bg); border-color: var(--color-border); }
+:where(.pat-modal) .pat-cl-row.has-comment .pat-cl-comment { background: var(--card-bg); border-color: var(--color-border); }
+
+/* Dokumente und Verlauf */
+:where(.pat-modal) .pat-doc { display: flex; gap: 6px; align-items: center; padding: 6px 0; border-bottom: 1px solid var(--color-border); font-size: 0.85rem; }
+:where(.pat-modal) .pat-doc-main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+:where(.pat-modal) .pat-doc-name { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--color-text); font-weight: 500; }
+:where(.pat-modal) .pat-doc-kind { font-size: 0.66rem; font-weight: 700; padding: 1px 7px; border-radius: 999px; background: rgba(71,85,105,.12); color: var(--slate); white-space: nowrap; }
+:where(.pat-modal) .pat-doc-kind.k-signed { background: var(--green-bg); color: var(--green); }
+:where(.pat-modal) .pat-doc-kind.k-insurance { background: var(--blue-bg); color: var(--blue); }
+:where(.pat-modal) .pat-doc-kind.k-agreement { background: var(--purple-bg); color: var(--purple); }
+:where(.pat-modal) .pat-upload-row { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 10px; }
+:where(.pat-modal) .pat-log-add { display: flex; gap: 8px; margin-bottom: 8px; }
+:where(.pat-modal) .pat-log-add .field-input { flex: 1; height: 32px; font-size: 13px; }
+:where(.pat-modal) .pat-log-item { display: flex; gap: 8px; padding: 6px 0; border-bottom: 1px solid var(--color-border); }
+:where(.pat-modal) .pat-log-ic { flex: 0 0 18px; text-align: center; font-size: 13px; padding-top: 1px; }
+:where(.pat-modal) .pat-log-item > div { min-width: 0; }
+:where(.pat-modal) .pat-log-meta { font-size: 0.75rem; color: var(--color-text-secondary); }
+:where(.pat-modal) .pat-log-body { font-size: 0.85rem; white-space: pre-wrap; margin-top: 2px; }
+
+/* ============================================================
+   EINSTELLUNGEN
+   ============================================================ */
+:where(#patrons-module) .pat-settings { display: flex; flex-direction: column; gap: 14px; }
+:where(#patrons-module) .pat-set-card { padding: 16px 18px; margin: 0; }
+:where(#patrons-module) .pat-set-hd { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; margin-bottom: 10px; flex-wrap: wrap; }
+:where(#patrons-module) .pat-set-hd > div:first-child { flex: 1 1 420px; min-width: 0; }
+:where(#patrons-module) .pat-set-hd h3 { margin: 0 0 2px; font-size: 1.05rem; }
+:where(#patrons-module) .pat-set-acts { display: flex; gap: 8px; flex: 0 0 auto; }
+:where(#patrons-module) .pat-set-sub { font-weight: 700; font-size: 0.85rem; margin: 10px 0 6px; }
+:where(#patrons-module) .pat-section { border: 1px solid var(--color-border); border-radius: 8px; padding: 8px 10px; margin-bottom: 8px; }
+:where(#patrons-module) .pat-section-hd { display: flex; gap: 8px; align-items: center; margin-bottom: 6px; }
+:where(#patrons-module) .pat-section-hd .field-input { flex: 1; height: 34px; font-weight: 600; }
+:where(#patrons-module) .pat-section-tools button, :where(#patrons-module) .pat-clause button, :where(#patrons-module) .pat-cl-item button, :where(#patrons-module) .pat-cl-group-hd button { background: none; border: 0; cursor: pointer; color: var(--color-text-secondary); font-size: 14px; padding: 2px 6px; }
+:where(#patrons-module) .pat-section textarea, :where(#patrons-module) .pat-clause textarea { width: 100%; box-sizing: border-box; font-family: inherit; font-size: 13px; line-height: 1.45; padding: 8px 10px; }
+:where(#patrons-module) .pat-clause { display: grid; grid-template-columns: 24px 1fr 28px; gap: 6px; align-items: start; margin-bottom: 6px; }
+:where(#patrons-module) .pat-clause-n { font-weight: 700; padding-top: 8px; }
+:where(#patrons-module) .pat-fee-table .pat-inline { gap: 4px; white-space: nowrap; }
+:where(#patrons-module) .pat-fee-table .field-input { width: 84px; height: 32px; padding: 0 6px; font-size: 13px; flex: 0 0 auto; }
+:where(#patrons-module) .pat-fee-table .pat-narrow { width: 56px; }
+:where(#patrons-module) .pat-cl-group { border: 1px solid var(--color-border); border-radius: 8px; padding: 8px 10px; margin-bottom: 8px; display: flex; flex-direction: column; gap: 4px; }
+:where(#patrons-module) .pat-cl-group-hd { display: flex; gap: 6px; align-items: center; margin-bottom: 4px; }
+:where(#patrons-module) .pat-cl-group-hd .field-input { flex: 1; height: 32px; font-weight: 700; font-size: 13px; }
+:where(#patrons-module) .pat-cl-item { display: flex; gap: 6px; align-items: center; }
+:where(#patrons-module) .pat-cl-item .field-input { flex: 1; height: 30px; font-size: 13px; }
+
+@media (max-width: 1100px) {
+    .pat-modal.pat-detail .pat-body { grid-template-columns: 1fr; overflow-y: auto; }
+    .pat-modal.pat-detail .pat-main, .pat-modal.pat-detail .pat-side { overflow: visible; border-left: 0; }
+    :where(.pat-modal) .pat-date { grid-template-columns: 32px 134px 142px auto auto; }
+    :where(.pat-modal) .pat-date .pat-date-note { grid-column: 2 / 6; }
+    :where(.pat-modal) .pat-date .pat-icon-btn { grid-column: 1; grid-row: 2; }
+}
+@media (max-width: 800px) { .pat-modal.pat-detail { height: auto; max-height: 92vh; } #patrons-module #patSearch { width: 100%; } }
+
+/* ---- Patrons-eigene Bausteine (der Teil oben ist 1:1 aus Concerts.css abgeleitet: con- → pat-) ---- */
+:where(#patrons-module) .pat-selinfo { font-size: 0.8rem; color: var(--color-text-secondary); white-space: nowrap; }
+:where(#patrons-module, .pat-modal) .pat-link { background: none; border: 0; padding: 0; color: var(--brand-deep, #7c3aed); text-decoration: underline; cursor: pointer; font: inherit; font-size: 0.82rem; }
+:where(#patrons-module) .pat-chk { width: 28px; text-align: center; }
+:where(#patrons-module) .pat-chk input { margin: 0; cursor: pointer; }
+:where(#patrons-module) tr.is-selected td { background: var(--brand-soft, #f5f3ff); }
+:where(#patrons-module, .pat-modal) tr.is-inactive td { color: var(--color-text-secondary); }
+:where(#patrons-module, .pat-modal) tr.is-inactive .pat-name { color: var(--color-text-secondary); font-weight: 500; }
+:where(#patrons-module, .pat-modal) .ip-pill.pat-level { font-size: 0.72rem; }
+:where(#patrons-module, .pat-modal) .ip-pill.tint-gray { background: rgba(71,85,105,.12); color: var(--slate, #475569); }
+
+/* Spenden der Saison */
+:where(#patrons-module) .pat-don-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 14px; border-bottom: 1px solid var(--color-border); flex-wrap: wrap; }
+:where(#patrons-module) .pat-don-sum { font-size: 0.86rem; color: var(--color-text-secondary); }
+:where(#patrons-module) .pat-don-head .field-select { max-width: 320px; }
+
+/* Programmheft */
+:where(#patrons-module) .pat-prog { padding: 14px 18px 22px; }
+:where(#patrons-module) .pat-prog-tools { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
+:where(#patrons-module) .pat-prog-acts { display: flex; gap: 6px; }
+:where(#patrons-module) .pat-prog-sheet { max-width: 820px; margin: 0 auto; padding: 36px 44px; background: #fff; border: 1px solid var(--color-border); border-radius: 10px; font-family: Georgia, 'Times New Roman', serif; color: #111; }
+:where(#patrons-module) .pat-prog-sheet h2 { margin: 0 0 6px; text-align: center; font-size: 1.35rem; font-weight: 600; letter-spacing: .02em; }
+:where(#patrons-module) .pat-prog-intro { text-align: center; font-style: italic; margin: 0 0 22px; font-size: 0.92rem; color: #333; }
+:where(#patrons-module) .pat-prog-cols { columns: 2; column-gap: 36px; }
+:where(#patrons-module) .pat-prog-group { break-inside: avoid; margin: 0 0 16px; }
+:where(#patrons-module) .pat-prog-group h3 { display: flex; justify-content: space-between; align-items: baseline; margin: 0 0 4px; font-size: 0.8rem; letter-spacing: .14em; text-transform: uppercase; border-bottom: 1px solid #999; padding-bottom: 2px; }
+:where(#patrons-module) .pat-prog-min { font-family: system-ui, sans-serif; letter-spacing: 0; text-transform: none; }
+:where(#patrons-module) .pat-prog-group ul { list-style: none; margin: 0; padding: 0; font-size: 0.92rem; line-height: 1.5; }
+
+/* Personen-Fenster */
+.pat-modal.pat-detail { max-width: 1320px; }
+.pat-modal.pat-detail .pat-body { grid-template-columns: minmax(0, 1.75fr) minmax(320px, 1fr); }
+.pat-modal.pat-form { width: min(760px, calc(100vw - 32px)); max-height: 92vh; overflow-y: auto; }
+.pat-modal.pat-form.pat-small { width: min(560px, calc(100vw - 32px)); }
+.pat-modal.pat-import { width: min(1100px, calc(100vw - 32px)); max-height: 92vh; overflow-y: auto; }
+:where(.pat-modal) .pat-csz { display: grid; grid-template-columns: minmax(0, 1fr) 64px 100px; gap: 6px; }
+:where(.pat-modal) .pat-csz .field-input { min-width: 0; }
+:where(.pat-modal) .pat-wide-split { grid-column: auto; gap: 6px; }
+:where(.pat-modal) .pat-userlink { display: flex; align-items: center; gap: 8px; min-height: 36px; }
+:where(.pat-modal) .pat-notes { resize: vertical; }
+:where(.pat-modal) .pat-gifts td { vertical-align: top; }
+:where(.pat-modal) .pat-season-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 8px 0; border-bottom: 1px dashed var(--color-border); }
+:where(.pat-modal) .pat-season-row:last-child { border-bottom: 0; }
+:where(.pat-modal) .pat-season-lv { display: flex; align-items: center; gap: 8px; }
+:where(.pat-modal) .pat-season-lv .field-select { width: 130px; min-width: 0; font-size: 0.8rem; padding: 3px 6px; }
+:where(.pat-modal) .pat-picklist { display: flex; flex-direction: column; gap: 4px; max-height: 320px; overflow-y: auto; margin: 4px 0 8px; }
+:where(.pat-modal) .pat-pick { display: flex; flex-direction: column; align-items: flex-start; gap: 1px; width: 100%; text-align: left; padding: 7px 10px; border: 1px solid var(--color-border); border-radius: 8px; background: var(--color-bg); cursor: pointer; font: inherit; }
+:where(.pat-modal) .pat-pick:hover { background: var(--brand-soft, #f5f3ff); border-color: var(--brand-line, #c4b5fd); }
+
+/* Serienmail */
+.pat-modal.pat-compose { width: min(760px, calc(100vw - 32px)); }
+:where(.pat-modal) .pat-recipients { padding: 8px 12px; margin-bottom: 10px; border-radius: 8px; background: var(--color-bg-subtle); font-size: 0.88rem; display: flex; flex-direction: column; gap: 3px; }
+:where(.pat-modal) .pat-placeholders { margin: -6px 0 8px; line-height: 1.7; }
+:where(.pat-modal) .pat-placeholders code { font-size: 0.74rem; background: var(--color-bg-subtle); padding: 1px 4px; border-radius: 4px; }
+:where(.pat-modal) .pat-preview { margin: 0 0 8px; font-size: 0.86rem; }
+:where(.pat-modal) .pat-preview summary { cursor: pointer; color: var(--color-text-secondary); }
+:where(.pat-modal) .pat-preview-body { margin-top: 6px; padding: 10px 12px; border: 1px solid var(--color-border); border-radius: 8px; background: #fff; line-height: 1.5; }
+:where(.pat-modal) .pat-preview-body .pat-name { margin-bottom: 6px; }
+
+/* Import */
+:where(.pat-modal) .pat-import-table { max-height: 56vh; overflow: auto; margin: 10px 0; border: 1px solid var(--color-border); border-radius: 8px; }
+:where(.pat-modal) .pat-import-act { min-width: 0; width: 180px; font-size: 0.8rem; padding: 3px 6px; }
+:where(.pat-modal) .pat-hint { color: var(--amber-text, #b45309); }
+
+/* Einstellungen */
+:where(#patrons-module) .pat-levels { display: flex; flex-direction: column; gap: 6px; max-width: 560px; }
+:where(#patrons-module) .pat-level-row { display: grid; grid-template-columns: minmax(0, 1fr) 160px 32px; gap: 8px; align-items: center; }
+:where(#patrons-module) .pat-level-row .field-input { min-width: 0; }
+:where(#patrons-module) .pat-level-head { font-size: 0.74rem; font-weight: 600; color: var(--color-text-muted); text-transform: uppercase; letter-spacing: .05em; }
+:where(#patrons-module) .pat-template { padding: 10px 0 4px; border-top: 1px dashed var(--color-border); }
+:where(#patrons-module) .pat-template:first-of-type { border-top: 0; }
+
+/* Kopfzeile der Fenster: Titelblock darf schrumpfen, Aktionen bleiben rechts (lange Untertitel im Import-/Mail-Fenster) */
+:where(.pat-modal) .pat-hd { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; flex-wrap: nowrap; }
+:where(.pat-modal) .pat-hd > div:first-child { flex: 1 1 auto; min-width: 0; }
+:where(.pat-modal) .pat-hd .pat-hd-actions { flex: 0 0 auto; }
+:where(.pat-modal) .pat-import-act { width: 230px; }

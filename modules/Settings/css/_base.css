@@ -1,0 +1,322 @@
+/**
+ * /modules/Settings/css/_base.css
+ * Settings-Shell: Navigation, Seitenkopf, gemeinsame Zustände, Übersicht, gemeinsames Modal.
+ *
+ * Basis kommt zentral und wird hier NICHT nachgebaut:
+ *   styles/module-layout.css  .subnav/.subtab, .toolbar-card/-row/-group, .field-*, .data-table, .filter-*
+ *   styles/main.css           .btn / .btn-primary / .btn-secondary / .btn-danger, .modal-header/-body/-footer
+ *   styles/components.css     .ip-summary-*, .ip-icon-chip, .ip-pill (+ tint-*), Modal-Position 4vh (.settings-modal)
+ * Farben nur über Tokens (theme.css / main.css).
+ *
+ * Scoping: Seiten unter :where(#settings-module), Modal unter .settings-modal
+ * (liegt im Modul-Markup, wird per modal-manager geöffnet).
+ */
+
+:where(#settings-module, .settings-modal) [hidden] { display: none !important; }
+
+/* ============================================================
+   NAVIGATION — Zeile 1: Übersicht + Gruppen, Zeile 2: Seiten der Gruppe
+   ============================================================ */
+:where(#settings-module) .settings-nav {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+}
+:where(#settings-module) .settings-nav .subnav { margin-bottom: 0; }
+
+/* Seitenzeile: leichter als die Gruppenzeile, aktiv = getönte Fläche statt Navy */
+:where(#settings-module) .settings-pagenav {
+    padding: 0;
+    background: transparent;
+    border: none;
+    gap: 2px;
+}
+:where(#settings-module) .settings-pagenav .subtab {
+    font-weight: 500;
+    color: var(--color-text-secondary);
+}
+:where(#settings-module) .settings-pagenav .subtab.is-active {
+    background: var(--color-bg-active);
+    color: var(--color-primary);
+    font-weight: 600;
+}
+
+@media (max-width: 900px) {
+    /* Schmal: beide Zeilen scrollen waagerecht statt umzubrechen */
+    :where(#settings-module) .settings-nav .subnav {
+        flex-wrap: nowrap;
+        width: 100%;
+        overflow-x: auto;
+        scrollbar-width: none;
+    }
+    :where(#settings-module) .settings-nav .subnav::-webkit-scrollbar { display: none; }
+}
+
+/* ============================================================
+   SEITENKOPF + GEMEINSAME BAUSTEINE
+   ============================================================ */
+:where(#settings-module) .settings-page {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+}
+:where(#settings-module) .settings-page-head { margin-bottom: 1rem; }
+:where(#settings-module) .settings-page-head h2 {
+    margin: 0;
+    font-size: var(--fs-title);
+    font-weight: var(--fw-title);
+    color: var(--color-primary);
+}
+:where(#settings-module) .settings-page-desc {
+    margin: 0.25rem 0 0;
+    max-width: 70ch;
+    font-size: 0.875rem;
+    color: var(--color-text-secondary);
+}
+
+/* Kompakte Felder in der Toolbar: die globale input[type=…]-Regel aus main.css ist
+   spezifischer als .field-input und bläht die Felder sonst auf. */
+:where(#settings-module) .toolbar-card .field-input,
+:where(#settings-module) .toolbar-card .field-select {
+    height: 32px;
+    box-sizing: border-box;
+    padding: 0 0.6rem;
+    font-size: 0.85rem;
+    border-width: 1px;
+    border-radius: var(--radius-sm);
+}
+:where(#settings-module) .toolbar-card .field-select { padding-right: 1.6rem; background-position: right 8px center; }
+
+:where(#settings-module) .settings-table-wrap {
+    overflow-x: auto;
+    background: var(--color-bg-elevated);
+    border: 1px solid var(--color-border-light);
+    border-radius: var(--radius-lg);
+}
+:where(#settings-module) .settings-table-wrap .data-table tbody tr:last-child td { border-bottom: none; }
+
+/* Icon-Aktionen (Bearbeiten/Löschen) — immer sichtbar (iPad), dezent */
+:where(#settings-module, .settings-modal) .settings-icon-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    padding: 0;
+    color: var(--color-text-muted);
+    background: transparent;
+    border: none;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+}
+:where(#settings-module, .settings-modal) .settings-icon-btn svg { width: 16px; height: 16px; }
+:where(#settings-module, .settings-modal) .settings-icon-btn:hover:not(:disabled) { color: var(--color-primary); background: var(--color-bg-hover); }
+:where(#settings-module, .settings-modal) .settings-icon-btn.is-delete:hover:not(:disabled) { color: var(--color-error); background: var(--color-error-bg); }
+:where(#settings-module, .settings-modal) .settings-icon-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+
+/* Zustände */
+:where(#settings-module, .settings-modal) .settings-loading,
+:where(#settings-module, .settings-modal) .settings-empty {
+    padding: 2rem 1rem;
+    text-align: center;
+    font-size: 0.875rem;
+    color: var(--color-text-muted);
+}
+:where(#settings-module, .settings-modal) .settings-error {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    padding: 1rem 1.25rem;
+    font-size: 0.875rem;
+    color: var(--color-error);
+    background: var(--color-error-bg);
+    border: 1px solid var(--color-border-light);
+    border-radius: var(--radius-lg);
+}
+:where(#settings-module, .settings-modal) .settings-error span { color: var(--color-text-secondary); }
+
+/* Karte mit Kopfzeile (Übersicht, auch für Seiten nutzbar) */
+:where(#settings-module) .settings-card {
+    background: var(--color-bg-elevated);
+    border: 1px solid var(--color-border-light);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+}
+:where(#settings-module) .settings-card-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.75rem 1rem;
+    border-bottom: 1px solid var(--color-border-light);
+}
+:where(#settings-module) .settings-card-head h3 {
+    margin: 0;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--color-primary);
+}
+
+/* ============================================================
+   ÜBERSICHT (SettingsHome.js)
+   ============================================================ */
+:where(#settings-module) .settings-home-search .field-group { width: min(420px, 100%); }
+:where(#settings-module) .settings-home-search .field-input { width: 100%; }
+
+:where(#settings-module) .settings-home-results { margin-bottom: 1rem; }
+:where(#settings-module) .settings-home-results-list { display: flex; flex-direction: column; }
+:where(#settings-module) .settings-home-result {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    width: 100%;
+    padding: 0.6rem 1rem;
+    font: inherit;
+    text-align: left;
+    color: var(--color-text);
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid var(--color-border-light);
+    cursor: pointer;
+}
+:where(#settings-module) .settings-home-result:last-child { border-bottom: none; }
+:where(#settings-module) .settings-home-result:hover { background: var(--color-bg-hover); }
+:where(#settings-module) .settings-home-result-main { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+:where(#settings-module) .settings-home-result-label { font-size: 0.875rem; font-weight: 600; }
+:where(#settings-module) .settings-home-result-desc { font-size: 0.8rem; color: var(--color-text-secondary); }
+:where(#settings-module) .settings-home-result-key { font-size: 0.72rem; color: var(--color-text-muted); }
+:where(#settings-module) .settings-home-more { margin: 0; padding: 0.5rem 1rem; font-size: 0.8rem; color: var(--color-text-muted); }
+
+:where(#settings-module) .settings-home-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(300px, 380px);
+    gap: 1rem;
+    align-items: start;
+}
+:where(#settings-module) .settings-home-groups { display: flex; flex-direction: column; gap: 1.25rem; min-width: 0; }
+:where(#settings-module) .settings-home-group-title {
+    margin: 0 0 0.5rem;
+    font-size: 0.7rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--color-text-muted);
+}
+:where(#settings-module) .settings-home-tiles {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: var(--gap-grid);
+}
+:where(#settings-module) .settings-home-tile {
+    align-items: flex-start;
+    width: 100%;
+    font: inherit;
+    text-align: left;
+    color: var(--color-text);
+    cursor: pointer;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+:where(#settings-module) .settings-home-tile:hover {
+    border-color: var(--color-primary-light);
+    box-shadow: var(--shadow-md);
+}
+:where(#settings-module) .settings-home-tile:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+}
+:where(#settings-module) .settings-home-tile-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+:where(#settings-module) .settings-home-tile-title { font-size: 0.95rem; font-weight: 600; color: var(--color-primary); }
+:where(#settings-module) .settings-home-tile-desc { font-size: 0.8rem; line-height: 1.35; color: var(--color-text-secondary); }
+:where(#settings-module) .settings-home-tile-status {
+    margin-top: 4px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--color-text-muted);
+    font-variant-numeric: tabular-nums;
+}
+:where(#settings-module) .settings-home-tile-status:empty { display: none; }
+:where(#settings-module) .settings-home-tile-status.is-attention { color: var(--color-warning); }
+
+:where(#settings-module) .settings-home-side { display: flex; flex-direction: column; gap: 1rem; min-width: 0; }
+
+:where(#settings-module) .settings-home-check-item {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 0.35rem 0.6rem;
+    align-items: start;
+    padding: 0.7rem 1rem;
+    border-bottom: 1px solid var(--color-border-light);
+}
+:where(#settings-module) .settings-home-check-item:last-child { border-bottom: none; }
+:where(#settings-module) .settings-home-check-item .ip-pill { min-width: 44px; justify-content: center; }
+:where(#settings-module) .settings-home-check-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+:where(#settings-module) .settings-home-check-title { font-size: 0.85rem; font-weight: 600; color: var(--color-text); }
+:where(#settings-module) .settings-home-check-item.is-ok .settings-home-check-title { font-weight: 500; color: var(--color-text-secondary); }
+:where(#settings-module) .settings-home-check-detail { font-size: 0.78rem; line-height: 1.4; color: var(--color-text-secondary); }
+:where(#settings-module) .settings-home-check-item .btn {
+    grid-column: 2;
+    justify-self: start;
+    height: 28px;
+    padding: 0 0.7rem;
+    font-size: 0.75rem;
+    border-width: 1px;
+    box-shadow: none;
+}
+
+
+@media (max-width: 1100px) {
+    :where(#settings-module) .settings-home-layout { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* ============================================================
+   GEMEINSAMES MODAL (showModal) — Position/Abdunklung: components.css + modal-manager
+   ============================================================ */
+.settings-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: none;
+    justify-content: center;
+}
+.settings-modal.modal-active { display: flex; }
+
+.settings-modal > .modal-container {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    max-width: 560px;
+    max-height: 100%;
+    overflow: hidden;
+    color: var(--color-text);
+    background: var(--color-bg-elevated);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-xl);
+}
+.settings-modal > .modal-container.settings-modal-wide { max-width: 860px; }
+
+.settings-modal .modal-header { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.settings-modal .modal-header::before { display: none; }
+.settings-modal .modal-header h2 { margin: 0; padding: 0; font-size: 1.05rem; color: var(--color-primary); }
+.settings-modal .modal-close { margin: 0; flex-shrink: 0; }
+.settings-modal .modal-footer { display: flex; align-items: center; justify-content: flex-end; gap: 8px; flex-wrap: wrap; }
+.settings-modal .modal-footer .btn { flex: none; height: 34px; padding: 0 1rem; font-size: 0.85rem; }
+
+/* Kompakte Felder: die globale input[type=…]-Regel aus main.css (14px/16px Padding, 2px Rahmen)
+   ist spezifischer als .field-input und würde die Felder im Modal sonst aufblähen. */
+.settings-modal .field-input,
+.settings-modal .field-select {
+    width: 100%;
+    min-width: 0;
+    height: 32px;
+    box-sizing: border-box;
+    padding: 0 0.6rem;
+    font-size: 0.85rem;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+}
+.settings-modal .field-select { padding-right: 1.6rem; background-position: right 8px center; }
+.settings-modal textarea.field-input { height: auto; min-height: 60px; padding: 0.4rem 0.6rem; resize: vertical; font-family: inherit; }

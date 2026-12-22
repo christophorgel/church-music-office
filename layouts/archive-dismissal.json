@@ -1,0 +1,142 @@
+{
+    "version": 2,
+    "mode": "archive",
+    "name": "archive-dismissal",
+    "modalTitle": "Dismissal",
+    "badge": "Dismissal",
+    "categoryId": 35,
+    "headerGradient": "#115e59, #0d9488",
+    "accentColor": "#0d9488",
+    "modalWidth": "1100px",
+    "modalMaxHeight": "96vh",
+    "previewColumn": true,
+    "hasPreferred": true,
+    "defaultFileTypeId": 7,
+    "allowedFileTypes": [
+        "Melody",
+        "Octavo",
+        "Other",
+        "Piano/Organ"
+    ],
+    "hasTags": false,
+    "hasLinks": true,
+    "hasDuration": true,
+    "sections": [
+        {
+            "id": "sec_main",
+            "fields": [
+                {
+                    "id": "Title",
+                    "type": "archive-title",
+                    "row": 0,
+                    "rowColumns": 2,
+                    "columnInRow": 0,
+                    "dbKey": "Title"
+                },
+                {
+                    "id": "ComposerID",
+                    "type": "archive-composer",
+                    "row": 0,
+                    "rowColumns": 2,
+                    "columnInRow": 1,
+                    "dbKey": "ComposerID"
+                },
+                {
+                    "id": "Opus",
+                    "type": "archive-opus",
+                    "row": 1,
+                    "rowColumns": 2,
+                    "columnInRow": 0,
+                    "dbKey": "Opus"
+                },
+                {
+                    "id": "Dismissal",
+                    "type": "archive-dismissal",
+                    "label": "Dismissal",
+                    "column": 0
+                },
+                {
+                    "id": "MassPart",
+                    "type": "archive-mass-part",
+                    "row": 1,
+                    "rowColumns": 2,
+                    "columnInRow": 1,
+                    "dbKey": "MassPart"
+                },
+                {
+                    "id": "div_1",
+                    "type": "archive-divider",
+                    "row": 2,
+                    "rowColumns": 1,
+                    "columnInRow": 0,
+                    "label": "Music Details"
+                },
+                {
+                    "id": "Key",
+                    "type": "archive-key",
+                    "row": 3,
+                    "rowColumns": 3,
+                    "columnInRow": 0,
+                    "dbKey": "Key"
+                },
+                {
+                    "id": "Difficulty",
+                    "type": "archive-difficulty",
+                    "row": 3,
+                    "rowColumns": 3,
+                    "columnInRow": 1,
+                    "dbKey": "Difficulty"
+                },
+                {
+                    "id": "Duration",
+                    "type": "archive-duration",
+                    "row": 3,
+                    "rowColumns": 3,
+                    "columnInRow": 2,
+                    "dbKey": "Duration"
+                }
+            ]
+        }
+    ],
+    "behaviors": [
+        {
+            "name": "archive-edit-toggle",
+            "position": "header"
+        },
+        {
+            "name": "archive-delete",
+            "position": "header"
+        },
+        {
+            "name": "archive-documents",
+            "params": {
+                "defaultFileTypeId": 7,
+                "allowedFileTypes": [
+                    "Melody",
+                    "Octavo",
+                    "Other",
+                    "Piano/Organ"
+                ]
+            }
+        },
+        "archive-links",
+        {
+            "name": "archive-promote-collection"
+        },
+        "archive-preferred",
+        {
+            "name": "archive-pdf-preview",
+            "params": {
+                "fileTypes": [
+                    "Full Score",
+                    "Octavo",
+                    "Cantor"
+                ],
+                "target": "column"
+            }
+        }
+    ],
+    "statusPosition": "links",
+    "preferredPosition": "links",
+    "licensePosition": "links"
+}

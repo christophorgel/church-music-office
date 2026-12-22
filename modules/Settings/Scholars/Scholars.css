@@ -1,0 +1,273 @@
+/* /modules/Settings/Scholars/Scholars.css — Seite unter :where(#scholars-module), Fenster unter .sch-modal (Basis 1:1 aus Patrons.css abgeleitet, pat- → sch-) (hängen am body).
+ * Neugestaltung 09.10.2026. Basis kommt zentral (module-layout.css: .toolbar-card/.filter-btn/.data-table; components.css: .ip-pill,
+ * .ip-summary-*; main.css: .btn). Farben über Tokens (theme.css), Ampelfarben über --green/--amber/--red. */
+:where(#scholars-module, .sch-modal) [hidden] { display: none !important; }
+
+/* ---- Allgemeine Bausteine ---- */
+:where(#scholars-module, .sch-modal) .sch-empty { padding: 32px; text-align: center; color: var(--color-text-secondary); }
+:where(#scholars-module, .sch-modal) .sch-sub { font-size: 0.78rem; font-weight: 400; color: var(--color-text-secondary); }
+:where(#scholars-module, .sch-modal) .sch-muted { font-size: 0.82rem; color: var(--color-text-muted); }
+:where(#scholars-module, .sch-modal) .sch-ok { color: var(--green); font-weight: 600; }
+:where(#scholars-module, .sch-modal) .sch-money { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+:where(#scholars-module, .sch-modal) .sch-name { font-weight: 600; color: var(--color-text); }
+:where(#scholars-module, .sch-modal) .ip-pill.tint-gray { background: rgba(71,85,105,.12); color: var(--slate); }
+/* Ampel-Chips (Vertrag / Versicherung) */
+:where(#scholars-module, .sch-modal) .sch-chip { display: inline-flex; align-items: center; gap: 4px; padding: 1px 8px; border-radius: var(--radius-pill); font-size: 0.72rem; font-weight: 600; white-space: nowrap; line-height: 1.6; }
+:where(#scholars-module, .sch-modal) .sch-chip.is-ok { color: var(--green); background: var(--green-bg); }
+:where(#scholars-module, .sch-modal) .sch-chip.is-warn { color: var(--amber-text); background: var(--amber-bg); }
+:where(#scholars-module, .sch-modal) .sch-chip.is-muted { color: var(--color-text-secondary); background: rgba(71,85,105,.1); }
+:where(#scholars-module, .sch-modal) .sch-chips { display: flex; flex-direction: column; gap: 4px; align-items: flex-start; }
+/* Fortschrittsbalken (Checkliste) */
+:where(#scholars-module, .sch-modal) .sch-progress { display: flex; align-items: center; gap: 8px; min-width: 110px; }
+:where(#scholars-module, .sch-modal) .sch-progress-bar { flex: 1; height: 6px; border-radius: 3px; background: rgba(71,85,105,.14); overflow: hidden; }
+:where(#scholars-module, .sch-modal) .sch-progress-bar span { display: block; height: 100%; border-radius: 3px; background: var(--green); transition: width .2s; }
+/* Knöpfe ohne Rahmen (✕ ⬇ ↺) */
+:where(#scholars-module, .sch-modal) .sch-icon-btn { display: inline-flex; align-items: center; justify-content: center; width: 26px; height: 26px; border: 0; border-radius: 6px; background: none; color: var(--color-text-muted); font-size: 13px; cursor: pointer; text-decoration: none; }
+:where(#scholars-module, .sch-modal) .sch-icon-btn:hover { background: rgba(71,85,105,.1); color: var(--color-text); }
+:where(#scholars-module, .sch-modal) .sch-add { background: none; border: 1px dashed var(--color-border); border-radius: 6px; padding: 4px 10px; font-size: 0.78rem; color: var(--color-text-secondary); cursor: pointer; }
+:where(#scholars-module, .sch-modal) .sch-add:hover { border-color: var(--color-primary); color: var(--color-primary); }
+:where(#scholars-module, .sch-modal) .sch-auto { font-size: 0.62rem; font-weight: 800; letter-spacing: .04em; padding: 1px 6px; border-radius: 4px; background: var(--blue-bg); color: var(--blue); }
+
+/* ============================================================
+   SEITE
+   ============================================================ */
+/* Reiter als Unterstrich-Leiste */
+#scholars-module .sch-tabs { display: flex; gap: 2px; margin-bottom: 14px; border-bottom: 1px solid var(--color-border); }
+#scholars-module .sch-tab { display: inline-flex; align-items: center; gap: 7px; padding: 9px 14px 8px; margin-bottom: -1px; border: 0; border-bottom: 2px solid transparent; background: none; font: inherit; font-size: 0.9rem; font-weight: 600; color: var(--color-text-secondary); cursor: pointer; }
+#scholars-module .sch-tab:hover { color: var(--color-primary); }
+#scholars-module .sch-tab.active { color: var(--color-primary); border-bottom-color: var(--brand-gold); }
+#scholars-module .sch-tab-ic { font-size: 1rem; }
+/* Kennzahlen-Kacheln (klickbar) */
+#scholars-module .sch-summary { margin-bottom: 14px; }
+#scholars-module .sch-tile { text-align: left; font: inherit; cursor: pointer; transition: border-color .15s, box-shadow .15s; }
+#scholars-module .sch-tile:hover { border-color: var(--brand-mid2); }
+#scholars-module .sch-tile.active { border-color: var(--brand-gold); box-shadow: 0 0 0 2px var(--brand-gold-18); }
+#scholars-module .sch-tile.is-zero .ip-summary-value { color: var(--color-text-muted); }
+#scholars-module .sch-tile-sub { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 260px; }
+/* Werkzeugzeile */
+#scholars-module .toolbar-group { display: flex; flex-direction: row; align-items: center; gap: 8px; flex-wrap: wrap; }
+#scholars-module .filter-group { margin-right: 6px; }
+:where(#scholars-module) .toolbar-group .field-input, :where(#scholars-module) .toolbar-group .field-select { height: 34px; padding: 0 10px; font-size: 13px; box-sizing: border-box; }
+#scholars-module #schSearch { width: 280px; flex: 0 0 auto; }
+#scholars-module #schProgram, #scholars-module #schSeason { width: 170px; flex: 0 0 auto; }
+#scholars-module .sch-flag-btn span { opacity: .7; margin-left: 2px; }
+#scholars-module #schArchiveToggle.active { background: var(--color-primary); border-color: var(--color-primary); color: #fff; }
+/* Tabelle */
+:where(#scholars-module) .sch-row { cursor: pointer; }
+:where(#scholars-module) .sch-row.is-past td { opacity: .65; }
+:where(#scholars-module) .sch-table td { vertical-align: middle; }
+:where(#scholars-module) .sch-dates { white-space: nowrap; font-variant-numeric: tabular-nums; }
+:where(#scholars-module) .sch-day { font-weight: 600; color: var(--color-text); }
+:where(#scholars-module) .sch-fee-amt { font-weight: 600; }
+:where(#scholars-module) .sch-table tfoot th { text-align: left; border-top: 2px solid var(--color-border); font-size: 0.875rem; text-transform: none; letter-spacing: 0; color: var(--color-primary); font-weight: 700; }
+
+/* ============================================================
+   FENSTER (allgemein)
+   ============================================================ */
+.sch-modal { padding: 20px; }
+.sch-modal.sch-org { width: min(720px, calc(100vw - 32px)); max-height: 92vh; overflow-y: auto; }
+.sch-modal.sch-small { width: min(440px, calc(100vw - 32px)); }
+.sch-modal.sch-compose { width: min(680px, calc(100vw - 32px)); max-height: 92vh; overflow-y: auto; }
+.sch-modal.sch-pdfview { width: calc(100vw - var(--sidebar-w, 0px) - 32px); max-width: 1200px; height: 92vh; display: flex; flex-direction: column; }
+:where(.sch-modal) .sch-hd { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 12px; flex-wrap: wrap; }
+:where(.sch-modal) .sch-hd-main { min-width: 0; }
+:where(.sch-modal) .sch-hd-actions { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+:where(.sch-modal) .sch-hd-sep { width: 1px; height: 24px; background: var(--color-border); margin: 0 2px; }
+:where(.sch-modal) .sch-hd-btn { height: 34px; padding: 0 14px; font-size: 13px; border-radius: 8px; }
+.sch-modal .sch-x { width: 32px; height: 32px; margin-left: 4px; border: 0; border-radius: 50%; background: rgba(71,85,105,.1); color: var(--color-text-secondary); font-size: 20px; line-height: 1; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; }
+.sch-modal .sch-x:hover { background: rgba(71,85,105,.18); color: var(--color-text); }
+:where(.sch-modal) .sch-title { font-size: 1.15rem; font-weight: 700; color: var(--color-primary); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+:where(.sch-modal) .sch-status-wrap { display: inline-flex; align-items: center; gap: 6px; font-size: 0.78rem; font-weight: 600; color: var(--color-text-secondary); }
+:where(.sch-modal) .sch-status-wrap .field-select { height: 34px; min-width: 150px; padding: 0 10px; font-size: 13px; font-weight: 600; }
+/* Felder */
+:where(#scholars-module, .sch-modal) .sch-grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2px 14px; }
+:where(.sch-modal) .sch-grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2px 12px; }
+:where(#scholars-module, .sch-modal) .sch-field { display: flex; flex-direction: column; gap: 4px; font-size: 0.74rem; font-weight: 600; color: var(--color-text-secondary); margin-bottom: 8px; min-width: 0; }
+:where(#scholars-module, .sch-modal) .sch-field .field-input, :where(#scholars-module, .sch-modal) .sch-field .field-select { font-weight: 400; width: 100%; box-sizing: border-box; }
+:where(#scholars-module, .sch-modal) .sch-field input.field-input, :where(#scholars-module, .sch-modal) .sch-field select.field-select { height: 34px; padding: 0 10px; font-size: 13.5px; }
+:where(#scholars-module, .sch-modal) .sch-field textarea.field-input { font-family: inherit; font-size: 13px; line-height: 1.4; padding: 7px 10px; resize: vertical; }
+:where(.sch-modal.sch-detail) .sch-field textarea.field-input { resize: none; overflow: hidden; min-height: 36px; }
+:where(#scholars-module, .sch-modal) .sch-wide { grid-column: 1 / -1; }
+:where(#scholars-module, .sch-modal) .sch-inline { display: flex; gap: 8px; align-items: center; }
+:where(#scholars-module, .sch-modal) .sch-inline > .field-select, :where(#scholars-module, .sch-modal) .sch-inline > .field-input { flex: 1; min-width: 0; }
+:where(#scholars-module, .sch-modal) .sch-check { display: inline-flex; gap: 6px; align-items: center; font-size: 13px; font-weight: 400; color: var(--color-text); white-space: nowrap; cursor: pointer; }
+:where(.sch-modal) .sch-contact { display: flex; flex-direction: column; gap: 1px; justify-content: center; min-height: 34px; font-size: 0.85rem; font-weight: 400; color: var(--color-text); padding: 4px 10px; border-left: 3px solid var(--brand-gold); background: var(--color-bg-subtle); border-radius: 0 6px 6px 0; }
+:where(.sch-modal) .sch-contact-name { font-weight: 600; }
+:where(.sch-modal) .sch-foot { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; align-items: center; }
+:where(.sch-modal) .sch-foot .btn, :where(.sch-modal) .btn-sm { height: 32px; padding: 0 12px; font-size: 13px; }
+:where(.sch-modal) .sch-purposes { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+:where(.sch-modal) .sch-pdf { flex: 1; width: 100%; border: 1px solid var(--color-border); border-radius: 8px; min-height: 400px; }
+
+/* ============================================================
+   KONZERT-FENSTER: Kopf · Fortschritt · zwei Spalten · Fuß
+   ============================================================ */
+.sch-modal.sch-detail { width: calc(100vw - var(--sidebar-w, 0px) - 32px); max-width: 1560px; height: 92vh; display: flex; flex-direction: column; padding: 0; }
+.sch-modal.sch-detail .sch-hd { margin: 0; padding: 14px 22px 10px; }
+.sch-modal.sch-detail .sch-steps { display: flex; gap: 4px; padding: 0 22px 12px; border-bottom: 1px solid var(--color-border); overflow-x: auto; }
+.sch-modal.sch-detail .sch-step { display: flex; align-items: center; gap: 8px; flex: 1 1 0; min-width: 0; padding: 6px 10px; border-radius: 8px; background: var(--color-bg-subtle); }
+.sch-modal.sch-detail .sch-step-dot { flex: 0 0 auto; width: 22px; height: 22px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700; background: rgba(71,85,105,.14); color: var(--color-text-secondary); }
+.sch-modal.sch-detail .sch-step-txt { display: flex; flex-direction: column; min-width: 0; line-height: 1.25; }
+.sch-modal.sch-detail .sch-step-label { font-size: 0.8rem; font-weight: 600; color: var(--color-text-secondary); white-space: nowrap; }
+.sch-modal.sch-detail .sch-step .sch-sub { font-size: 0.7rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sch-modal.sch-detail .sch-step.is-done { background: var(--green-bg); }
+.sch-modal.sch-detail .sch-step.is-done .sch-step-dot { background: var(--green); color: #fff; }
+.sch-modal.sch-detail .sch-step.is-done .sch-step-label { color: var(--green); }
+.sch-modal.sch-detail .sch-step.is-next { background: var(--brand-soft); outline: 1px solid var(--brand-line); }
+.sch-modal.sch-detail .sch-step.is-next .sch-step-dot { background: var(--brand-gold); color: #fff; }
+.sch-modal.sch-detail .sch-step.is-next .sch-step-label { color: var(--brand-deep); }
+.sch-modal.sch-detail .sch-step.is-cancel { background: var(--color-error-bg); flex: 0 0 auto; }
+.sch-modal.sch-detail .sch-step.is-cancel .sch-step-dot { background: var(--red); color: #fff; }
+.sch-modal.sch-detail .sch-step.is-cancel .sch-step-label { color: var(--red); }
+.sch-modal.sch-detail .sch-body { display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(360px, 1fr); flex: 1; min-height: 0; }
+.sch-modal.sch-detail .sch-main { overflow-y: auto; padding: 16px 22px 20px; display: flex; flex-direction: column; gap: 18px; min-width: 0; }
+.sch-modal.sch-detail .sch-side { overflow-y: auto; padding: 16px 20px 20px; display: flex; flex-direction: column; gap: 18px; min-width: 0; border-left: 1px solid var(--color-border); background: var(--color-bg-subtle); }
+.sch-modal.sch-detail .sch-sec { display: flex; flex-direction: column; }
+.sch-modal.sch-detail .sch-sec-hd { display: flex; align-items: baseline; gap: 10px; margin-bottom: 8px; padding-bottom: 4px; border-bottom: 1px solid var(--color-border); }
+.sch-modal.sch-detail .sch-sec-hd h4 { margin: 0; font-size: 0.72rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--color-text-muted); }
+.sch-modal.sch-detail .sch-areas { margin-top: 4px; }
+.sch-modal.sch-detail .sch-ft { display: flex; gap: 8px; align-items: center; padding: 10px 22px; border-top: 1px solid var(--color-border); background: var(--card-bg); }
+.sch-modal.sch-detail .sch-ft .btn { height: 32px; padding: 0 12px; font-size: 13px; }
+.sch-modal.sch-detail .sch-ft-hint { margin-left: auto; }
+
+/* Termine: eine Zeile je Termin */
+:where(.sch-modal) .sch-date-list { display: flex; flex-direction: column; gap: 6px; }
+:where(.sch-modal) .sch-date { display: grid; grid-template-columns: 32px 134px 142px auto auto minmax(90px, 1fr) 26px; gap: 8px; align-items: center; padding: 6px 8px 6px 10px; border: 1px solid var(--color-border); border-left: 4px solid var(--slate); border-radius: 8px; background: var(--card-bg); }
+:where(.sch-modal) .sch-date.is-perf { border-left-color: var(--brand-gold); background: var(--brand-softer); }
+:where(.sch-modal) .sch-date.has-conflict { border-color: rgba(217,119,6,.45); border-left-color: var(--amber); }
+:where(.sch-modal) .sch-date-wd { font-size: 0.75rem; font-weight: 700; color: var(--color-text-secondary); }
+:where(.sch-modal) .sch-date-time { display: inline-flex; align-items: center; gap: 4px; }
+:where(.sch-modal) .sch-date-time .field-input { width: 92px; }
+:where(.sch-modal) .sch-date .field-input, :where(.sch-modal) .sch-date .field-select { height: 32px; padding: 0 6px; font-size: 13px; font-weight: 400; box-sizing: border-box; width: 100%; min-width: 0; }
+:where(.sch-modal) .sch-date .sch-check { font-size: 12.5px; }
+:where(.sch-modal) .sch-conflict { grid-column: 1 / -1; font-size: 0.78rem; color: var(--amber-text); padding: 2px 0 0; }
+:where(.sch-modal) .sch-dates-empty { padding: 4px 0; }
+:where(.sch-modal) .sch-date-add { gap: 6px; margin-top: 2px; }
+
+/* Gebühren als Raster */
+:where(.sch-modal) .sch-fees { display: flex; flex-direction: column; font-size: 0.86rem; }
+:where(.sch-modal) .sch-fee-row { display: grid; grid-template-columns: minmax(0, 1fr) 68px 30px 72px 84px 26px; gap: 6px; align-items: center; padding: 6px 0; border-bottom: 1px solid var(--color-border); }
+:where(.sch-modal) .sch-fee-head { padding: 0 0 4px; font-size: 0.68rem; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--color-text-muted); }
+:where(.sch-modal) .sch-fee-c { text-align: center; }
+:where(.sch-modal) .sch-fee-row.is-over .sch-fee-label { border-left: 3px solid var(--amber); padding-left: 8px; }
+:where(.sch-modal) .sch-fee-row .sch-fee-in { height: 30px; padding: 0 6px; font-size: 13px; width: 100%; min-width: 0; box-sizing: border-box; text-align: right; font-weight: 400; }
+:where(.sch-modal) .sch-fee-row .sch-fee-x { text-align: center; color: var(--color-text-muted); white-space: nowrap; font-size: 0.8rem; }
+:where(.sch-modal) .sch-fee-row.is-extra { grid-template-columns: minmax(0, 1fr) 30px 72px 84px 26px; }
+:where(.sch-modal) .sch-fee-row.is-extra .sch-fee-label { height: 30px; padding: 0 8px; font-size: 13px; width: 100%; min-width: 0; box-sizing: border-box; font-weight: 400; }
+:where(.sch-modal) .sch-fee-row.is-extra .sch-fee-in { grid-column: 3; }
+:where(.sch-modal) .sch-fee-row.is-extra > span:last-child { grid-column: 5; }
+:where(.sch-modal) .sch-fee-row.sch-fee-total { grid-template-columns: minmax(0, 1fr) auto 84px 26px; font-weight: 700; border-bottom: 0; border-top: 2px solid var(--color-border); padding-top: 8px; }
+:where(.sch-modal) .sch-fee-total .sch-money { font-size: 1rem; color: var(--color-primary); }
+
+/* Checkliste */
+:where(.sch-modal) .sch-cl-bar { margin-bottom: 10px; }
+:where(.sch-modal) .sch-cl-g { margin-bottom: 10px; }
+:where(.sch-modal) .sch-cl-gname { display: flex; justify-content: space-between; align-items: baseline; font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: var(--color-text-secondary); margin: 4px 0 2px; }
+:where(.sch-modal) .sch-cl-row { display: grid; grid-template-columns: minmax(0, 1fr) auto 124px; gap: 8px; align-items: center; padding: 2px 6px; margin: 0 -6px; border-radius: 6px; }
+:where(.sch-modal) .sch-cl-row:hover { background: rgba(71,85,105,.06); }
+:where(.sch-modal) .sch-cl-row .sch-check { white-space: normal; align-items: flex-start; line-height: 1.3; }
+:where(.sch-modal) .sch-cl-row .sch-check input { margin-top: 2px; }
+:where(.sch-modal) .sch-cl-row.is-done .sch-check > span { color: var(--color-text-muted); text-decoration: line-through; }
+/* Kommentar-Feld ruhig: nur sichtbar mit Inhalt, beim Überfahren oder im Fokus */
+:where(.sch-modal) .sch-cl-comment { height: 26px; padding: 0 8px; font-size: 12px; font-weight: 400; background: transparent; border-color: transparent; transition: opacity .12s, border-color .12s; }
+:where(.sch-modal) .sch-cl-row:not(.has-comment):not(:hover):not(:focus-within) .sch-cl-comment { opacity: 0; }
+:where(.sch-modal) .sch-cl-row:hover .sch-cl-comment, :where(.sch-modal) .sch-cl-row:focus-within .sch-cl-comment { background: var(--card-bg); border-color: var(--color-border); }
+:where(.sch-modal) .sch-cl-row.has-comment .sch-cl-comment { background: var(--card-bg); border-color: var(--color-border); }
+
+/* Dokumente und Verlauf */
+:where(.sch-modal) .sch-doc { display: flex; gap: 6px; align-items: center; padding: 6px 0; border-bottom: 1px solid var(--color-border); font-size: 0.85rem; }
+:where(.sch-modal) .sch-doc-main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+:where(.sch-modal) .sch-doc-name { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--color-text); font-weight: 500; }
+:where(.sch-modal) .sch-doc-kind { font-size: 0.66rem; font-weight: 700; padding: 1px 7px; border-radius: 999px; background: rgba(71,85,105,.12); color: var(--slate); white-space: nowrap; }
+:where(.sch-modal) .sch-doc-kind.k-signed { background: var(--green-bg); color: var(--green); }
+:where(.sch-modal) .sch-doc-kind.k-insurance { background: var(--blue-bg); color: var(--blue); }
+:where(.sch-modal) .sch-doc-kind.k-agreement { background: var(--purple-bg); color: var(--purple); }
+:where(.sch-modal) .sch-upload-row { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 10px; }
+:where(.sch-modal) .sch-log-add { display: flex; gap: 8px; margin-bottom: 8px; }
+:where(.sch-modal) .sch-log-add .field-input { flex: 1; height: 32px; font-size: 13px; }
+:where(.sch-modal) .sch-log-item { display: flex; gap: 8px; padding: 6px 0; border-bottom: 1px solid var(--color-border); }
+:where(.sch-modal) .sch-log-ic { flex: 0 0 18px; text-align: center; font-size: 13px; padding-top: 1px; }
+:where(.sch-modal) .sch-log-item > div { min-width: 0; }
+:where(.sch-modal) .sch-log-meta { font-size: 0.75rem; color: var(--color-text-secondary); }
+:where(.sch-modal) .sch-log-body { font-size: 0.85rem; white-space: pre-wrap; margin-top: 2px; }
+
+/* ============================================================
+   EINSTELLUNGEN
+   ============================================================ */
+:where(#scholars-module) .sch-settings { display: flex; flex-direction: column; gap: 14px; }
+:where(#scholars-module) .sch-set-card { padding: 16px 18px; margin: 0; }
+:where(#scholars-module) .sch-set-hd { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; margin-bottom: 10px; flex-wrap: wrap; }
+:where(#scholars-module) .sch-set-hd > div:first-child { flex: 1 1 420px; min-width: 0; }
+:where(#scholars-module) .sch-set-hd h3 { margin: 0 0 2px; font-size: 1.05rem; }
+:where(#scholars-module) .sch-set-acts { display: flex; gap: 8px; flex: 0 0 auto; }
+:where(#scholars-module) .sch-set-sub { font-weight: 700; font-size: 0.85rem; margin: 10px 0 6px; }
+:where(#scholars-module) .sch-section { border: 1px solid var(--color-border); border-radius: 8px; padding: 8px 10px; margin-bottom: 8px; }
+:where(#scholars-module) .sch-section-hd { display: flex; gap: 8px; align-items: center; margin-bottom: 6px; }
+:where(#scholars-module) .sch-section-hd .field-input { flex: 1; height: 34px; font-weight: 600; }
+:where(#scholars-module) .sch-section-tools button, :where(#scholars-module) .sch-clause button, :where(#scholars-module) .sch-cl-item button, :where(#scholars-module) .sch-cl-group-hd button { background: none; border: 0; cursor: pointer; color: var(--color-text-secondary); font-size: 14px; padding: 2px 6px; }
+:where(#scholars-module) .sch-section textarea, :where(#scholars-module) .sch-clause textarea { width: 100%; box-sizing: border-box; font-family: inherit; font-size: 13px; line-height: 1.45; padding: 8px 10px; }
+:where(#scholars-module) .sch-clause { display: grid; grid-template-columns: 24px 1fr 28px; gap: 6px; align-items: start; margin-bottom: 6px; }
+:where(#scholars-module) .sch-clause-n { font-weight: 700; padding-top: 8px; }
+:where(#scholars-module) .sch-fee-table .sch-inline { gap: 4px; white-space: nowrap; }
+:where(#scholars-module) .sch-fee-table .field-input { width: 84px; height: 32px; padding: 0 6px; font-size: 13px; flex: 0 0 auto; }
+:where(#scholars-module) .sch-fee-table .sch-narrow { width: 56px; }
+:where(#scholars-module) .sch-cl-group { border: 1px solid var(--color-border); border-radius: 8px; padding: 8px 10px; margin-bottom: 8px; display: flex; flex-direction: column; gap: 4px; }
+:where(#scholars-module) .sch-cl-group-hd { display: flex; gap: 6px; align-items: center; margin-bottom: 4px; }
+:where(#scholars-module) .sch-cl-group-hd .field-input { flex: 1; height: 32px; font-weight: 700; font-size: 13px; }
+:where(#scholars-module) .sch-cl-item { display: flex; gap: 6px; align-items: center; }
+:where(#scholars-module) .sch-cl-item .field-input { flex: 1; height: 30px; font-size: 13px; }
+
+@media (max-width: 1100px) {
+    .sch-modal.sch-detail .sch-body { grid-template-columns: 1fr; overflow-y: auto; }
+    .sch-modal.sch-detail .sch-main, .sch-modal.sch-detail .sch-side { overflow: visible; border-left: 0; }
+    :where(.sch-modal) .sch-date { grid-template-columns: 32px 134px 142px auto auto; }
+    :where(.sch-modal) .sch-date .sch-date-note { grid-column: 2 / 6; }
+    :where(.sch-modal) .sch-date .sch-icon-btn { grid-column: 1; grid-row: 2; }
+}
+@media (max-width: 800px) { .sch-modal.sch-detail { height: auto; max-height: 92vh; } #scholars-module #schSearch { width: 100%; } }
+
+:where(#scholars-module, .sch-modal) .sch-link { background: none; border: 0; padding: 0; color: var(--brand-deep, #7c3aed); text-decoration: underline; cursor: pointer; font: inherit; font-size: 0.82rem; }
+:where(#scholars-module, .sch-modal) tr.is-inactive td { color: var(--color-text-secondary); }
+:where(#scholars-module, .sch-modal) tr.is-inactive .sch-name { color: var(--color-text-secondary); font-weight: 500; }
+.sch-modal.sch-form { width: min(760px, calc(100vw - 32px)); max-height: 92vh; overflow-y: auto; }
+.sch-modal.sch-form.sch-small { width: min(560px, calc(100vw - 32px)); }
+:where(.sch-modal) .sch-csz { display: grid; grid-template-columns: minmax(0, 1fr) 64px 100px; gap: 6px; }
+:where(.sch-modal) .sch-csz .field-input { min-width: 0; }
+:where(.sch-modal) .sch-notes { resize: vertical; }
+:where(.sch-modal) .sch-picklist { display: flex; flex-direction: column; gap: 4px; max-height: 320px; overflow-y: auto; margin: 4px 0 8px; }
+:where(.sch-modal) .sch-pick { display: flex; flex-direction: column; align-items: flex-start; gap: 1px; width: 100%; text-align: left; padding: 7px 10px; border: 1px solid var(--color-border); border-radius: 8px; background: var(--color-bg); cursor: pointer; font: inherit; }
+:where(.sch-modal) .sch-pick:hover { background: var(--brand-soft, #f5f3ff); border-color: var(--brand-line, #c4b5fd); }
+.sch-modal.sch-compose { width: min(760px, calc(100vw - 32px)); }
+:where(#scholars-module) .sch-template { padding: 10px 0 4px; border-top: 1px dashed var(--color-border); }
+:where(#scholars-module) .sch-template:first-of-type { border-top: 0; }
+:where(.sch-modal) .sch-hd { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; flex-wrap: nowrap; }
+:where(.sch-modal) .sch-hd > div:first-child { flex: 1 1 auto; min-width: 0; }
+:where(.sch-modal) .sch-hd .sch-hd-actions { flex: 0 0 auto; }
+
+/* ---- Scholars-eigene Bausteine (der Teil oben ist 1:1 aus Patrons.css abgeleitet: pat- → sch-) ---- */
+:where(#scholars-module) #schProgram, :where(#scholars-module) #schSeason { width: 170px; flex: 0 0 auto; }
+:where(#scholars-module, .sch-modal) .sch-warn { color: var(--amber-text, #b45309); }
+:where(#scholars-module, .sch-modal) .ip-pill.sch-status-pill { font-size: 0.72rem; }
+:where(#scholars-module, .sch-modal) .ip-pill.tint-red { background: var(--color-error-bg, #fee2e2); color: var(--red, #b91c1c); }
+:where(.sch-modal) .sch-grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2px 14px; }
+:where(#scholars-module) .sch-grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2px 14px; }
+:where(.sch-modal) .sch-pay { min-height: 34px; align-items: center; }
+:where(.sch-modal) .sch-userlink { display: flex; align-items: center; gap: 8px; min-height: 36px; flex-wrap: wrap; }
+:where(.sch-modal) .sch-upload-btn { cursor: pointer; }
+:where(.sch-modal) .sch-lessons td { vertical-align: top; }
+.sch-modal.sch-detail { max-width: 1480px; }
+.sch-modal.sch-detail .sch-body { grid-template-columns: minmax(0, 1.8fr) minmax(340px, 1fr); }
+.sch-modal.sch-pdfview { width: calc(100vw - var(--sidebar-w, 0px) - 32px); max-width: 1200px; height: 92vh; display: flex; flex-direction: column; }
+:where(.sch-modal) .sch-pdf { flex: 1; width: 100%; border: 1px solid var(--color-border); border-radius: 8px; min-height: 400px; }
+/* Unterricht der Saison */
+:where(#scholars-module) .sch-les-head { padding: 12px 14px 4px; border-bottom: 1px solid var(--color-border); }
+:where(#scholars-module) .sch-les-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 10px; margin: 10px 0 12px; }
+:where(#scholars-module) .sch-les-card { display: flex; flex-direction: column; gap: 4px; padding: 10px 12px; border: 1px solid var(--color-border); border-left: 4px solid var(--green); border-radius: 8px; background: var(--card-bg); }
+:where(#scholars-module) .sch-les-card.is-behind { border-left-color: var(--amber); }
+:where(#scholars-module) .sch-les-card .btn { align-self: flex-start; margin-top: 4px; }
+:where(#scholars-module) .sch-les-nums { font-size: 0.9rem; }
+/* Einstellungen: Abschnitte mit Unterpunkt-Haken */
+:where(#scholars-module) .sch-section.is-sub { margin-left: 22px; border-left: 3px solid var(--brand-gold, #c9a227); }
+:where(#scholars-module) .sch-section-hd .sch-check { font-size: 12px; white-space: nowrap; }
+:where(#scholars-module) .sch-set-sub .sch-check { font-size: 13px; }
+@media (max-width: 1100px) { :where(.sch-modal) .sch-grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 700px) { :where(.sch-modal) .sch-grid-3, :where(#scholars-module) .sch-grid-3 { grid-template-columns: 1fr; } }

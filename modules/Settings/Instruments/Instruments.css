@@ -1,0 +1,97 @@
+/* /modules/Settings/Instruments/Instruments.css — Seite unter #instruments-module, Fenster unter .ins-modal (hängen am body).
+ * Aufbau wie Organ Recitals / Concerts (18.10.2026). Basis kommt zentral (module-layout.css: .toolbar-card/.data-table;
+ * components.css: .ip-pill, .ip-summary-*; main.css: .btn). Farben über Tokens (theme.css). */
+:where(#instruments-module, .ins-modal) [hidden] { display: none !important; }
+:where(#instruments-module, .ins-modal) .ins-empty { padding: 32px; text-align: center; color: var(--color-text-secondary); }
+:where(#instruments-module, .ins-modal) .ins-sub { font-size: 0.78rem; font-weight: 400; color: var(--color-text-secondary); }
+:where(#instruments-module, .ins-modal) .ins-muted { font-size: 0.82rem; color: var(--color-text-muted); padding: 6px 0; }
+:where(#instruments-module, .ins-modal) .ins-hint { font-size: 0.72rem; font-weight: 400; color: var(--color-text-muted); }
+:where(#instruments-module, .ins-modal) .ins-num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+:where(#instruments-module, .ins-modal) .ins-name { font-weight: 600; color: var(--color-text); }
+:where(#instruments-module, .ins-modal) .ins-day { font-weight: 600; color: var(--color-text); white-space: nowrap; }
+:where(#instruments-module, .ins-modal) .ip-pill.tint-gray { background: rgba(71,85,105,.12); color: var(--slate); }
+:where(#instruments-module, .ins-modal) .ins-table td { vertical-align: middle; }
+:where(#instruments-module, .ins-modal) .ins-row { cursor: pointer; }
+:where(#instruments-module, .ins-modal) .ins-clip { max-width: 260px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+/* Fälligkeit: überfällig rot, bald fällig gelb */
+:where(#instruments-module, .ins-modal) .ins-due-overdue { color: var(--red); }
+:where(#instruments-module, .ins-modal) .ins-due-due-soon { color: var(--amber-text); }
+:where(#instruments-module) .ins-row.is-overdue td:first-child { box-shadow: inset 3px 0 0 var(--red); }
+:where(#instruments-module) .ins-row.is-due-soon td:first-child { box-shadow: inset 3px 0 0 var(--amber); }
+
+/* ---- Seite ---- */
+#instruments-module .ins-summary { margin-bottom: 14px; }
+#instruments-module .ins-tile { text-align: left; font: inherit; }
+#instruments-module .toolbar-group { display: flex; flex-direction: row; align-items: center; gap: 8px; flex-wrap: wrap; }
+:where(#instruments-module) .toolbar-group .field-input, :where(#instruments-module) .toolbar-group .field-select { height: 34px; padding: 0 10px; font-size: 13px; box-sizing: border-box; }
+#instruments-module #insSearch { width: 260px; flex: 0 0 auto; }
+#instruments-module #insType { width: 160px; flex: 0 0 auto; }
+#instruments-module #insInactiveToggle.active { background: var(--color-primary); border-color: var(--color-primary); color: #fff; }
+
+/* ---- Fenster ---- */
+.ins-modal { padding: 20px; max-height: 92vh; overflow-y: auto; }
+.ins-modal.ins-detail { width: min(1100px, calc(100vw - 32px)); }
+.ins-modal.ins-small { width: min(720px, calc(100vw - 32px)); }
+:where(.ins-modal) .ins-hd { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 12px; flex-wrap: wrap; }
+:where(.ins-modal) .ins-hd-main { min-width: 0; }
+:where(.ins-modal) .ins-hd-actions { display: flex; gap: 10px; align-items: center; }
+:where(.ins-modal) .ins-title { font-size: 1.15rem; font-weight: 700; color: var(--color-primary); }
+.ins-modal .ins-x { width: 32px; height: 32px; border: 0; border-radius: 50%; background: rgba(71,85,105,.1); color: var(--color-text-secondary); font-size: 20px; line-height: 1; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; }
+.ins-modal .ins-x:hover { background: rgba(71,85,105,.18); color: var(--color-text); }
+/* Detail: links Stammdaten + Kosten, rechts Historie, Dokumente, Protokoll */
+.ins-modal.ins-detail .ins-cols { display: grid; grid-template-columns: minmax(0, 1fr) minmax(360px, 1.1fr); gap: 0 22px; }
+.ins-modal.ins-detail .ins-main, .ins-modal.ins-detail .ins-side { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+.ins-modal.ins-detail .ins-side { padding: 0 0 0 22px; border-left: 1px solid var(--color-border); }
+:where(.ins-modal) .ins-sec { margin-bottom: 4px; }
+:where(.ins-modal) .ins-sec-hd { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 8px; padding-bottom: 4px; border-bottom: 1px solid var(--color-border); }
+:where(.ins-modal) .ins-sec-hd h4 { margin: 0; font-size: 0.72rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--color-text-muted); }
+:where(.ins-modal) .ins-sec-hd .btn-sm { height: 28px; padding: 0 10px; font-size: 12.5px; }
+:where(.ins-modal) .ins-grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2px 14px; }
+:where(.ins-modal) .ins-field { display: flex; flex-direction: column; gap: 4px; font-size: 0.74rem; font-weight: 600; color: var(--color-text-secondary); margin-bottom: 8px; min-width: 0; }
+:where(.ins-modal) .ins-field .field-input, :where(.ins-modal) .ins-field .field-select { font-weight: 400; width: 100%; box-sizing: border-box; }
+:where(.ins-modal) .ins-field input.field-input, :where(.ins-modal) .ins-field select.field-select { height: 34px; padding: 0 10px; font-size: 13.5px; }
+:where(.ins-modal) .ins-field textarea.field-input { font-family: inherit; font-size: 13px; line-height: 1.4; padding: 7px 10px; resize: vertical; }
+:where(.ins-modal) .ins-field .us-input-preview { font-weight: 400; }
+:where(.ins-modal) .ins-wide { grid-column: 1 / -1; }
+:where(.ins-modal) .ins-check { display: inline-flex; gap: 6px; align-items: center; font-size: 13px; font-weight: 400; color: var(--color-text); white-space: nowrap; cursor: pointer; }
+:where(.ins-modal) .ins-field-check { align-self: end; margin-bottom: 16px; }
+:where(.ins-modal) .ins-unit { display: flex; align-items: center; gap: 0; }
+:where(.ins-modal) .ins-unit .field-input { border-radius: 8px 0 0 8px; text-align: right; font-variant-numeric: tabular-nums; }
+:where(.ins-modal) .ins-unit > span { height: 34px; padding: 0 9px; display: inline-flex; align-items: center; border: 1px solid var(--color-border); border-left: 0; border-radius: 0 8px 8px 0; background: var(--color-bg-subtle); color: var(--color-text-secondary); font-weight: 600; box-sizing: border-box; white-space: nowrap; }
+:where(.ins-modal) .ins-amt { display: flex; align-items: center; gap: 0; }
+:where(.ins-modal) .ins-amt > span { height: 34px; padding: 0 9px; display: inline-flex; align-items: center; border: 1px solid var(--color-border); border-right: 0; border-radius: 8px 0 0 8px; background: var(--color-bg-subtle); color: var(--color-text-secondary); font-weight: 600; box-sizing: border-box; }
+:where(.ins-modal) .ins-amt .field-input { border-radius: 0 8px 8px 0; text-align: right; font-variant-numeric: tabular-nums; }
+:where(.ins-modal) .ins-services td, :where(.ins-modal) .ins-services th, :where(.ins-modal) .ins-costs td, :where(.ins-modal) .ins-costs th { padding: 7px 8px; font-size: 0.85rem; }
+:where(.ins-modal) .ins-costs tr.is-current td { font-weight: 600; }
+:where(.ins-modal) .ins-costs tfoot th { text-align: left; border-top: 2px solid var(--color-border); font-size: 0.85rem; text-transform: none; letter-spacing: 0; color: var(--color-primary); font-weight: 700; }
+:where(.ins-modal) .ins-costs tfoot th.ins-num { text-align: right; }
+/* Dokumente wie Concerts */
+:where(.ins-modal) .ins-doc { display: flex; gap: 6px; align-items: center; padding: 6px 0; border-bottom: 1px solid var(--color-border); font-size: 0.85rem; }
+:where(.ins-modal) .ins-doc-main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+:where(.ins-modal) .ins-doc-name { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--color-text); font-weight: 500; }
+:where(.ins-modal) .ins-doc-kind { font-size: 0.66rem; font-weight: 700; padding: 1px 7px; border-radius: 999px; background: rgba(71,85,105,.12); color: var(--slate); white-space: nowrap; }
+:where(.ins-modal) .ins-doc-kind.k-contract { background: var(--purple-bg); color: var(--purple); }
+:where(.ins-modal) .ins-doc-kind.k-invoice { background: var(--amber-bg); color: var(--amber-text); }
+:where(.ins-modal) .ins-doc-kind.k-report { background: var(--blue-bg); color: var(--blue); }
+:where(.ins-modal) .ins-doc-kind.k-manual { background: var(--green-bg); color: var(--green); }
+:where(.ins-modal) .ins-icon-btn { display: inline-flex; align-items: center; justify-content: center; width: 26px; height: 26px; border: 0; border-radius: 6px; background: none; color: var(--color-text-muted); font-size: 13px; cursor: pointer; text-decoration: none; }
+:where(.ins-modal) .ins-icon-btn:hover { background: rgba(71,85,105,.1); color: var(--color-text); }
+:where(.ins-modal) .ins-upload-row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-top: 10px; }
+:where(.ins-modal) .ins-upload-row .field-select { height: 30px; padding: 0 8px; font-size: 12.5px; width: auto; }
+:where(.ins-modal) .ins-upload-row .btn-sm { height: 30px; padding: 0 10px; font-size: 12.5px; }
+:where(.ins-modal) .ins-log { max-height: 260px; overflow-y: auto; font-size: 0.85rem; }
+:where(.ins-modal) .ins-log-item { display: flex; gap: 8px; padding: 6px 0; border-bottom: 1px solid var(--color-border); }
+:where(.ins-modal) .ins-log-ic { flex: 0 0 18px; text-align: center; font-size: 13px; padding-top: 1px; }
+:where(.ins-modal) .ins-log-item > div { min-width: 0; }
+:where(.ins-modal) .ins-foot { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; align-items: center; }
+:where(.ins-modal) .ins-foot.ins-foot-tight { margin-top: 0; }
+:where(.ins-modal) .ins-foot .btn { height: 34px; padding: 0 14px; font-size: 13px; }
+
+@media (max-width: 860px) {
+    .ins-modal.ins-detail .ins-cols { grid-template-columns: 1fr; }
+    .ins-modal.ins-detail .ins-side { padding-left: 0; border-left: 0; }
+}
+@media (max-width: 760px) {
+    :where(.ins-modal) .ins-grid-2 { grid-template-columns: 1fr; }
+    #instruments-module #insSearch { width: 100%; }
+}

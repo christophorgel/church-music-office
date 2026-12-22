@@ -1,0 +1,154 @@
+/* ============================================================
+   Settings → Automations (SettingsAutomation.js)
+   Gescoped auf #settings-module; nur Tokens aus theme.css/main.css.
+   ============================================================ */
+
+:where(#settings-module) .sa-page { display: flex; flex-direction: column; gap: var(--space-lg); }
+:where(#settings-module) .sa-page [hidden] { display: none !important; }
+
+:where(#settings-module) .sa-summary { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); }
+:where(#settings-module) .sa-summary .ip-icon-chip svg { width: 18px; height: 18px; }
+
+:where(#settings-module) .sa-section-title {
+    margin: 0;
+    font-size: var(--fs-headline);
+    font-weight: var(--fw-headline);
+    color: var(--navy);
+}
+:where(#settings-module) .sa-section .toolbar-row { align-items: center; }
+:where(#settings-module) .sa-run-status { font-size: var(--fs-caption); color: var(--color-text-secondary); }
+:where(#settings-module) .sa-hint { margin: 0; font-size: var(--fs-caption); color: var(--color-text-secondary); }
+:where(#settings-module) .sa-empty {
+    padding: var(--space-lg);
+    text-align: center;
+    color: var(--color-text-muted);
+    background: var(--color-bg-elevated);
+    border: 1px dashed var(--color-border);
+    border-radius: var(--radius-lg);
+}
+
+/* Kompakte Felder: die globale input/textarea/select-Regel aus main.css (0,1,1) schlägt .field-input sonst */
+:where(#settings-module) .sa-page .field-input,
+:where(#settings-module) .sa-page .field-select {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 0.45rem 0.65rem;
+    font-size: 0.875rem;
+    border-width: 1px;
+    border-radius: var(--radius-sm);
+}
+
+/* ---- Entwurfs-Karten ---- */
+:where(#settings-module) .sa-drafts { display: flex; flex-direction: column; gap: var(--gap-grid); }
+:where(#settings-module) .sa-draft {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-sm);
+    padding: 14px 16px;
+    background: var(--color-bg-elevated);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+}
+:where(#settings-module) .sa-draft-hd { display: flex; flex-direction: column; gap: 4px; }
+:where(#settings-module) .sa-draft-title { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-sm); }
+:where(#settings-module) .sa-type { font-weight: 700; font-size: var(--fs-subheadline); color: var(--navy); }
+:where(#settings-module) .sa-draft-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 16px;
+    font-size: var(--fs-caption);
+    color: var(--color-text-secondary);
+}
+:where(#settings-module) .sa-draft .field-input { width: 100%; font-size: 0.9rem; font-weight: 600; }
+:where(#settings-module) .sa-subj-ro { font-weight: 600; color: var(--color-text); }
+:where(#settings-module) .sa-body {
+    min-height: 90px;
+    padding: 10px 12px;
+    background: var(--color-bg-subtle);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    font-size: 0.875rem;
+    line-height: 1.55;
+    color: var(--color-text);
+    overflow-wrap: anywhere;
+}
+:where(#settings-module) .sa-body:focus { outline: none; border-color: var(--color-primary); background: var(--color-bg-elevated); }
+:where(#settings-module) .sa-body.is-readonly { min-height: 0; background: var(--color-bg); }
+:where(#settings-module) .sa-body p { margin: 0 0 0.6em; }
+:where(#settings-module) .sa-body ul,
+:where(#settings-module) .sa-body ol { margin: 0 0 0.6em; padding-left: 1.4em; }
+:where(#settings-module) .sa-draft-ft {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: var(--space-sm);
+}
+:where(#settings-module) .sa-recips { flex: 1; min-width: 180px; font-size: var(--fs-caption); color: var(--color-text-secondary); }
+:where(#settings-module) .sa-recips summary { cursor: pointer; font-weight: 600; }
+:where(#settings-module) .sa-recip-list { display: flex; flex-wrap: wrap; gap: 4px 10px; margin-top: 6px; }
+:where(#settings-module) .sa-actions { display: flex; flex-wrap: wrap; gap: var(--space-sm); }
+:where(#settings-module) .sa-actions .btn { padding: 6px 12px; font-size: 0.8rem; }
+
+/* ---- Einstellungen ---- */
+:where(#settings-module) .sa-settings {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-md);
+    padding: var(--space-md);
+    background: var(--color-bg-elevated);
+    border: 1px solid var(--color-border-light);
+    border-radius: var(--radius-lg);
+}
+:where(#settings-module) .sa-settings-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: var(--space-md);
+}
+:where(#settings-module) .sa-fieldset {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin: 0;
+    padding: 12px 14px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    min-width: 0;
+}
+:where(#settings-module) .sa-fieldset legend {
+    padding: 0 6px;
+    font-size: var(--fs-caption2);
+    font-weight: var(--fw-caption2);
+    text-transform: uppercase;
+    letter-spacing: .04em;
+    color: var(--color-text-muted);
+}
+:where(#settings-module) .sa-fieldset .checkbox-inline { align-items: flex-start; }
+:where(#settings-module) .sa-fieldset .checkbox-inline input { margin-top: 2px; flex-shrink: 0; }
+:where(#settings-module) .sa-payroll { display: flex; align-items: flex-start; gap: var(--space-sm); }
+:where(#settings-module) .sa-fieldset .sa-num { width: 64px; min-width: 64px; text-align: center; }
+:where(#settings-module) .sa-fieldset .sa-style { resize: vertical; font-family: inherit; line-height: 1.45; }
+:where(#settings-module) .sa-status { margin: 0 0 0 24px; font-size: var(--fs-caption); }
+:where(#settings-module) .sa-status.is-ok { color: var(--color-success); }
+:where(#settings-module) .sa-status.is-warn { color: var(--color-warning); font-weight: 600; }
+:where(#settings-module) .sa-settings-actions { display: flex; justify-content: flex-end; }
+
+/* Payroll-Erinnerung (seit 30.09.2026) */
+:where(#settings-module) .sa-pr-status { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding: 10px 14px; border-radius: 8px; margin: 10px 0; font-weight: 600; }
+:where(#settings-module) .sa-pr-status.is-off { background: #f1f5f9; color: #475569; }
+:where(#settings-module) .sa-pr-status.is-on { background: #dcfce7; color: #166534; }
+:where(#settings-module) .sa-pr-warn { margin: 6px 0; padding: 8px 12px; border-radius: 6px; background: #fef3c7; color: #92400e; font-size: 0.85rem; }
+:where(#settings-module) .sa-pr-grid { display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-start; margin: 10px 0; }
+:where(#settings-module) .sa-pr-grid .field-group { display: flex; flex-direction: column; gap: 4px; font-size: 0.8rem; font-weight: 600; color: var(--color-text-secondary); min-width: 170px; }
+:where(#settings-module) .sa-pr-next { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 8px 16px; flex: 1 1 420px; }
+:where(#settings-module) .sa-pr-next div { display: flex; flex-direction: column; gap: 2px; }
+:where(#settings-module) .sa-pr-next span { font-size: 0.75rem; color: var(--color-text-secondary); }
+:where(#settings-module) .sa-pr-recips { margin: 10px 0; }
+:where(#settings-module) .sa-pr-recips summary { cursor: pointer; font-weight: 600; margin-bottom: 6px; }
+:where(#settings-module) .sa-pr-missing td { color: #b91c1c; }
+:where(#settings-module) .sa-pr-sample { margin: 12px 0; border: 1px solid var(--color-border); border-radius: 8px; overflow: hidden; }
+:where(#settings-module) .sa-pr-sample-head, :where(#settings-module) .sa-pr-subject { padding: 8px 12px; font-size: 0.85rem; border-bottom: 1px solid var(--color-border); }
+:where(#settings-module) .sa-pr-subject { font-weight: 600; }
+:where(#settings-module) .sa-pr-frame { width: 100%; height: 420px; border: 0; background: #fff; display: block; }
+:where(#settings-module) .sa-pr-actions { display: flex; gap: 10px; flex-wrap: wrap; }

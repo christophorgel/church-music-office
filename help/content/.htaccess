@@ -1,0 +1,4 @@
+# The Markdown sources of the user manual. Read by api/help-lib.php, never served.
+# Apache only. nginx does not read this file: there, deny the folder in the server configuration
+#   location ^~ /help/content/ { deny all; }
+Require all denied

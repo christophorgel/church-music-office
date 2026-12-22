@@ -1,0 +1,110 @@
+{
+    "version": 1,
+    "name": "lauds",
+    "modalTitle": "Lauds",
+    "prefix": "lauds",
+    "serviceTypeCode": 18,
+    "options": [],
+    "sections": [
+        {
+            "id": "sec_music",
+            "title": "Music Selection",
+            "columns": 2,
+            "flow": "row",
+            "collapsible": false,
+            "fields": [
+                {
+                    "id": "LaudsIntroduction",
+                    "type": "music-select",
+                    "registryKey": "LaudsIntroduction",
+                    "label": "Introduction",
+                    "dbKey": "LaudsIntroduction",
+                    "column": 0
+                },
+                {
+                    "id": "HymnOpen",
+                    "type": "music-select",
+                    "registryKey": "HymnOpen",
+                    "label": "Opening Hymn",
+                    "dbKey": "Opening Hymn",
+                    "column": 0
+                },
+                {
+                    "id": "LaudsPsalm1",
+                    "type": "music-select",
+                    "registryKey": "LaudsPsalm1",
+                    "label": "1st Psalm",
+                    "dbKey": "LaudsPsalm1",
+                    "column": 0
+                },
+                {
+                    "id": "LaudsPsalm2",
+                    "type": "music-select",
+                    "registryKey": "LaudsPsalm2",
+                    "label": "2nd Psalm",
+                    "dbKey": "LaudsPsalm2",
+                    "column": 0
+                },
+                {
+                    "id": "LaudsCanticle",
+                    "type": "music-select",
+                    "registryKey": "LaudsCanticle",
+                    "label": "Canticle",
+                    "dbKey": "LaudsCanticle",
+                    "column": 0
+                }
+            ]
+        },
+        {
+            "id": "sec_readings",
+            "title": "Readings",
+            "columns": 1,
+            "collapsible": false,
+            "isReadingsSidebar": true,
+            "hidePsalmText": true,
+            "hideGospelVerse": true,
+            "hideReadingNumber": true,
+            "fields": []
+        },
+        {
+            "id": "sec_notes",
+            "title": "Notes",
+            "columns": 1,
+            "collapsible": false,
+            "fields": [
+                {
+                    "id": "Bemerkung",
+                    "type": "textarea",
+                    "label": "Notes",
+                    "dbKey": "Bemerkung",
+                    "column": 0
+                }
+            ]
+        }
+    ],
+    "behaviors": [
+        {
+            "name": "choir-multiselect",
+            "position": "header",
+            "adminOnly": true,
+            "params": {
+                "showWarmUp": false
+            }
+        },
+        {
+            "name": "download-all",
+            "position": "footer"
+        },
+        {
+            "name": "cantor-email",
+            "position": "footer"
+        },
+        {
+            "name": "readings-section"
+        },
+        {
+            "name": "choir-suggestions"
+        }
+    ],
+    "defaults": []
+}

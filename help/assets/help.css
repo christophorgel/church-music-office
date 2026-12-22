@@ -1,0 +1,272 @@
+/**
+ * help.css: the user manual (help/index.php).
+ *
+ * A reading surface, not an app screen: one column of text about 70 characters wide, sections on
+ * the left, "On this page" on the right. Colors and radii are the tokens of styles/theme.css,
+ * so the manual carries the brand color of the instance. The manual is not zoomed like the app
+ * (styles/ui-zoom.css), body text is a plain 16px.
+ */
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: 76px; }
+
+body.help {
+  margin: 0;
+  background: var(--page-bg);
+  color: var(--color-text);
+  font-family: var(--font-ui);
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+.help a { color: var(--blue); text-underline-offset: 2px; }
+.help a:visited { color: var(--purple); }
+.help :focus-visible { outline: 2px solid var(--brand-dark); outline-offset: 2px; border-radius: 4px; }
+.help ::selection { background: var(--brand-gold-18); }
+
+.help-visually-hidden {
+  position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+.help-skip {
+  position: absolute; left: 8px; top: -60px; z-index: 30;
+  padding: 8px 12px; background: var(--card-bg); border-radius: var(--radius-chip);
+}
+.help-skip:focus { top: 8px; }
+
+/* ── Masthead ─────────────────────────────────────────────── */
+.help-masthead {
+  position: sticky; top: 0; z-index: 20;
+  display: flex; align-items: center; gap: 16px;
+  min-height: 58px; padding: 10px 20px;
+  background: var(--card-bg);
+  border-bottom: 1px solid var(--hairline);
+}
+.help-brand { display: flex; align-items: center; gap: 10px; text-decoration: none; min-width: 0; }
+.help a.help-brand, .help a.help-brand:visited { color: var(--navy); }
+.help-logo {
+  flex: 0 0 auto; width: 38px; height: 38px;
+  display: flex; align-items: center; justify-content: center;
+  background: var(--brand-gold); border-radius: var(--radius-logo); overflow: hidden;
+}
+.logo-plain .help-logo { background: var(--card-bg); }
+.help-logo img { width: 30px; height: 30px; object-fit: contain; }
+.help-brand-text { display: flex; flex-direction: column; line-height: 1.2; min-width: 0; }
+.help-church { font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.help-manual { font-size: 13px; color: var(--slate); }
+
+.help-search { position: relative; flex: 1 1 auto; max-width: 460px; margin-left: auto; }
+.help-search input {
+  width: 100%; min-height: 40px; padding: 8px 12px;
+  font: inherit; color: inherit;
+  background: var(--nested-bg);
+  border: 1px solid var(--hairline); border-radius: var(--radius-nested);
+}
+.help-search input:focus { background: var(--card-bg); border-color: var(--brand-gold); }
+.help-search-results {
+  position: absolute; left: 0; right: 0; top: calc(100% + 6px);
+  max-height: min(70vh, 480px); overflow-y: auto;
+  background: var(--card-bg);
+  border: 1px solid var(--hairline); border-radius: var(--radius-card);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, .08), 0 2px 4px rgba(0, 0, 0, .04);
+}
+.help-search-results a {
+  display: block; padding: 10px 14px; text-decoration: none;
+  border-bottom: 1px solid var(--hairline);
+}
+.help .help-search-results a, .help .help-search-results a:visited { color: var(--color-text); }
+.help-search-results a:last-child { border-bottom: 0; }
+.help-search-results a[aria-selected="true"], .help-search-results a:hover { background: var(--color-bg-hover); }
+.help-search-results strong { display: block; color: var(--navy); }
+.help-search-results small { display: block; font-size: 13px; color: var(--slate); }
+.help-search-message { margin: 0; padding: 12px 14px; color: var(--slate); }
+.help-search-message button {
+  font: inherit; color: var(--blue); background: none; border: 0; padding: 0;
+  text-decoration: underline; cursor: pointer;
+}
+
+.help-back { flex: 0 0 auto; white-space: nowrap; }
+
+/* ── Columns ──────────────────────────────────────────────── */
+.help-layout {
+  display: grid;
+  grid-template-columns: 240px minmax(0, 1fr);
+  gap: 0 32px;
+  max-width: 1240px; margin: 0 auto; padding: 24px 20px 64px;
+}
+
+.help-sidebar { align-self: start; position: sticky; top: 82px; max-height: calc(100vh - 100px); overflow-y: auto; }
+.help-sections, .help-sections ul { list-style: none; margin: 0; padding: 0; }
+.help-sections > li { margin-bottom: 2px; }
+.help-sections a {
+  display: block; padding: 7px 10px; border-radius: var(--radius-chip);
+  text-decoration: none; line-height: 1.35;
+}
+.help .help-sections a, .help .help-sections a:visited { color: var(--color-text); }
+.help-sections a:hover { background: var(--color-bg-hover); }
+.help-sections > li > a { font-weight: 600; }
+.help .help-sections a[aria-current="page"] { background: var(--color-bg-active); color: var(--brand-deep); }
+.help-sections ul { margin: 2px 0 8px 10px; padding-left: 8px; border-left: 1px solid var(--hairline); }
+.help-sections ul a { font-size: 15px; }
+.help-filter { margin: 16px 10px 0; font-size: 13px; color: var(--slate); }
+
+.help-main {
+  display: grid;
+  grid-template-columns: minmax(0, 70ch) 200px;
+  gap: 0 40px;
+  align-content: start;
+  background: var(--card-bg);
+  border-radius: var(--radius-card);
+  padding: 28px 32px 32px;
+}
+.help-main > * { grid-column: 1; }
+.help-main > .help-toc {
+  grid-column: 2; grid-row: 1 / span 12;
+  align-self: start; position: sticky; top: 82px;
+  font-size: 14px;
+}
+.help-toc ul { list-style: none; margin: 0; padding: 0 0 0 12px; border-left: 1px solid var(--hairline); }
+.help-toc li { margin: 6px 0; line-height: 1.35; }
+.help-toc a { text-decoration: none; }
+.help .help-toc a, .help .help-toc a:visited { color: var(--slate); }
+.help-toc a:hover { text-decoration: underline; }
+
+/* The headings of the two collapsible lists. On a wide screen they are plain labels. */
+.help-disclosure {
+  display: block; width: 100%; margin: 0 0 8px; padding: 0;
+  font: inherit; font-size: 11px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase;
+  text-align: left; color: var(--slate);
+  background: none; border: 0; cursor: default;
+}
+.help-sidebar .help-disclosure { padding: 0 10px; }
+
+/* ── Text ─────────────────────────────────────────────────── */
+.help-breadcrumb { font-size: 14px; color: var(--slate); margin-bottom: 6px; }
+.help-main h1 { margin: 0 0 6px; font-size: 28px; line-height: 1.2; color: var(--navy); }
+.help-summary { margin: 0 0 20px; font-size: 18px; line-height: 1.45; color: var(--slate); }
+.help-note {
+  margin: 0 0 20px; padding: 10px 14px; font-size: 14px;
+  background: var(--brand-softer); border: 1px solid var(--brand-line); border-radius: var(--radius-nested);
+}
+
+.help-main h2 { margin: 34px 0 8px; font-size: 21px; line-height: 1.25; color: var(--navy); }
+.help-main h3 { margin: 26px 0 6px; font-size: 17px; line-height: 1.3; color: var(--navy); }
+.help-article > :first-child { margin-top: 0; }
+.help-article p, .help-article ul, .help-article ol { margin: 0 0 14px; }
+.help-article li { margin-bottom: 4px; }
+.help-article li > ul, .help-article li > ol { margin: 4px 0 6px; }
+.help-article img { max-width: 100%; height: auto; border: 1px solid var(--hairline); border-radius: var(--radius-nested); }
+.help-article code {
+  padding: 1px 5px; font-size: 14px;
+  background: var(--nested-bg); border-radius: 4px;
+}
+.help-article blockquote {
+  margin: 0 0 14px; padding: 10px 14px;
+  background: var(--brand-softer); border: 1px solid var(--brand-line); border-radius: var(--radius-nested);
+}
+.help-article blockquote > :last-child { margin-bottom: 0; }
+.help-table { overflow-x: auto; margin: 0 0 14px; }
+.help-table table { border-collapse: collapse; min-width: 100%; font-size: 15px; }
+.help-table th, .help-table td { padding: 8px 12px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--hairline); }
+.help-table th { background: var(--nested-bg); color: var(--navy); font-weight: 600; white-space: nowrap; }
+
+/* What this church adds to a page (api/help-notes-lib.php), above the text of the page. */
+.help-church-note {
+  margin: 0 0 22px; padding: 14px 16px;
+  background: var(--brand-softer); border: 1px solid var(--brand-line); border-radius: var(--radius-nested);
+}
+.help-church-note.is-empty { padding: 0; background: none; border: 0; }
+.help-main .help-church-note-title { margin: 0 0 6px; font-size: 15px; font-weight: 700; color: var(--brand-deep); }
+.help-church-note-body > :first-child { margin-top: 0; }
+.help-church-note-body > :last-child { margin-bottom: 0; }
+.help-church-note-body p, .help-church-note-body ul, .help-church-note-body ol { margin: 0 0 10px; }
+.help-church-note-edited { margin: 8px 0 0; font-size: 13px; color: var(--slate); }
+.help-church-note-actions { display: flex; align-items: center; gap: 12px; margin: 10px 0 0; }
+.help-church-note.is-empty .help-church-note-actions { margin: 0; }
+.help-church-note button {
+  min-height: 36px; padding: 6px 14px;
+  font: inherit; font-size: 14px; font-weight: 600; color: var(--navy);
+  background: var(--card-bg); border: 1px solid var(--hairline); border-radius: var(--radius-chip); cursor: pointer;
+}
+.help-church-note button:hover { background: var(--color-bg-hover); }
+.help-church-note button:disabled { opacity: .6; cursor: default; }
+.help-church-note .help-note-save { color: #fff; background: var(--navy); border-color: var(--navy); }
+.help-church-note .help-note-save:hover { background: var(--color-primary-light); }
+.help-church-note .help-note-delete, .help-church-note .help-note-yes, .help-church-note .help-lost-note-delete { color: var(--red); }
+.help-note-label { display: block; margin: 0 0 6px; font-weight: 600; }
+.help-note-text {
+  display: block; width: 100%; padding: 10px 12px;
+  font: inherit; line-height: 1.5; color: var(--color-text);
+  background: var(--card-bg); border: 1px solid var(--hairline); border-radius: var(--radius-chip); resize: vertical;
+}
+.help-note-hint { margin: 6px 0 0; font-size: 13px; color: var(--slate); }
+.help-note-preview { margin: 12px 0 0; padding: 10px 12px; background: var(--card-bg); border: 1px dashed var(--brand-line); border-radius: var(--radius-chip); }
+.help-note-buttons, .help-note-confirm { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 12px 0 0; }
+.help-note-buttons .help-note-delete { margin-left: auto; }
+.help-note-status { margin: 8px 0 0; font-size: 14px; color: var(--slate); }
+.help-note-status:empty { display: none; }
+
+/* Words filled in for this church (api/help-live.php): a setting's current value, a list. */
+.help-live { white-space: nowrap; }
+strong.help-live { padding: 1px 6px; font-weight: 600; background: var(--brand-soft); border-radius: 4px; cursor: help; }
+.help-live.is-missing, .help-live.is-empty { color: var(--slate); font-style: italic; white-space: normal; }
+.help-live-table th { width: 30%; }
+
+/* A list of pages with one line each: home, section pages, "page not found". Text, not cards. */
+.help-index { list-style: none; margin: 0 0 14px; padding: 0; }
+.help-index li { padding: 10px 0; border-bottom: 1px solid var(--hairline); }
+.help-index li:last-child { border-bottom: 0; }
+.help-index a { font-weight: 600; }
+.help-index span { display: block; color: var(--slate); }
+
+.help-pager { display: flex; justify-content: space-between; gap: 16px; margin-top: 36px; padding-top: 18px; border-top: 1px solid var(--hairline); }
+.help-pager a { display: block; max-width: 48%; text-decoration: none; font-weight: 600; }
+.help-pager a span { display: block; font-size: 12px; font-weight: 400; color: var(--slate); }
+.help-pager .help-next { margin-left: auto; text-align: right; }
+.help-for { margin: 18px 0 0; font-size: 13px; color: var(--slate); }
+
+/* ── Narrow: tablets in portrait and phones ───────────────── */
+@media (max-width: 1100px) {
+  .help-main { grid-template-columns: minmax(0, 70ch); }
+  .help-main > .help-toc { grid-column: 1; grid-row: auto; position: static; margin-bottom: 18px; }
+}
+
+@media (max-width: 860px) {
+  .help-masthead { flex-wrap: wrap; gap: 10px 12px; padding: 10px 14px; }
+  .help-search { order: 3; flex-basis: 100%; max-width: none; }
+  .help-back { margin-left: auto; padding: 10px 0; }
+  html { scroll-padding-top: 16px; }
+  .help-masthead { position: static; }
+
+  .help-layout { grid-template-columns: minmax(0, 1fr); padding: 14px 14px 48px; }
+  .help-sidebar { position: static; max-height: none; margin-bottom: 14px; padding: 6px; background: var(--card-bg); border-radius: var(--radius-card); }
+  .help-main { padding: 20px 18px 24px; }
+  .help-main h1 { font-size: 24px; }
+  .help-sections a, .help-toc a { padding-top: 11px; padding-bottom: 11px; }
+  .help-toc li { margin: 0; }
+  .help-toc a { display: block; }
+
+  /* The two lists fold away behind their headings (only when the script runs). */
+  .js .help-disclosure {
+    min-height: 44px; margin: 0; padding: 0 10px;
+    font-size: 15px; letter-spacing: 0; text-transform: none; color: var(--navy);
+    cursor: pointer;
+  }
+  .js .help-disclosure::after { content: '▾'; float: right; }
+  .js .help-disclosure[aria-expanded="true"]::after { content: '▴'; }
+  .js .help-disclosure[aria-expanded="false"] + .help-disclosure-body { display: none; }
+  .help-main > .help-toc { padding: 2px; background: var(--nested-bg); border-radius: var(--radius-nested); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
+
+@media print {
+  .help-masthead, .help-sidebar, .help-toc, .help-pager, .help-skip, .help-church-note-actions { display: none; }
+  body.help { background: #fff; font-size: 12pt; }
+  .help-layout { display: block; max-width: none; padding: 0; }
+  .help-main { display: block; padding: 0; }
+  .help a, .help a:visited { color: inherit; }
+}

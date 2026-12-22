@@ -1,0 +1,4 @@
+{
+    "_comment": "Files that broke the time rules (scripts/tests/test-time-rules.mjs) when the check began, with how many lines. It only shrinks: convert a file to the parish helpers (src/core/parish-time.js, the church_* functions in api/env-loader.php), then lower or remove its entry (--update). Never add to it. (Counted once more when the rules were tightened before the check went in, 2026-10-16.)",
+    "files": {}
+}

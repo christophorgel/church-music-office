@@ -1,0 +1,96 @@
+/* /modules/Settings/OrgChart/OrgChart.css — Organigramm (Seitenrand/Toolbar: styles/module-layout.css) */
+:where(#orgchart-module) .org-canvas {
+    position: relative; display: flex; flex-direction: column; align-items: center; gap: 56px;
+    padding: 28px 20px 36px; background: #fff; border: 1px solid #e2e8f0; border-radius: 14px;
+    background-image: radial-gradient(#eef2f7 1px, transparent 1px); background-size: 18px 18px;
+    overflow-x: auto;
+}
+:where(#orgchart-module) .org-empty { color: #94a3b8; padding: 40px; }
+
+/* Linien liegen hinter den Karten */
+:where(#orgchart-module) .org-lines { position: absolute; left: 0; top: 0; pointer-events: none; z-index: 0; overflow: visible; }
+:where(#orgchart-module) .org-lines path { fill: none; stroke: #cbd5e1; stroke-width: 2; stroke-linecap: round; }
+:where(#orgchart-module) .org-lines .org-arrows path { stroke: #94a3b8; }
+:where(#orgchart-module) .org-lines marker path { fill: #94a3b8; stroke: none; }
+:where(#orgchart-module) .org-lines path.org-also { stroke: #94a3b8; stroke-dasharray: 6 5; }
+:where(#orgchart-module) .org-card.org-spacer { visibility: hidden; padding: 0; border: 0; box-shadow: none; }
+
+:where(#orgchart-module) .org-tier { position: relative; z-index: 1; display: flex; justify-content: center; gap: 28px; flex-wrap: nowrap; }
+:where(#orgchart-module) .org-tier.has-beside { gap: 72px; }
+
+/* ── Karten ── */
+:where(#orgchart-module) .org-card {
+    position: relative; width: 230px; box-sizing: border-box; padding: 16px 14px 14px; text-align: center;
+    background: #fff; border: 1px solid #e2e8f0; border-radius: 14px;
+    box-shadow: 0 1px 2px rgb(15 23 42 / .05), 0 6px 18px rgb(15 23 42 / .06);
+    display: flex; flex-direction: column; align-items: center; gap: 4px;
+}
+:where(#orgchart-module) .org-card::before {
+    content: ''; position: absolute; left: 14px; right: 14px; top: 0; height: 3px; border-radius: 0 0 3px 3px; background: var(--brand-gold);
+}
+:where(#orgchart-module) .org-name { font-weight: 700; color: #0f172a; font-size: 0.98rem; margin-top: 6px; }
+:where(#orgchart-module) .org-titles { display: flex; flex-direction: column; gap: 2px; }
+:where(#orgchart-module) .org-title { font-size: 0.68rem; font-weight: 600; letter-spacing: .5px; text-transform: uppercase; color: var(--brand-deep); line-height: 1.35; }
+:where(#orgchart-module) .org-tags { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px; margin-top: 6px; }
+:where(#orgchart-module) .org-sl-tag { font-size: 0.68rem; font-weight: 600; padding: 2px 8px; border-radius: 999px;
+    color: var(--vc); background: color-mix(in srgb, var(--vc) 12%, #fff); border: 1px solid color-mix(in srgb, var(--vc) 35%, #fff);
+}
+:where(#orgchart-module) .org-contact { display: flex; gap: 6px; margin-top: 8px; }
+:where(#orgchart-module) .org-contact a {
+    display: inline-flex; align-items: center; justify-content: center; width: 26px; height: 26px; border-radius: 50%;
+    background: #f1f5f9; color: #475569; text-decoration: none; font-size: 0.8rem;
+}
+:where(#orgchart-module) .org-contact a:hover { background: var(--brand-soft); color: var(--brand-deep); }
+
+/* Pastor: dunkel, Music Director: Gold */
+:where(#orgchart-module) .org-accent-parish { background: #1e293b; border-color: #1e293b; }
+:where(#orgchart-module) .org-accent-parish::before { background: var(--brand-mid); }
+:where(#orgchart-module) .org-accent-parish .org-name { color: #fff; }
+:where(#orgchart-module) .org-accent-parish .org-title { color: var(--brand-mid2); }
+:where(#orgchart-module) .org-accent-parish .org-avatar { box-shadow: 0 0 0 3px #1e293b, 0 0 0 5px var(--brand-mid); }
+:where(#orgchart-module) .org-accent-parish .org-contact a { background: rgb(255 255 255 / .1); color: #e2e8f0; }
+:where(#orgchart-module) .org-accent-brand { width: 260px; background: var(--brand-cream); border-color: var(--brand-mid2); }
+:where(#orgchart-module) .org-accent-brand::before { left: 0; right: 0; height: 5px; border-radius: 14px 14px 0 0; }
+:where(#orgchart-module) .org-accent-brand .org-name { font-size: 1.08rem; }
+:where(#orgchart-module) .org-accent-brand .org-avatar { box-shadow: 0 0 0 3px var(--brand-cream), 0 0 0 5px var(--brand-gold); }
+
+/* Pfarrei-Leitung neben dem Pastor: hell, Schiefer-Akzent */
+:where(#orgchart-module) .org-accent-parishstaff::before { background: #475569; }
+:where(#orgchart-module) .org-accent-parishstaff .org-title { color: #334155; }
+:where(#orgchart-module) .org-accent-parishstaff .org-avatar { background: #f1f5f9; color: #334155; }
+
+/* ── Avatare ── */
+:where(#orgchart-module) .org-avatar {
+    display: inline-flex; align-items: center; justify-content: center; flex: none; border-radius: 50%; object-fit: cover;
+    background: var(--brand-soft); color: var(--brand-deep); font-weight: 700; letter-spacing: .5px;
+}
+:where(#orgchart-module) .org-av-lg { width: 58px; height: 58px; font-size: 1.05rem; box-shadow: 0 0 0 3px #fff, 0 0 0 4px var(--brand-line); }
+:where(#orgchart-module) .org-av-sm { width: 28px; height: 28px; font-size: 0.66rem; }
+:where(#orgchart-module) .org-avatar.is-vacant { background: #f1f5f9; color: #94a3b8; }
+
+/* ── Bänder der Gruppen (Section Leaders, Cantors) ── */
+:where(#orgchart-module) .org-bands { position: relative; z-index: 1; align-self: stretch; display: flex; flex-wrap: wrap; gap: 18px; align-items: flex-start; }
+:where(#orgchart-module) .org-band {
+    position: relative; flex: 1 1 240px; min-width: 0; box-sizing: border-box;
+    background: var(--brand-softer); border: 1px solid var(--brand-line); border-radius: 16px; padding: 14px 18px 18px;
+}
+:where(#orgchart-module) .org-band.is-wide { flex: 4 1 560px; }
+:where(#orgchart-module) .org-list { display: flex; flex-direction: column; gap: 6px; background: #fff; border: 1px solid #e2e8f0; border-top: 3px solid #94a3b8; border-radius: 12px; padding: 10px; }
+:where(#orgchart-module) .org-band-hd { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: center; gap: 4px 10px; margin-bottom: 12px; }
+:where(#orgchart-module) .org-band-hd h3 { margin: 0; font-size: 0.8rem; letter-spacing: .8px; text-transform: uppercase; color: var(--brand-deep); }
+:where(#orgchart-module) .org-band-hd span { font-size: 0.78rem; color: #64748b; }
+:where(#orgchart-module) .org-voices { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; }
+:where(#orgchart-module) .org-voice { background: #fff; border: 1px solid #e2e8f0; border-top: 3px solid var(--vc); border-radius: 12px; padding: 10px; display: flex; flex-direction: column; gap: 6px; }
+:where(#orgchart-module) .org-voice-hd { font-size: 0.7rem; font-weight: 700; letter-spacing: .6px; text-transform: uppercase; color: var(--vc); margin-bottom: 2px; }
+:where(#orgchart-module) .org-chip { display: flex; align-items: center; gap: 8px; padding: 5px 8px; border-radius: 9px; background: #f8fafc; }
+:where(#orgchart-module) .org-chip .org-avatar { background: color-mix(in srgb, var(--vc) 14%, #fff); color: var(--vc); }
+:where(#orgchart-module) .org-chip-name { flex: 1; min-width: 0; font-size: 0.85rem; font-weight: 600; color: #0f172a; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+:where(#orgchart-module) .org-chip-voice { font-size: 0.66rem; font-weight: 700; color: var(--vc); }
+:where(#orgchart-module) .org-chip-role { font-size: 0.6rem; font-weight: 700; text-transform: uppercase; letter-spacing: .4px; padding: 1px 6px; border-radius: 999px; background: var(--brand-gold-18); color: var(--brand-deep); }
+:where(#orgchart-module) .org-chip.is-staff { outline: 1px dashed var(--brand-mid2); outline-offset: -1px; }
+:where(#orgchart-module) .org-chip-empty { color: #cbd5e1; font-size: 0.85rem; padding: 4px 8px; }
+
+@media (max-width: 900px) {
+    :where(#orgchart-module) .org-tier { flex-wrap: wrap; }
+    :where(#orgchart-module) .org-card.org-spacer { display: none; }
+}

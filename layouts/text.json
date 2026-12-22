@@ -1,0 +1,72 @@
+{
+    "version": 1,
+    "mode": "archive",
+    "name": "text",
+    "modalTitle": "Text",
+    "badge": "Text",
+    "categoryId": 10,
+    "headerGradient": "#4d22b3, #874efe",
+    "accentColor": "#2196F3",
+    "modalWidth": "1100px",
+    "modalMaxHeight": "96vh",
+    "previewColumn": true,
+    "hasPreferred": true,
+    "allowedFileTypes": [
+        "Text"
+    ],
+    "sections": [
+        {
+            "id": "sec_main",
+            "fields": [
+                {
+                    "id": "Title",
+                    "type": "archive-title",
+                    "dbKey": "Title",
+                    "label": "Title",
+                    "row": 999,
+                    "rowColumns": 1,
+                    "columnInRow": 0,
+                    "column": 0
+                },
+                {
+                    "id": "ComposerID",
+                    "type": "archive-composer",
+                    "dbKey": "ComposerID",
+                    "label": "Composer",
+                    "row": 999,
+                    "rowColumns": 1,
+                    "columnInRow": 0,
+                    "column": 0
+                },
+                {
+                    "id": "Opus",
+                    "type": "archive-opus",
+                    "row": 1000,
+                    "rowColumns": 1,
+                    "columnInRow": 0,
+                    "dbKey": "Opus"
+                }
+            ]
+        }
+    ],
+    "behaviors": [
+        {
+            "name": "archive-documents"
+        },
+        "archive-preferred",
+        {
+            "name": "archive-pdf-preview",
+            "params": {
+                "fileTypes": [
+                    "Text Sheet",
+                    "Text"
+                ],
+                "target": "column"
+            }
+        }
+    ],
+    "defaults": [],
+    "hasTags": false,
+    "hasLinks": false,
+    "hasDuration": false
+}

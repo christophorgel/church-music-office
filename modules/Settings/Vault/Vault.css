@@ -1,0 +1,43 @@
+/* /modules/Settings/Vault/Vault.css — Passwort-Tresor (15.12.2026). Basis: module-layout.css, main.css; Farben über Tokens (theme.css). */
+:where(#vault-module) [hidden] { display: none !important; }
+#vault-module .toolbar-group { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+#vault-module #vSearch { width: 280px; height: 34px; padding: 0 10px; font-size: 13px; box-sizing: border-box; }
+:where(#vault-module) .v-timer { font-size: 12px; color: var(--color-text-secondary); }
+:where(#vault-module) .v-empty { padding: 32px; text-align: center; color: var(--color-text-secondary); }
+:where(#vault-module) .v-card { background: var(--color-surface, #fff); border: 1px solid var(--color-border); border-radius: 12px; padding: 18px 22px; max-width: 860px; margin: 0 auto 16px; }
+:where(#vault-module) .v-card-title { margin: 0 0 10px; font-size: 1.05rem; color: var(--color-primary); }
+:where(#vault-module) .v-card h4 { margin: 18px 0 6px; font-size: .9rem; }
+:where(#vault-module) .v-card p { margin: 6px 0 10px; line-height: 1.5; }
+:where(#vault-module) .v-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin: 8px 0; }
+:where(#vault-module) .v-form { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px 14px; margin: 8px 0; }
+:where(#vault-module) .v-form-wide { grid-template-columns: 1fr; }
+:where(#vault-module) .v-form label { display: flex; flex-direction: column; gap: 4px; font-size: 12px; font-weight: 600; color: var(--color-text-secondary); }
+:where(#vault-module) .v-form .v-row { margin: 0; flex-wrap: nowrap; }
+:where(#vault-module) .v-form .v-row .field-input { flex: 1; }
+:where(#vault-module) .v-choices { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+:where(#vault-module) .v-choice { display: flex; flex-direction: column; gap: 8px; padding: 14px; border: 1px solid var(--color-border); border-radius: 10px; }
+:where(#vault-module) .v-choice span { font-size: 13px; color: var(--color-text-secondary); }
+:where(#vault-module) .v-steps { padding-left: 18px; font-size: 13px; line-height: 1.9; }
+:where(#vault-module) .v-code { width: 190px; letter-spacing: .08em; }
+:where(#vault-module) .v-mono, :where(#vault-module) .v-secret { font-family: ui-monospace, Menlo, monospace; }
+:where(#vault-module) .v-secretbox { font: 16px/1.8 ui-monospace, Menlo, monospace; background: var(--amber-bg, #fff7e6); padding: 12px 16px; border-radius: 8px; white-space: pre-wrap; word-break: break-all; }
+:where(#vault-module) .v-check { display: flex; gap: 8px; align-items: center; margin: 8px 0; }
+:where(#vault-module) .v-banner { max-width: 860px; margin: 0 auto 12px; padding: 10px 14px; border-radius: 10px; background: var(--amber-bg); color: var(--amber-text); display: flex; gap: 10px; align-items: center; }
+:where(#vault-module) .v-list { max-width: 980px; margin: 0 auto; display: flex; flex-direction: column; gap: 8px; }
+:where(#vault-module) .v-item { display: flex; gap: 12px; align-items: flex-start; padding: 12px 16px; border: 1px solid var(--color-border); border-radius: 10px; background: var(--color-surface, #fff); }
+:where(#vault-module) .v-item-main { flex: 1; min-width: 0; }
+:where(#vault-module) .v-title { font-weight: 600; }
+:where(#vault-module) .v-sub { display: flex; gap: 14px; flex-wrap: wrap; font-size: 12.5px; color: var(--color-text-secondary); margin-top: 2px; }
+:where(#vault-module) .v-pass { margin-top: 6px; padding: 4px 8px; background: rgba(71,85,105,.08); border-radius: 6px; display: inline-block; user-select: all; }
+:where(#vault-module) .v-notes { margin-top: 6px; font-size: 13px; white-space: pre-wrap; color: var(--color-text-secondary); }
+:where(#vault-module) .v-actions { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
+:where(#vault-module) .v-meta { font-size: 12px; color: var(--color-text-secondary); }
+:where(#vault-module) .v-plain { list-style: none; padding: 0; margin: 0; }
+:where(#vault-module) .v-plain li { display: flex; align-items: center; gap: 8px; padding: 4px 0; }
+:where(#vault-module) .v-table { width: 100%; border-collapse: collapse; font-size: 13px; margin: 8px 0; }
+:where(#vault-module) .v-table th, :where(#vault-module) .v-table td { text-align: left; padding: 7px 6px; border-bottom: 1px solid var(--color-border); }
+:where(#vault-module) .v-chip { display: inline-flex; padding: 1px 8px; border-radius: var(--radius-pill, 999px); font-size: .72rem; font-weight: 600; background: rgba(71,85,105,.1); color: var(--color-text-secondary); }
+:where(#vault-module) .v-chip.is-green { color: var(--green); background: var(--green-bg); }
+:where(#vault-module) .v-chip.is-amber { color: var(--amber-text); background: var(--amber-bg); }
+@media (max-width: 720px) { :where(#vault-module) .v-choices { grid-template-columns: 1fr; } }
+:where(#vault-module) .btn-small, :where(#vault-module) .v-actions .btn { padding: 4px 11px; font-size: 12px; min-height: 0; line-height: 1.4; border-radius: 8px; }

@@ -1,0 +1,3 @@
+/* Menü „Practice": die Übungsseite füllt die Inhaltsfläche (--vhfix gleicht den UI-Zoom aus) */
+#practice-module { padding: 0; height: calc(100vh * var(--vhfix, 1) - 90px); }
+#practice-module .practice-frame { display: block; width: 100%; height: 100%; border: 0; border-radius: 10px; background: #fff; }

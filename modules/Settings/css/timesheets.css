@@ -1,0 +1,20 @@
+/* Settings → Payroll & Timesheets (SettingsTimesheets.js) */
+.tss-page .tss-hint { font-size: 0.8rem; color: var(--color-text-secondary); line-height: 1.45; }
+.tss-page .tss-loading { padding: 12px; color: var(--color-text-secondary); }
+.tss-page .tss-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 10px 16px; margin-bottom: 8px; }
+.tss-page .tss-field { display: flex; flex-direction: column; gap: 4px; font-size: 0.8rem; font-weight: 600; color: var(--color-text-secondary); }
+.tss-page .tss-field .field-input, .tss-page .tss-field .field-select { width: 100%; box-sizing: border-box; font-weight: 400; }
+.tss-page .tss-switch { display: flex; align-items: flex-start; gap: 10px; margin: 8px 0; cursor: pointer; }
+.tss-page .tss-switch input { width: 18px; height: 18px; margin-top: 2px; flex-shrink: 0; }
+.tss-page .tss-table .field-input, .tss-page .tss-table .field-select { width: 100%; min-width: 0; height: 32px; box-sizing: border-box; }
+.tss-page .tss-table td { padding: 6px 8px; }
+.tss-page .tss-code { max-width: 120px; }   /* Lohnart-Nummer (207920) oder „pending“ */
+.tss-page .tss-rate { max-width: 110px; text-align: right; }
+.tss-page .tss-codes .tss-cls { max-width: 130px; }
+.tss-page .tss-codes select[data-k="Acct"] { max-width: 220px; }
+.tss-page .tss-example { font-size: 0.8rem; color: var(--color-text-secondary); white-space: nowrap; }
+.tss-page .tss-row-actions { display: flex; justify-content: space-between; align-items: center; margin-top: 10px; }
+.tss-page .tss-save { display: flex; justify-content: flex-end; margin: 0 0 16px; }
+.tss-page .settings-card { margin-bottom: 16px; }
+.tss-page [hidden] { display: none !important; }
+.tss-page .tss-choirs { display: flex; flex-wrap: wrap; gap: 8px 18px; }

@@ -1,0 +1,9 @@
+{
+  "note": "The settings a page of the user manual may show with {{setting:key}}. Nothing outside this list is ever shown: the settings table also holds addresses, signatures and a webhook. label = the name of the switch as the app shows it (for these four: the per-choir PDF switches under Choir → Edit group, src/core/choir-pdf-settings.js; the pdf_include_* keys are their parish-wide fallback and no longer appear on the General page), page = that page's key (modules/Settings/settings-pages.js), default = what the app assumes while nothing is saved. For a switch, on/off are the words the manual prints.",
+  "settings": {
+    "pdf_include_acclamations": { "label": "Acclamations", "page": "general", "type": "boolean", "default": true, "on": "printed", "off": "not printed" },
+    "pdf_include_choir_piece": { "label": "Choir piece", "page": "general", "type": "boolean", "default": true, "on": "printed", "off": "not printed" },
+    "pdf_include_children_dismissal": { "label": "Children's dismissal", "page": "general", "type": "boolean", "default": true, "on": "printed", "off": "not printed" },
+    "pdf_include_ocia_dismissal": { "label": "OCIA dismissal", "page": "general", "type": "boolean", "default": true, "on": "printed", "off": "not printed" }
+  }
+}

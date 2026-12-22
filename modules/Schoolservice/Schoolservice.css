@@ -1,0 +1,87 @@
+/**
+ * /modules/Schoolservice/Schoolservice.css
+ * Eigenständiges Design basierend auf dem neuen System-Look
+ */
+/* Generische Klassen (.btn, .modal-header, .form-group …) sind hier auf
+   :where(#tab-content…) begrenzt — sonst restylen sie bei aktivem Tab die
+   Shell und geteilte Modale (Sidebar-Button, Lader, Upload-, Mail-Dialog).
+   :where() hat Spezifität 0: die Kaskade im Modul bleibt unverändert.
+   Neue generische Regeln bitte genauso scopen. */
+
+
+/* ============================================
+   MODUL LAYOUT & CONTAINER
+   ============================================ */
+#schoolservice-module {
+    /* Variablen-Fallback, falls die globalen CSS-Variablen nicht laden */
+    --local-primary: #1e3a5f;
+    --local-border: #e5e7eb;
+    --local-bg-elevated: #ffffff;
+    --local-text-muted: #6b7280;
+}
+
+/* Titelzeile, Toolbar-Karte, Buttons, Felder, Karte und Tabelle:
+   styles/module-layout.css + main.css (gleiche Basis wie Services). */
+
+/* ============================================
+   ACTIONS & ICONS
+   ============================================ */
+.actions-cell {
+    text-align: right;
+    white-space: nowrap;
+}
+
+.btn-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border: none;
+    border-radius: 6px;
+    background: transparent;
+    color: var(--local-text-muted);
+    cursor: pointer;
+    transition: all 0.15s;
+}
+
+.btn-icon:hover {
+    background: #f1f5f9;
+    color: var(--local-primary);
+}
+
+.delete-btn:hover {
+    color: #dc2626;
+    background: #fef2f2;
+}
+
+/* ============================================
+   LOADING STATES
+   ============================================ */
+.spinner-large {
+    width: 40px;
+    height: 40px;
+    border: 4px solid #f3f4f6;
+    border-top-color: var(--local-primary);
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+:where(#tab-content) .spinner {
+    width: 20px;
+    height: 20px;
+    border: 2px solid #f3f4f6;
+    border-top-color: var(--local-primary);
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+.loading-state, .empty-state {
+    text-align: center;
+    padding: 3rem;
+    color: var(--local-text-muted);
+}

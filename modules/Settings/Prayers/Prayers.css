@@ -1,0 +1,63 @@
+/* modules/Settings/Prayers/Prayers.css — Prayers (Sammlung). Gescopt auf #prayers-module (Overlays liegen darin). */
+
+#prayers-module .pry-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+#prayers-module .pry-search { flex: 1 1 260px; max-width: 420px; min-width: 200px; padding: 8px 12px; font-size: 0.9rem; border: 1px solid #cbd5e1; border-radius: 8px; outline: none; font: inherit; }
+#prayers-module .pry-search:focus { border-color: var(--brand-gold); box-shadow: 0 0 0 3px rgb(var(--brand-rgb) / .14); }
+#prayers-module .pry-kinds { display: flex; flex-wrap: wrap; gap: 6px; }
+#prayers-module .pry-pill { padding: 5px 10px; font: inherit; font-size: 0.78rem; font-weight: 600; color: #475569; background: #fff; border: 1px solid #cbd5e1; border-radius: 999px; cursor: pointer; }
+#prayers-module .pry-pill.is-active { background: var(--brand-gold); border-color: var(--brand-gold); color: #fff; }
+#prayers-module .pry-toolbar-actions { margin-left: auto; display: flex; align-items: center; gap: 10px; }
+#prayers-module .pry-count { font-size: 0.78rem; color: #94a3b8; white-space: nowrap; }
+
+/* Karten */
+#prayers-module .pry-list { display: flex; flex-direction: column; gap: 8px; }
+#prayers-module .pry-empty { padding: 30px; text-align: center; color: #94a3b8; }
+#prayers-module .pry-card { display: flex; gap: 10px; align-items: flex-start; background: #fff; border: 1px solid #e2e8f0; border-left: 4px solid var(--brand-gold, #c9a227); border-radius: 10px; padding: 12px 14px; cursor: pointer; }
+#prayers-module .pry-card:hover { border-color: var(--brand-line, #c4b5fd); border-left-color: var(--brand-gold, #c9a227); background: #fffdf7; }
+#prayers-module .pry-card.is-inactive { opacity: .55; }
+#prayers-module .pry-card-main { flex: 1; min-width: 0; }
+#prayers-module .pry-card-title { font-weight: 700; font-size: 0.95rem; color: #0f172a; }
+#prayers-module .pry-kind { font-size: 0.7rem; font-weight: 600; color: var(--brand-gold); background: var(--brand-softer, #fdf8e7); border: 1px solid var(--brand-line, #e8d9a8); border-radius: 6px; padding: 1px 7px; margin-left: 6px; vertical-align: middle; }
+#prayers-module .pry-off { font-size: 0.7rem; color: #b45309; background: #fef3c7; padding: 1px 6px; border-radius: 6px; font-weight: 600; }
+#prayers-module .pry-card-meta { font-size: 0.82rem; color: #475569; margin-top: 2px; }
+#prayers-module .pry-card-text { margin-top: 6px; font-family: Georgia, 'Times New Roman', serif; font-size: 0.9rem; line-height: 1.45; color: #1e293b; white-space: pre-line; }
+#prayers-module .pry-card-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; margin-top: 7px; font-size: 0.76rem; color: #64748b; }
+#prayers-module .pry-card-actions { flex-shrink: 0; display: flex; gap: 2px; }
+#prayers-module .pry-icon-btn { background: none; border: none; cursor: pointer; font-size: 1rem; padding: 4px; border-radius: 6px; }
+#prayers-module .pry-icon-btn:hover { background: #f1f5f9; }
+#prayers-module .pry-file { font-size: 0.74rem; color: #0369a1; background: #f0f9ff; border: 1px solid #bae6fd; border-radius: 6px; padding: 2px 8px; max-width: 240px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-decoration: none; }
+#prayers-module .pry-file:hover { background: #e0f2fe; }
+
+/* Overlays / Modale (wie Warm-ups) */
+#prayers-module .pry-overlay { position: fixed; inset: 0; z-index: 2000; display: flex; align-items: center; justify-content: center; background: rgba(15,23,42,.5); padding: 20px; }
+#prayers-module .pry-overlay[hidden] { display: none; }
+#prayers-module .pry-modal { display: flex; flex-direction: column; width: 680px; max-width: 96vw; max-height: 92vh; background: #fff; border-radius: 12px; overflow: hidden; box-shadow: 0 20px 60px rgba(0,0,0,.35); }
+#prayers-module .pry-modal.pry-reader { width: 760px; }
+#prayers-module .pry-modal-hd { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 16px; background: var(--brand-gold); color: #fff; font-weight: 700; }
+#prayers-module .pry-modal-close { background: rgba(255,255,255,.16); border: none; color: #fff; width: 28px; height: 28px; border-radius: 7px; font-size: 1.1rem; cursor: pointer; flex-shrink: 0; }
+#prayers-module .pry-modal-bd { padding: 16px 20px; overflow-y: auto; }
+#prayers-module .pry-modal-ft { display: flex; align-items: center; gap: 8px; padding: 12px 16px; border-top: 1px solid #e2e8f0; background: #f8fafc; }
+#prayers-module .pry-spacer { flex: 1; }
+
+/* Lesemodus */
+#prayers-module .pry-reader-meta { font-style: italic; color: #475569; margin-bottom: 14px; }
+#prayers-module .pry-reader-text { font-family: Georgia, 'Times New Roman', serif; font-size: 1.18rem; line-height: 1.6; white-space: pre-wrap; color: #0f172a; }
+#prayers-module .pry-reader-source { margin-top: 18px; font-size: 0.8rem; color: #64748b; }
+#prayers-module .pry-reader .pry-files { margin-top: 14px; }
+#prayers-module .pry-files { display: flex; flex-wrap: wrap; gap: 6px; }
+
+/* Formular */
+#prayers-module .pry-field { display: flex; flex-direction: column; gap: 4px; margin-bottom: 12px; min-width: 0; }
+#prayers-module .pry-field > span { font-size: 0.75rem; font-weight: 600; color: #475569; text-transform: uppercase; letter-spacing: .3px; }
+#prayers-module .pry-field input, #prayers-module .pry-field select, #prayers-module .pry-field textarea { padding: 8px 10px; font-size: 0.88rem; border: 1px solid #cbd5e1; border-radius: 8px; outline: none; font-family: inherit; min-width: 0; }
+#prayers-module .pry-field textarea { font-family: Georgia, 'Times New Roman', serif; font-size: 0.98rem; line-height: 1.5; resize: vertical; }
+#prayers-module .pry-field input:focus, #prayers-module .pry-field select:focus, #prayers-module .pry-field textarea:focus { border-color: var(--brand-gold); box-shadow: 0 0 0 3px rgb(var(--brand-rgb) / .14); }
+#prayers-module .pry-field-row { display: grid; grid-template-columns: 1fr 1fr 2fr; gap: 10px; }
+#prayers-module .pry-field-row.pry-row-2 { grid-template-columns: 1fr 2fr; }
+@media (max-width: 600px) { #prayers-module .pry-field-row { grid-template-columns: 1fr; } }
+#prayers-module .pry-check { display: flex; align-items: center; gap: 8px; font-size: 0.85rem; color: #334155; margin-bottom: 12px; }
+#prayers-module .pry-files-section { border-top: 1px solid #e2e8f0; padding-top: 12px; margin-top: 4px; }
+#prayers-module .pry-files-hd { font-size: 0.75rem; font-weight: 600; color: #475569; text-transform: uppercase; letter-spacing: .3px; margin-bottom: 8px; }
+#prayers-module .pry-files-empty { font-size: 0.82rem; color: #94a3b8; }
+#prayers-module .pry-file-row { display: flex; align-items: center; gap: 6px; }
+#prayers-module .pry-upload-row { display: flex; gap: 8px; align-items: center; margin-top: 10px; flex-wrap: wrap; }
